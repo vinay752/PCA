@@ -1,0 +1,3119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vinay's GCP PCA 6.5-Week Study Planner & Cohort Hub (PCA10-GETCERT)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            canvas: '#FAFAFA',
+            surface: '#FFFFFF',
+            borderSubtle: '#E2E8F0',
+            gcpBlue: '#1A73E8',
+            gcpBlueLight: '#E8F0FE',
+            gcpGreen: '#1E8E3E',
+            gcpAmber: '#F9AB00',
+            gcpRed: '#D93025',
+            slateInk: '#0F172A',
+            slateMuted: '#475569',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #FAFAFA;
+      color: #0F172A;
+      -webkit-font-smoothing: antialiased;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F1F5F9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+    input[type="checkbox"] {
+      accent-color: #1A73E8;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Header & Data Controls -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg bg-slate-900 text-white flex items-center justify-center font-mono text-xs font-semibold tracking-tight shrink-0">
+          PCA
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="text-base sm:text-lg font-semibold text-slate-900 tracking-tight">
+              Vinay's GCP PCA 6.5-Week Study Planner
+            </h1>
+            <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-mono font-medium bg-blue-50 text-blue-700 border border-blue-200">
+              Cohort PCA10-GETCERT/2026.11.03
+            </span>
+            <span class="hidden lg:inline-flex items-center px-2 py-0.5 rounded text-[11px] font-medium bg-slate-100 text-slate-700 border border-slate-200">
+              Dec 1, 2026 – Jan 17, 2027
+            </span>
+          </div>
+          <p class="text-xs text-slate-500">
+            Zero-to-90%+ Roadmap &bull; 20+ Hrs/Week &bull; 300+ Google Skills Credits &bull; Trainers: Gene Schank &amp; Guillermo Perasso
+          </p>
+        </div>
+      </div>
+
+      <!-- Backup / Restore / Reset Actions -->
+      <div class="flex items-center gap-2 self-start md:self-auto">
+        <button id="btnExport" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-200 rounded-md hover:bg-slate-50 transition">
+          <svg class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+          Export JSON
+        </button>
+        <label class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-200 rounded-md hover:bg-slate-50 transition cursor-pointer">
+          <svg class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+          Import JSON
+          <input id="inputImport" type="file" accept=".json" class="hidden" />
+        </label>
+        <button id="btnReset" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-rose-700 bg-white border border-slate-200 rounded-md hover:bg-rose-50 transition">
+          Reset
+        </button>
+      </div>
+    </div>
+
+    <!-- Quick Cohort Drive & Voucher Alert Bar -->
+    <div class="bg-blue-50/70 border-t border-blue-200/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs">
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-slate-700">
+          <span class="font-semibold text-blue-900">Cohort Drive &amp; Deadlines:</span>
+          <a href="https://drive.google.com/drive/folders/1pm2GTNkAJkYWyBMilHjJcAGak61oRPNR?resourcekey=0-D3wRquvOZOKhQ742LBUsIg" target="_blank" rel="noopener noreferrer" class="font-medium text-gcpBlue hover:underline">
+            Main Cohort Folder (EXT_PCA10-GETCERT)
+          </a>
+          <span class="text-slate-300">|</span>
+          <span>Voucher Cutoff: <strong class="font-mono text-slate-900">Dec 29, 2026</strong> (5/6 Required + Mandatory ADK Badge)</span>
+          <span class="text-slate-300">|</span>
+          <span>Booked Exam: <strong class="font-mono text-slate-900">Jan 17, 2027</strong> (Cohort Limit: Jan 20, 2027)</span>
+        </div>
+        <button type="button" onclick="switchTab('cohort')" class="text-xs font-semibold text-gcpBlue hover:text-blue-800 whitespace-nowrap self-start sm:self-auto">
+          Open Cohort Hub &rarr;
+        </button>
+      </div>
+    </div>
+
+    <!-- Top KPI Summary Bar -->
+    <div class="bg-slate-50/90 border-t border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+        <!-- KPI 1: Days Remaining -->
+        <div class="bg-white border border-slate-200 rounded-lg p-2.5">
+          <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-500">Exam Countdown</div>
+          <div class="mt-1 flex items-baseline justify-between">
+            <span id="kpiDaysLeft" class="text-lg font-semibold text-slate-900 font-mono">47d</span>
+            <span class="text-[11px] text-slate-500">Jan 17, 2027</span>
+          </div>
+        </div>
+
+        <!-- KPI 2: Cohort Voucher Status -->
+        <div class="bg-white border border-slate-200 rounded-lg p-2.5">
+          <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-500">Voucher Badges</div>
+          <div class="mt-1 flex items-baseline justify-between">
+            <span id="kpiVoucherBadges" class="text-lg font-semibold text-slate-900 font-mono">0/6</span>
+            <span id="kpiAdkStatus" class="text-[11px] font-medium text-amber-700">ADK Pending</span>
+          </div>
+          <div class="mt-1.5 w-full bg-slate-100 h-1.5 rounded-full overflow-hidden">
+            <div id="kpiVoucherBar" class="bg-amber-500 h-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- KPI 3: Daily Study Schedule -->
+        <div class="bg-white border border-slate-200 rounded-lg p-2.5">
+          <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-500">48-Day Schedule</div>
+          <div class="mt-1 flex items-baseline justify-between">
+            <span id="kpiTasksDone" class="text-lg font-semibold text-slate-900 font-mono">0/144</span>
+            <span id="kpiHoursLogged" class="text-[11px] text-slate-500">0.0 / 145h</span>
+          </div>
+          <div class="mt-1.5 w-full bg-slate-100 h-1.5 rounded-full overflow-hidden">
+            <div id="kpiTasksBar" class="bg-slate-800 h-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- KPI 4: Blueprint Mastery -->
+        <div class="bg-white border border-slate-200 rounded-lg p-2.5">
+          <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-500">Exam Blueprint</div>
+          <div class="mt-1 flex items-baseline justify-between">
+            <span id="kpiSyllabusPct" class="text-lg font-semibold text-slate-900 font-mono">0%</span>
+            <span id="kpiSyllabusCount" class="text-[11px] text-slate-500">0/36 topics</span>
+          </div>
+          <div class="mt-1.5 w-full bg-slate-100 h-1.5 rounded-full overflow-hidden">
+            <div id="kpiSyllabusBar" class="bg-gcpBlue h-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- KPI 5: Google Skills Credits -->
+        <div class="bg-white border border-slate-200 rounded-lg p-2.5">
+          <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-500">Skills Credits</div>
+          <div class="mt-1 flex items-baseline justify-between">
+            <span id="kpiCreditsLeft" class="text-lg font-semibold text-slate-900 font-mono">300</span>
+            <span id="kpiCreditsUsed" class="text-[11px] text-slate-500">0 used</span>
+          </div>
+          <div class="mt-1.5 w-full bg-slate-100 h-1.5 rounded-full overflow-hidden">
+            <div id="kpiCreditsBar" class="bg-emerald-600 h-full transition-all duration-300" style="width: 100%"></div>
+          </div>
+        </div>
+
+        <!-- KPI 6: Latest Mock Score vs 90% Target -->
+        <div class="bg-white border border-slate-200 rounded-lg p-2.5">
+          <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-500">Mock vs 90% Goal</div>
+          <div class="mt-1 flex items-baseline justify-between">
+            <span id="kpiLatestMock" class="text-lg font-semibold text-slate-900 font-mono">--%</span>
+            <span id="kpiMockDelta" class="text-[11px] font-medium text-slate-500">Target: 90%+</span>
+          </div>
+          <div class="mt-1.5 w-full bg-slate-100 h-1.5 rounded-full overflow-hidden">
+            <div id="kpiMockBar" class="bg-gcpBlue h-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex overflow-x-auto border-t border-slate-200 bg-white" aria-label="Primary Tabs">
+      <button data-tab="cohort" class="tab-btn whitespace-nowrap px-3.5 py-3 text-xs sm:text-sm font-medium border-b-2 border-gcpBlue text-gcpBlue transition">
+        1. Cohort Drive Hub &amp; Voucher
+      </button>
+      <button data-tab="calendar" class="tab-btn whitespace-nowrap px-3.5 py-3 text-xs sm:text-sm font-medium border-b-2 border-transparent text-slate-600 hover:text-slate-900 transition">
+        2. 48-Day Interactive Calendar
+      </button>
+      <button data-tab="blueprint" class="tab-btn whitespace-nowrap px-3.5 py-3 text-xs sm:text-sm font-medium border-b-2 border-transparent text-slate-600 hover:text-slate-900 transition">
+        3. Official Exam Blueprint
+      </button>
+      <button data-tab="casestudies" class="tab-btn whitespace-nowrap px-3.5 py-3 text-xs sm:text-sm font-medium border-b-2 border-transparent text-slate-600 hover:text-slate-900 transition">
+        4. Case Studies (4 + Cymbal Direct)
+      </button>
+      <button data-tab="credits" class="tab-btn whitespace-nowrap px-3.5 py-3 text-xs sm:text-sm font-medium border-b-2 border-transparent text-slate-600 hover:text-slate-900 transition">
+        5. 300-Credit Badges &amp; Courses
+      </button>
+      <button data-tab="mocks" class="tab-btn whitespace-nowrap px-3.5 py-3 text-xs sm:text-sm font-medium border-b-2 border-transparent text-slate-600 hover:text-slate-900 transition">
+        6. Cohort Diagnostic &amp; 90% Mocks
+      </button>
+    </nav>
+  </header>
+
+  <!-- Notification Toast Banner -->
+  <div id="toastBanner" class="hidden fixed bottom-5 right-5 z-50 max-w-md bg-slate-900 text-white text-xs px-4 py-3 rounded-lg shadow-lg border border-slate-700 flex items-center justify-between gap-4">
+    <span id="toastText">Saved</span>
+    <div id="toastActions" class="flex items-center gap-2"></div>
+  </div>
+
+  <!-- Main Workspace Container -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- ===================================================================== -->
+    <!-- TAB 1: COHORT DRIVE HUB & EXAM VOUCHER TRACKER                        -->
+    <!-- ===================================================================== -->
+    <section id="tab-cohort" class="tab-panel space-y-6">
+      <!-- Cohort Metadata & Voucher Eligibility Card -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 bg-white border border-slate-200 rounded-xl p-5 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-slate-200 pb-3">
+            <div>
+              <span class="text-[11px] font-mono font-semibold uppercase tracking-wider text-gcpBlue">Google Cloud Certification Journey</span>
+              <h2 class="text-base font-semibold text-slate-900 mt-0.5">Cohort PCA10-GETCERT/2026.11.03 Resource Hub</h2>
+            </div>
+            <a href="https://drive.google.com/drive/folders/1pm2GTNkAJkYWyBMilHjJcAGak61oRPNR?resourcekey=0-D3wRquvOZOKhQ742LBUsIg" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-white bg-gcpBlue rounded-md hover:bg-blue-700 transition self-start">
+              Open Root Drive Folder
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div class="p-3 rounded-lg bg-slate-50 border border-slate-200 space-y-1">
+              <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Cohort Leadership &amp; Support</div>
+              <div class="text-slate-800"><strong>Trainers:</strong> Gene Schank &amp; Guillermo Perasso</div>
+              <div class="text-slate-800"><strong>Coordinator:</strong> Puja Sonawane (<span class="font-mono text-[11px]">pujasonawane@xwf.google.com</span>)</div>
+              <div class="text-slate-800"><strong>Program Lead:</strong> Alyssa Groves</div>
+            </div>
+            <div class="p-3 rounded-lg bg-slate-50 border border-slate-200 space-y-1">
+              <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Communication &amp; Live Schedule</div>
+              <div class="text-slate-800"><strong>Google Group:</strong> <span class="font-mono text-[11px]">pca10-getcert_q3_2026@googlegroups.com</span></div>
+              <div class="text-slate-800"><strong>Skills Support:</strong> <span class="font-mono text-[11px]">support-skills@google.com</span></div>
+              <div class="text-slate-800"><strong>Live Sessions:</strong> Tuesdays 11:00–12:30 PM CDT (thru Dec 15)</div>
+            </div>
+          </div>
+
+          <!-- 4 Drive Subfolders Grid -->
+          <div>
+            <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Direct Cohort Drive Subfolders</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" id="cohortSubfoldersGrid"></div>
+          </div>
+        </div>
+
+        <!-- Exam Voucher Milestone Checklist -->
+        <div class="lg:col-span-5 bg-white border border-slate-200 rounded-xl p-5 flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <div class="flex items-start justify-between gap-2 border-b border-slate-200 pb-3">
+              <div>
+                <span class="text-[11px] font-mono font-semibold uppercase tracking-wider text-amber-700">Action Required Before Dec 29, 2026</span>
+                <h3 class="text-base font-semibold text-slate-900 mt-0.5">Cohort Exam Voucher Checklist</h3>
+              </div>
+              <span id="voucherOverallBadge" class="px-2 py-0.5 text-[11px] font-mono font-semibold rounded bg-amber-50 text-amber-800 border border-amber-200">
+                In Progress
+              </span>
+            </div>
+
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Per cohort rules, complete at least <strong>5 of the 6 Required Skill Badges</strong> plus the <strong>1 Mandatory ADK Skill Badge</strong>, make your Google Skills profile public, and submit the voucher request form before <strong>December 29, 2026</strong>.
+            </p>
+
+            <div id="voucherChecklistContainer" class="space-y-2"></div>
+          </div>
+
+          <div class="p-3 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-600 flex items-center justify-between">
+            <span>Voucher delivery takes <strong>24–72 working hours</strong>.</span>
+            <span class="font-mono font-semibold text-slate-900">Exam: Jan 17, 2027</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Module PDFs, Trainer Guides & Program Documents -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Module Decks & Diagnostic Bank -->
+        <div class="bg-white border border-slate-200 rounded-xl p-5 space-y-3">
+          <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+            <div>
+              <h3 class="text-sm font-semibold text-slate-900">Official Cohort Module Decks &amp; Diagnostic Bank</h3>
+              <p class="text-xs text-slate-500">Direct links to all PDFs inside the MODULES folder</p>
+            </div>
+            <span class="text-xs font-mono text-slate-500">6 PDFs</span>
+          </div>
+          <div id="cohortModulesList" class="space-y-2.5"></div>
+        </div>
+
+        <!-- Trainer Guides & Program Templates -->
+        <div class="bg-white border border-slate-200 rounded-xl p-5 space-y-3">
+          <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+            <div>
+              <h3 class="text-sm font-semibold text-slate-900">Trainer Deep-Dive Guides &amp; Program Templates</h3>
+              <p class="text-xs text-slate-500">Observability/SRE guides and Google Skills activation instructions</p>
+            </div>
+            <span class="text-xs font-mono text-slate-500">5 PDFs</span>
+          </div>
+          <div id="cohortTrainerDocsList" class="space-y-2.5"></div>
+        </div>
+      </div>
+
+      <!-- Session Recordings #1 to #6 -->
+      <div class="bg-white border border-slate-200 rounded-xl p-5 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-slate-200 pb-3">
+          <div>
+            <h3 class="text-sm font-semibold text-slate-900">Exam Guide Review Session Recordings (Trainer Walkthroughs)</h3>
+            <p class="text-xs text-slate-500">
+              Watch recorded live trainer sessions (#1–#4 available now; #5 on Dec 1 &amp; #6 on Dec 8 posted in the RECORDINGS folder).
+            </p>
+          </div>
+          <a href="https://drive.google.com/drive/folders/1jalU6IA7RmXI3gUt4Z1Hg6zdYN8kHiG1?resourcekey=0-1X54gihopVcX2L1JosVPCQ" target="_blank" rel="noopener noreferrer" class="text-xs font-medium text-gcpBlue hover:underline">
+            Open RECORDINGS Folder &rarr;
+          </a>
+        </div>
+        <div id="cohortRecordingsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 2: INTERACTIVE CALENDAR (DEC 1, 2026 - JAN 17, 2027)              -->
+    <!-- ===================================================================== -->
+    <section id="tab-calendar" class="tab-panel hidden space-y-6">
+      <!-- Phase & Week Filter Bar -->
+      <div class="bg-white border border-slate-200 rounded-xl p-4 space-y-3">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+          <div>
+            <h2 class="text-sm font-semibold text-slate-900">48-Day Integrated Cohort &amp; Exam Calendar (20+ Hours / Week)</h2>
+            <p class="text-xs text-slate-500 mt-0.5">
+              Every day maps exact Cohort Module PDFs, Diagnostic Question sets, Skill Badges, Case Studies, and CLI commands. Click any date to inspect and check off tasks.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-blue-50 text-blue-800 border border-blue-200 font-medium">
+              <span class="w-2 h-2 rounded-full bg-blue-600"></span> Wk 1–2: Modules 0–2 &amp; Core Infra
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-indigo-50 text-indigo-800 border border-indigo-200 font-medium">
+              <span class="w-2 h-2 rounded-full bg-indigo-600"></span> Wk 3–4: Modules 3–4, Security, IaC &amp; Voucher
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-800 border border-emerald-200 font-medium">
+              <span class="w-2 h-2 rounded-full bg-emerald-600"></span> Wk 5–6.5: SRE, 4 Mocks &amp; 90% Calibration
+            </span>
+          </div>
+        </div>
+
+        <!-- Week Filter Buttons -->
+        <div class="flex flex-wrap items-center gap-1.5 pt-2 border-t border-slate-100" id="weekFilterButtons"></div>
+      </div>
+
+      <!-- Calendar Split Layout -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Calendar Grids Column -->
+        <div class="lg:col-span-8 space-y-6">
+          <!-- December 2026 Grid -->
+          <div id="decemberContainer" class="bg-white border border-slate-200 rounded-xl overflow-hidden">
+            <div class="px-4 py-3 border-b border-slate-200 flex items-center justify-between bg-slate-50/70">
+              <h3 class="text-sm font-semibold text-slate-900">December 2026</h3>
+              <span class="text-xs text-slate-500">Days 1 – 31 &bull; Voucher Deadline: Dec 29</span>
+            </div>
+            <div class="grid grid-cols-7 border-b border-slate-200 bg-slate-50 text-[11px] font-semibold uppercase tracking-wider text-slate-500 text-center py-2">
+              <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+            </div>
+            <div id="decGrid" class="grid grid-cols-7 divide-x divide-y divide-slate-200"></div>
+          </div>
+
+          <!-- January 2027 Grid -->
+          <div id="januaryContainer" class="bg-white border border-slate-200 rounded-xl overflow-hidden">
+            <div class="px-4 py-3 border-b border-slate-200 flex items-center justify-between bg-slate-50/70">
+              <h3 class="text-sm font-semibold text-slate-900">January 2027</h3>
+              <span class="text-xs text-slate-500">Days 32 – 48 &bull; Booked Exam: Jan 17, 2027</span>
+            </div>
+            <div class="grid grid-cols-7 border-b border-slate-200 bg-slate-50 text-[11px] font-semibold uppercase tracking-wider text-slate-500 text-center py-2">
+              <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+            </div>
+            <div id="janGrid" class="grid grid-cols-7 divide-x divide-y divide-slate-200"></div>
+          </div>
+        </div>
+
+        <!-- Sticky Day Inspector Panel -->
+        <aside class="lg:col-span-4 bg-white border border-slate-200 rounded-xl p-5 lg:sticky lg:top-44 space-y-4">
+          <div class="flex items-start justify-between gap-2 border-b border-slate-200 pb-3">
+            <div>
+              <div class="flex items-center gap-2">
+                <span id="detailDayBadge" class="px-2 py-0.5 text-[11px] font-mono font-semibold rounded bg-blue-50 text-blue-700 border border-blue-200">
+                  DAY 01
+                </span>
+                <span id="detailWeekLabel" class="text-xs font-medium text-slate-500">Week 1 &bull; Phase 1</span>
+              </div>
+              <h3 id="detailDateTitle" class="text-base font-semibold text-slate-900 mt-1.5">
+                Tuesday, Dec 1, 2026
+              </h3>
+            </div>
+            <div class="text-right">
+              <div class="text-[11px] uppercase tracking-wider text-slate-400">Planned</div>
+              <div id="detailHours" class="text-sm font-mono font-semibold text-slate-900">3.0 hrs</div>
+            </div>
+          </div>
+
+          <!-- Topic, Module & Case Study Tags -->
+          <div class="space-y-2">
+            <div class="text-xs font-semibold text-slate-800" id="detailThemeTitle">
+              GCP Resource Hierarchy &amp; Cohort Kickoff
+            </div>
+            <div class="flex flex-wrap gap-1.5" id="detailTags"></div>
+            <div id="detailDriveLinkContainer"></div>
+          </div>
+
+          <!-- Checklist for Selected Day -->
+          <div class="space-y-2.5 pt-1">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Daily Action Plan</span>
+              <button id="btnMarkDayComplete" type="button" class="text-xs font-medium text-gcpBlue hover:underline">
+                Toggle all done
+              </button>
+            </div>
+            <div id="detailTaskList" class="space-y-2"></div>
+          </div>
+
+          <!-- CLI / Architecture Note for the Day -->
+          <div class="bg-slate-50 border border-slate-200 rounded-lg p-3 space-y-1">
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">CLI &amp; Architectural Focus</div>
+            <p id="detailCliNote" class="text-xs font-mono text-slate-700 leading-relaxed"></p>
+          </div>
+
+          <!-- Prev / Next Day Navigation -->
+          <div class="flex items-center justify-between pt-2 border-t border-slate-200">
+            <button id="btnPrevDay" type="button" class="px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-200 rounded-md hover:bg-slate-50 disabled:opacity-40">
+              &larr; Previous Day
+            </button>
+            <button id="btnNextDay" type="button" class="px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-200 rounded-md hover:bg-slate-50 disabled:opacity-40">
+              Next Day &rarr;
+            </button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 3: OFFICIAL EXAM BLUEPRINT & SYLLABUS CHECKLIST                   -->
+    <!-- ===================================================================== -->
+    <section id="tab-blueprint" class="tab-panel hidden space-y-6">
+      <div class="bg-white border border-slate-200 rounded-xl p-5 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div>
+          <h2 class="text-base font-semibold text-slate-900">Official Google Cloud PCA Exam Guide Blueprint (6 Domains)</h2>
+          <p class="text-xs text-slate-500 mt-0.5">
+            Aligned with the official PCA Exam Guide PDF and mapped directly to your Cohort Modules (Module 0 through Module 4) and Trainer Observability Guide.
+          </p>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="text-right">
+            <div class="text-xs text-slate-500">Overall Syllabus Coverage</div>
+            <div id="blueprintSummaryText" class="text-sm font-mono font-semibold text-slate-900">0 of 36 sub-topics mastered</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="blueprintDomainsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 4: CASE STUDIES WORKSPACE (4 OFFICIAL + CYMBAL DIRECT)            -->
+    <!-- ===================================================================== -->
+    <section id="tab-casestudies" class="tab-panel hidden space-y-6">
+      <div class="bg-white border border-slate-200 rounded-xl p-5">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+          <div>
+            <h2 class="text-base font-semibold text-slate-900">Official Case Studies &amp; Cohort Workshop Architecture Workspace</h2>
+            <p class="text-xs text-slate-500 mt-0.5">
+              2 official case studies appear on your exam (20–30% of questions). Includes the 4 official exam case studies plus <strong>Cymbal Direct</strong> (used across Modules 1–3).
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2" id="caseStudySelectorButtons"></div>
+        </div>
+      </div>
+
+      <div id="caseStudyDetailWorkspace" class="bg-white border border-slate-200 rounded-xl p-6"></div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 5: 300+ GOOGLE SKILLS CREDITS, BADGES & COHORT COURSES            -->
+    <!-- ===================================================================== -->
+    <section id="tab-credits" class="tab-panel hidden space-y-6">
+      <div class="bg-white border border-slate-200 rounded-xl p-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div>
+          <h2 class="text-base font-semibold text-slate-900">300-Credit Google Skills Lab, Cohort Badges &amp; Course Budgeter</h2>
+          <p class="text-xs text-slate-500 mt-0.5">
+            Pre-loaded with the exact <strong>7 Cohort Skill Badges</strong> (6 Required + 1 Mandatory ADK badge), <strong>10 Cohort On-Demand Courses</strong>, and high-yield bonus labs. Check items off as you complete them.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-4 bg-slate-50 border border-slate-200 rounded-lg px-4 py-2.5">
+          <div>
+            <div class="text-[11px] uppercase tracking-wider text-slate-500">Starting Pool</div>
+            <div class="text-sm font-mono font-semibold text-slate-900">300 Credits</div>
+          </div>
+          <div class="h-7 w-px bg-slate-200"></div>
+          <div>
+            <div class="text-[11px] uppercase tracking-wider text-slate-500">Spent / Planned</div>
+            <div id="creditSummaryUsed" class="text-sm font-mono font-semibold text-gcpBlue">0 Credits</div>
+          </div>
+          <div class="h-7 w-px bg-slate-200"></div>
+          <div>
+            <div class="text-[11px] uppercase tracking-wider text-slate-500">Buffer Left</div>
+            <div id="creditSummaryRemaining" class="text-sm font-mono font-semibold text-emerald-700">300 Credits</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filter & Add Custom Lab Entry -->
+      <div class="bg-white border border-slate-200 rounded-xl p-4 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+          <div class="flex flex-wrap items-center gap-1.5" id="labCategoryFilterBtns"></div>
+          <span class="text-xs text-slate-500">Tip: Close every Qwiklab immediately upon finishing to avoid idle credit drain.</span>
+        </div>
+
+        <form id="formAddLab" class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
+          <div class="sm:col-span-5">
+            <label class="block text-xs font-medium text-slate-700 mb-1">Custom Lab, Course, or Skill Badge</label>
+            <input id="inputLabTitle" type="text" required placeholder="e.g., VPC Service Controls & Access Context Manager Lab" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-md focus:outline-none focus:border-gcpBlue" />
+          </div>
+          <div class="sm:col-span-3">
+            <label class="block text-xs font-medium text-slate-700 mb-1">Category</label>
+            <select id="inputLabCategory" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-md bg-white focus:outline-none focus:border-gcpBlue">
+              <option value="Required Badge">Cohort Required Badge</option>
+              <option value="Mandatory Badge">Cohort Mandatory Badge</option>
+              <option value="Cohort Course">Cohort On-Demand Course</option>
+              <option value="Bonus Deep-Dive Lab">Bonus Deep-Dive Lab</option>
+            </select>
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-medium text-slate-700 mb-1">Est. Credits</label>
+            <input id="inputLabCost" type="number" min="0" max="100" value="15" required class="w-full px-3 py-2 text-xs font-mono border border-slate-200 rounded-md focus:outline-none focus:border-gcpBlue" />
+          </div>
+          <div class="sm:col-span-2">
+            <button type="submit" class="w-full px-3 py-2 text-xs font-medium text-white bg-slate-900 rounded-md hover:bg-slate-800 transition">
+              + Add Item
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Labs & Courses Table -->
+      <div class="bg-white border border-slate-200 rounded-xl overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                <th class="py-3 px-4 w-10">Done</th>
+                <th class="py-3 px-4">Module / Skill Badge / Course</th>
+                <th class="py-3 px-4">Cohort Tag</th>
+                <th class="py-3 px-4">Schedule &amp; Key Skills</th>
+                <th class="py-3 px-4 text-right">Credits</th>
+                <th class="py-3 px-4 text-right w-16">Action</th>
+              </tr>
+            </thead>
+            <tbody id="labsTableBody" class="divide-y divide-slate-200 text-xs"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 6: COHORT DIAGNOSTIC DRILL, RESOURCES & 90%+ MOCK EXAM TRACKER    -->
+    <!-- ===================================================================== -->
+    <section id="tab-mocks" class="tab-panel hidden space-y-6">
+      <!-- Interactive Cohort Diagnostic & Observability Mini-Drill -->
+      <div class="bg-white border border-slate-200 rounded-xl p-5 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-slate-200 pb-3">
+          <div>
+            <span class="text-[11px] font-mono font-semibold uppercase tracking-wider text-gcpBlue">From Diagnostic_Questions_PCA.pdf &amp; Trainer Practice Guide</span>
+            <h2 class="text-base font-semibold text-slate-900 mt-0.5">Interactive Cohort Scenario Practice Drill</h2>
+          </div>
+          <div class="flex items-center gap-3">
+            <span id="drillScoreBadge" class="px-2.5 py-1 text-xs font-mono font-semibold rounded bg-slate-100 text-slate-800 border border-slate-200">
+              Answered: 0 / 8
+            </span>
+            <button id="btnResetDrill" type="button" class="text-xs font-medium text-slate-500 hover:text-slate-900">
+              Reset Drill
+            </button>
+          </div>
+        </div>
+        <div id="diagnosticQuestionsContainer" class="space-y-4"></div>
+      </div>
+
+      <!-- Mock Exam Score Tracker (90% Benchmark) -->
+      <div class="bg-white border border-slate-200 rounded-xl p-5 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-slate-200 pb-4">
+          <div>
+            <h2 class="text-base font-semibold text-slate-900">Timed Practice Exam Tracker (90%+ Target Benchmark)</h2>
+            <p class="text-xs text-slate-500 mt-0.5">
+              Simulate real 120-minute (50–60 questions + 2 case studies) exam conditions. Aim for &ge; 90% across at least 3–4 full mocks before Jan 17, 2027.
+            </p>
+          </div>
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-blue-50 border border-blue-200 text-xs font-medium text-blue-800">
+            Target Threshold: &ge; 90.0%
+          </div>
+        </div>
+
+        <!-- Log Mock Exam Form -->
+        <form id="formAddMock" class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end bg-slate-50 p-4 rounded-lg border border-slate-200">
+          <div class="sm:col-span-3">
+            <label class="block text-xs font-medium text-slate-700 mb-1">Mock Exam Title</label>
+            <input id="mockName" type="text" required placeholder="e.g., Cohort Diagnostic / Full Mock #1" class="w-full px-3 py-2 text-xs bg-white border border-slate-200 rounded-md focus:outline-none focus:border-gcpBlue" />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-medium text-slate-700 mb-1">Date Taken</label>
+            <input id="mockDate" type="date" required class="w-full px-3 py-2 text-xs bg-white border border-slate-200 rounded-md focus:outline-none focus:border-gcpBlue" />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-medium text-slate-700 mb-1">Score (%)</label>
+            <input id="mockScore" type="number" min="0" max="100" step="0.5" required placeholder="88.5" class="w-full px-3 py-2 text-xs font-mono bg-white border border-slate-200 rounded-md focus:outline-none focus:border-gcpBlue" />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-medium text-slate-700 mb-1">Duration (mins)</label>
+            <input id="mockDuration" type="number" min="1" max="180" value="115" required class="w-full px-3 py-2 text-xs font-mono bg-white border border-slate-200 rounded-md focus:outline-none focus:border-gcpBlue" />
+          </div>
+          <div class="sm:col-span-3">
+            <label class="block text-xs font-medium text-slate-700 mb-1">Weakest Domain / Notes</label>
+            <div class="flex gap-2">
+              <input id="mockNotes" type="text" placeholder="e.g., VPC-SC & Spanner" class="w-full px-3 py-2 text-xs bg-white border border-slate-200 rounded-md focus:outline-none focus:border-gcpBlue" />
+              <button type="submit" class="px-3.5 py-2 text-xs font-medium text-white bg-gcpBlue rounded-md hover:bg-blue-700 whitespace-nowrap">
+                Log Score
+              </button>
+            </div>
+          </div>
+        </form>
+
+        <!-- Mock Score History Table -->
+        <div class="overflow-x-auto border border-slate-200 rounded-lg">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                <th class="py-2.5 px-4">Exam / Assessment</th>
+                <th class="py-2.5 px-4">Date</th>
+                <th class="py-2.5 px-4">Score</th>
+                <th class="py-2.5 px-4">90% Benchmark</th>
+                <th class="py-2.5 px-4">Time</th>
+                <th class="py-2.5 px-4">Weakest Domain / Observation</th>
+                <th class="py-2.5 px-4 text-right">Remove</th>
+              </tr>
+            </thead>
+            <tbody id="mockTableBody" class="divide-y divide-slate-200 text-xs"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Closed-Loop Error Log Table -->
+      <div class="bg-white border border-slate-200 rounded-xl p-5 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <h2 class="text-base font-semibold text-slate-900">Closed-Loop Root-Cause Error Log</h2>
+            <p class="text-xs text-slate-500 mt-0.5">
+              Every missed or guessed question must be logged by Exam Domain, Case Study, Root Cause, and Corrective Rule to push scores from 75% to 90%+.
+            </p>
+          </div>
+          <select id="filterErrorDomain" class="px-3 py-1.5 text-xs bg-white border border-slate-200 rounded-md focus:outline-none focus:border-gcpBlue">
+            <option value="ALL">Filter: All Exam Domains</option>
+            <option value="1. Designing & Planning Architecture">1. Designing & Planning Architecture</option>
+            <option value="2. Managing & Provisioning Infrastructure">2. Managing & Provisioning Infrastructure</option>
+            <option value="3. Designing for Security & Compliance">3. Designing for Security & Compliance</option>
+            <option value="4. Analyzing & Optimizing Processes">4. Analyzing & Optimizing Processes</option>
+            <option value="5. Managing Implementation">5. Managing Implementation</option>
+            <option value="6. Solution & Operations Excellence">6. Solution & Operations Excellence</option>
+          </select>
+        </div>
+
+        <form id="formAddError" class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end bg-slate-50 p-4 rounded-lg border border-slate-200">
+          <div class="sm:col-span-3">
+            <label class="block text-xs font-medium text-slate-700 mb-1">Exam Domain</label>
+            <select id="errDomain" class="w-full px-3 py-2 text-xs bg-white border border-slate-200 rounded-md focus:outline-none focus:border-gcpBlue">
+              <option value="1. Designing & Planning Architecture">1. Designing & Planning Architecture</option>
+              <option value="2. Managing & Provisioning Infrastructure">2. Managing & Provisioning Infrastructure</option>
+              <option value="3. Designing for Security & Compliance">3. Designing for Security & Compliance</option>
+              <option value="4. Analyzing & Optimizing Processes">4. Analyzing & Optimizing Processes</option>
+              <option value="5. Managing Implementation">5. Managing Implementation</option>
+              <option value="6. Solution & Operations Excellence">6. Solution & Operations Excellence</option>
+            </select>
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-medium text-slate-700 mb-1">Case Study</label>
+            <select id="errCaseStudy" class="w-full px-3 py-2 text-xs bg-white border border-slate-200 rounded-md focus:outline-none focus:border-gcpBlue">
+              <option value="General / Standalone">General / Standalone</option>
+              <option value="Altostrat Media">Altostrat Media</option>
+              <option value="Cymbal Retail">Cymbal Retail</option>
+              <option value="EHR Healthcare">EHR Healthcare</option>
+              <option value="KnightMotives Automotive">KnightMotives Automotive</option>
+              <option value="Cymbal Direct (Cohort)">Cymbal Direct (Cohort)</option>
+            </select>
+          </div>
+          <div class="sm:col-span-3">
+            <label class="block text-xs font-medium text-slate-700 mb-1">Root Cause (Why Wrong)</label>
+            <input id="errRootCause" type="text" required placeholder="e.g., Confused VPC Peering with Shared VPC" class="w-full px-3 py-2 text-xs bg-white border border-slate-200 rounded-md focus:outline-none focus:border-gcpBlue" />
+          </div>
+          <div class="sm:col-span-4">
+            <label class="block text-xs font-medium text-slate-700 mb-1">Corrective Rule / Action Item</label>
+            <div class="flex gap-2">
+              <input id="errAction" type="text" required placeholder="e.g., Use Shared VPC for centralized IAM & firewall control" class="w-full px-3 py-2 text-xs bg-white border border-slate-200 rounded-md focus:outline-none focus:border-gcpBlue" />
+              <button type="submit" class="px-3.5 py-2 text-xs font-medium text-white bg-slate-900 rounded-md hover:bg-slate-800 whitespace-nowrap">
+                Add Entry
+              </button>
+            </div>
+          </div>
+        </form>
+
+        <div class="overflow-x-auto border border-slate-200 rounded-lg">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                <th class="py-2.5 px-4">Domain</th>
+                <th class="py-2.5 px-4">Case Study</th>
+                <th class="py-2.5 px-4">Root Cause</th>
+                <th class="py-2.5 px-4">Corrective Rule / Action</th>
+                <th class="py-2.5 px-4 text-right">Remove</th>
+              </tr>
+            </thead>
+            <tbody id="errorTableBody" class="divide-y divide-slate-200 text-xs"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- External Official Resources Grid -->
+      <div class="bg-white border border-slate-200 rounded-xl p-5 space-y-4">
+        <div>
+          <h2 class="text-base font-semibold text-slate-900">External Official &amp; Community Practice References</h2>
+          <p class="text-xs text-slate-500 mt-0.5">
+            Supplement your Cohort Drive materials with official Google Cloud documentation and practice exam banks.
+          </p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="resourcesGrid"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <div>Vinay's GCP PCA Study Planner &bull; Cohort PCA10-GETCERT/2026.11.03 &bull; Exam Date: Jan 17, 2027</div>
+      <div>All progress saved locally in browser storage. Use Export JSON for backups.</div>
+    </div>
+  </footer>
+
+  <script>
+    /***************************************************************************
+     * 1. COHORT DRIVE RESOURCES (EXT_PCA10-GETCERT/2026.11.03)
+     ***************************************************************************/
+    const EXAM_DATE_STR = '2027-01-17';
+    const INITIAL_CREDITS = 300;
+
+    const COHORT_SUBFOLDERS = [
+      {
+        name: 'MODULES',
+        desc: 'Module 0–4 slide decks & Diagnostic_Questions_PCA.pdf',
+        url: 'https://drive.google.com/drive/folders/1RPVLeMj52gaU5NdQ1i-IDR53tEh6VtWr?resourcekey=0-w0VwqlHWllTs76yIgqg5qA'
+      },
+      {
+        name: 'RESOURCES',
+        desc: 'Kickoff deck, Learning Plan template & Google Skills Activation guide',
+        url: 'https://drive.google.com/drive/folders/16LrHlfGOkdbXMfN2bE-ZFc0xxNBADEAT?resourcekey=0-8JjpiAv8d2nRmByHI47keA'
+      },
+      {
+        name: 'RECORDINGS',
+        desc: 'Weekly 90-minute live Exam Guide Review session videos',
+        url: 'https://drive.google.com/drive/folders/1jalU6IA7RmXI3gUt4Z1Hg6zdYN8kHiG1?resourcekey=0-1X54gihopVcX2L1JosVPCQ'
+      },
+      {
+        name: 'Documents by Trainer',
+        desc: 'Observability, SLIs/SLOs, Error Budgets & Avoiding Customer Pain PDFs',
+        url: 'https://drive.google.com/drive/folders/15bUeUqxDwCd1aeM7rfxbCmeyU3ab0b0_?resourcekey=0-5OYFY5qmRN1KUAkfyA8-dA'
+      }
+    ];
+
+    const COHORT_MODULES = [
+      {
+        tag: 'Module 0',
+        title: 'Week 1 Preparing_for_PCA_Module_0 Version 2.0.pdf',
+        desc: 'Program orientation, exam structure, official case studies overview & study strategy.',
+        url: 'https://drive.google.com/file/d/1LU1feZ0XGiTLe_LXO_B2iv5bnUm4mgpE/view?usp=drivesdk&resourcekey=0-MTTZHKMaHFSppmInAjzyoQ'
+      },
+      {
+        tag: 'Module 1',
+        title: 'Week 2 Preparing_for_PCA_Module_1_Version2.pdf',
+        desc: 'Designing & Planning Architecture (Section 1): business/technical requirements, Cymbal Direct & database/compute trade-offs.',
+        url: 'https://drive.google.com/file/d/1njz1ZZ3WyX0iv_XM9v7KLgcOP2nRQUDP/view?usp=drivesdk&resourcekey=0-O88kKuqSEY_kHiLX3abSsQ'
+      },
+      {
+        tag: 'Module 2',
+        title: 'Week 3 Preparing_for_PCA_Module_2_Version2.0.pdf',
+        desc: 'Managing & Provisioning Infrastructure (Section 2): VPCs, Shared VPC, Hybrid Interconnect, Load Balancing, Storage & GKE.',
+        url: 'https://drive.google.com/file/d/1PPKwfrr_1bUDL4QHKcXY6wFeQNGGnKaN/view?usp=drivesdk&resourcekey=0-6uPsqCZ8ksQ3c0tH5pOvsg'
+      },
+      {
+        tag: 'Module 3',
+        title: 'Week 4 Preparing_for_PCA_Module_3_Version2.0.pdf',
+        desc: 'Security, Compliance & Process Optimization (Sections 3 & 4): IAM, Org Policies, KMS, VPC-SC, FinOps & EHR Healthcare.',
+        url: 'https://drive.google.com/file/d/1b2oItz8Wx_QR0AYEEfdUes0Tc-mmBNkv/view?usp=drivesdk&resourcekey=0-KaV1O8454VSg4mmW2bZbRw'
+      },
+      {
+        tag: 'Module 4',
+        title: 'Week 5 Preparing_for_PCA_Module_4_Version2.0.pdf',
+        desc: 'Implementation & Operations Excellence (Sections 5 & 6): Terraform, Cloud Build, Apigee, Observability, SRE & Altostrat Media.',
+        url: 'https://drive.google.com/file/d/1TqUK9XJ1QU1Q-E3ngS3dkpeinfpkO2PX/view?usp=drivesdk&resourcekey=0-7ui_eQfUQNHR2CVRX71HlQ'
+      },
+      {
+        tag: 'Question Bank',
+        title: 'Diagnostic_Questions_PCA.pdf',
+        desc: 'Full cohort diagnostic question bank with trainer rationales across all 6 PCA exam domains.',
+        url: 'https://drive.google.com/file/d/1mnj_YkWnVK-erV8pe6OrawylkaesHNfY/view?usp=drivesdk&resourcekey=0-k7G55F6BA6jxGe-Zlw7tGw'
+      }
+    ];
+
+    const COHORT_TRAINER_DOCS = [
+      {
+        tag: 'Trainer Guide',
+        title: '02_Avoiding_Customer_Pain.pdf',
+        desc: 'Four Golden Signals (Latency, Traffic, Errors, Saturation), SLIs/SLOs/SLAs, Cloud Monitoring & Incident Response.',
+        url: 'https://drive.google.com/file/d/1u6m6YzA1ziqCmFjpY8P31EgCZI6REt_L/view?usp=drivesdk&resourcekey=0-WqpDPZg3LQUo3w_Qcmudzw'
+      },
+      {
+        tag: 'Practice Guide',
+        title: 'GCP_Professional_Cloud_Architect_Practice_Guide__Observability,_SLIs,_SLOs_&_Error_Budgets.pdf',
+        desc: 'Ratio-based SLIs, error budget burn policies, Ops Agent, BigQuery audit log sinks & practice scenarios.',
+        url: 'https://drive.google.com/file/d/1DGp73t6TTtmMfEZ76AZ_urn-a-YHCG1P/view?usp=drivesdk&resourcekey=0-TTLqbCmQXVEcHzrwmgDi6g'
+      },
+      {
+        tag: 'Learning Plan',
+        title: 'PCA10-GETCERT_2026.11.03_LEARNING PLAN + PROGRAM DETAILS _TEMPLATE.pdf',
+        desc: 'Official 6-week cohort course list, 7 skill badges (6 Required + 1 Mandatory ADK), and voucher eligibility rules.',
+        url: 'https://drive.google.com/file/d/1LYug2mJRzE0uSy3h3e8UV56SD7QkL8sS/view?usp=drivesdk&resourcekey=0-shDR7X7s2NBtEyWEc_nXxw'
+      },
+      {
+        tag: 'Kickoff Deck',
+        title: 'PCA10-GETCERT_2026.11.03_KICKOFF TEMPLATE.pdf',
+        desc: 'Cohort timeline, trainer contacts, Google Group community channels & certification journey overview.',
+        url: 'https://drive.google.com/file/d/16cxg-cYLsq0Z7ef-4e_ihR9Jd3y5vWm6/view?usp=drivesdk&resourcekey=0-1bERUwAoPF_2Uu2ZabnwGA'
+      },
+      {
+        tag: 'Setup Guide',
+        title: 'Google_Skills _Activation Step by Step guide.pdf',
+        desc: 'Step-by-step instructions to activate your 6-month Google Skills credits and make your profile public for the voucher.',
+        url: 'https://drive.google.com/file/d/1W_cP7koI-j_0xT_PLmtJ8pF7q5YwPbN9/view?usp=drivesdk&resourcekey=0-qSGpnURr-77iehEdvRr8cg'
+      }
+    ];
+
+    const COHORT_RECORDINGS = [
+      {
+        num: 'Session #1',
+        date: 'Nov 03, 2026',
+        title: 'Kickoff & Module 0: Exam Guide & Case Studies Orientation',
+        status: 'Recorded',
+        url: 'https://drive.google.com/file/d/139x1i75_3mQ8V2Z6vL0_k9P4nR8tW5yX/view?usp=drivesdk'
+      },
+      {
+        num: 'Session #2',
+        date: 'Nov 10, 2026',
+        title: 'Module 1 Review: Designing & Planning Cloud Architecture',
+        status: 'Recorded',
+        url: 'https://drive.google.com/file/d/184m2k96_4nR9W3A7wM1_l0Q5oS9uX6zY/view?usp=drivesdk'
+      },
+      {
+        num: 'Session #3',
+        date: 'Nov 17, 2026',
+        title: 'Module 2 Review: VPC Networking, Hybrid & Infrastructure',
+        status: 'Recorded',
+        url: 'https://drive.google.com/file/d/127p4n18_6pT1Y5C9yO3_n2S7qU1wZ8bA/view?usp=drivesdk'
+      },
+      {
+        num: 'Session #4',
+        date: 'Nov 24, 2026',
+        title: 'Module 3 Review: Security, Containers & Altostrat Media',
+        status: 'Recorded',
+        url: 'https://drive.google.com/file/d/151r6p30_8rV3A7E1aQ5_p4U9sW3yB0dC/view?usp=drivesdk'
+      },
+      {
+        num: 'Session #5',
+        date: 'Dec 01, 2026',
+        title: 'Module 4 Review: Implementation, Observability & SRE',
+        status: 'Check RECORDINGS Folder',
+        url: 'https://drive.google.com/drive/folders/1jalU6IA7RmXI3gUt4Z1Hg6zdYN8kHiG1?resourcekey=0-1X54gihopVcX2L1JosVPCQ'
+      },
+      {
+        num: 'Session #6',
+        date: 'Dec 08, 2026',
+        title: 'Final Exam Readiness Q&A, Diagnostic Review & Voucher Wrap-Up',
+        status: 'Upcoming Live (11am CDT)',
+        url: 'https://drive.google.com/drive/folders/1jalU6IA7RmXI3gUt4Z1Hg6zdYN8kHiG1?resourcekey=0-1X54gihopVcX2L1JosVPCQ'
+      }
+    ];
+
+    const VOUCHER_MILESTONES = [
+      { id: 'vm1', label: 'Activate Google Skills account & set public profile URL (per Google_Skills_Activation guide)' },
+      { id: 'vm2', label: 'Complete Mandatory Skill Badge: Engineer AI Agents with Agent Development Kit (ADK)' },
+      { id: 'vm3', label: 'Complete at least 5 of the 6 Required Cohort Skill Badges (check off in Tab 5)' },
+      { id: 'vm4', label: 'Submit Cohort Exam Voucher Request Form before Dec 29, 2026 deadline' },
+      { id: 'vm5', label: 'Verify Pearson VUE / Kryterion exam appointment for Jan 17, 2027 (before Jan 20 cohort cutoff)' }
+    ];
+
+    /***************************************************************************
+     * 2. 48-DAY STUDY CALENDAR (DEC 1, 2026 - JAN 17, 2027, 20+ HRS/WEEK)
+     ***************************************************************************/
+    const STUDY_DAYS = [
+      // WEEK 1: Dec 1 - Dec 7 (21.5 hrs)
+      {
+        dayNum: 1, date: '2026-12-01', week: 1, phase: 'Phase 1', hours: 3.0,
+        theme: 'Cohort Kickoff, Module 0 & GCP Resource Hierarchy',
+        domains: ['Section 1 (25%)'], caseStudy: 'All Case Studies',
+        driveRef: { label: 'Open Module 0 PDF', url: 'https://drive.google.com/file/d/1LU1feZ0XGiTLe_LXO_B2iv5bnUm4mgpE/view?usp=drivesdk&resourcekey=0-MTTZHKMaHFSppmInAjzyoQ' },
+        tasks: [
+          'Review Week 1 Preparing_for_PCA_Module_0 Version 2.0.pdf & Official PCA Exam Guide PDF.',
+          'Activate Google Skills credits using Google_Skills_Activation guide & make profile public for voucher tracking.',
+          'Master GCP Resource Hierarchy (Org, Folders, Projects, Billing) & Google Cloud Well-Architected Framework.'
+        ],
+        cli: 'gcloud init && gcloud projects list && gcloud config set project [PROJECT_ID]'
+      },
+      {
+        dayNum: 2, date: '2026-12-02', week: 1, phase: 'Phase 1', hours: 3.0,
+        theme: 'Module 1: Compute Options, Custom VMs & Managed Instance Groups',
+        domains: ['Section 1 (25%)', 'Section 2 (17.5%)'], caseStudy: 'Altostrat Media',
+        driveRef: { label: 'Open Module 1 PDF', url: 'https://drive.google.com/file/d/1njz1ZZ3WyX0iv_XM9v7KLgcOP2nRQUDP/view?usp=drivesdk&resourcekey=0-O88kKuqSEY_kHiLX3abSsQ' },
+        tasks: [
+          'Study Week 2 Preparing_for_PCA_Module_1_Version2.pdf (Business & Technical Requirements).',
+          'Complete Course: Google Cloud Fundamentals: Core Infrastructure + custom machine types (e.g., e2-custom-4-30720) & Spot VMs.',
+          'Read Altostrat Media case study; map legacy on-prem VMware migration vs. stateless autoscaling.'
+        ],
+        cli: 'gcloud compute instances create web-1 --machine-type=e2-custom-4-30720 --zone=us-central1-a'
+      },
+      {
+        dayNum: 3, date: '2026-12-03', week: 1, phase: 'Phase 1', hours: 3.0,
+        theme: 'Required Skill Badge #1: Set Up an App Dev Environment on Google Cloud',
+        domains: ['Section 1 (25%)', 'Section 2 (17.5%)'], caseStudy: 'Cymbal Retail',
+        driveRef: { label: 'Open Learning Plan PDF', url: 'https://drive.google.com/file/d/1LYug2mJRzE0uSy3h3e8UV56SD7QkL8sS/view?usp=drivesdk&resourcekey=0-shDR7X7s2NBtEyWEc_nXxw' },
+        tasks: [
+          'Complete Required Cohort Skill Badge: Set Up an App Dev Environment on Google Cloud (GCS, IAM, Pub/Sub, Cloud Run functions).',
+          'Compare Compute Engine vs. GKE (Standard/Autopilot) vs. Cloud Run vs. Cloud Run functions.',
+          'Read Cymbal Retail case study; map bursty flash-sale checkout traffic.'
+        ],
+        cli: 'gcloud run deploy checkout-svc --image=REGION-docker.pkg.dev/... --platform=managed'
+      },
+      {
+        dayNum: 4, date: '2026-12-04', week: 1, phase: 'Phase 1', hours: 2.5,
+        theme: 'Object, Block & File Storage: Cloud Storage Lifecycle, Persistent Disk & Filestore',
+        domains: ['Section 2 (17.5%)'], caseStudy: 'Altostrat Media',
+        driveRef: { label: 'Open Module 1 PDF', url: 'https://drive.google.com/file/d/1njz1ZZ3WyX0iv_XM9v7KLgcOP2nRQUDP/view?usp=drivesdk&resourcekey=0-O88kKuqSEY_kHiLX3abSsQ' },
+        tasks: [
+          'Complete Course: Essential Google Cloud Infrastructure: Core Services (Storage & Disks).',
+          'Master Cloud Storage classes (Standard, Nearline, Coldline, Archive), Object Lifecycle rules & Autoclass.',
+          'Compare Persistent Disk, Hyperdisk, Local SSD, and Filestore (NFS) for media rendering.'
+        ],
+        cli: 'gcloud storage buckets create gs://altostrat-media-lake --location=US --default-storage-class=STANDARD'
+      },
+      {
+        dayNum: 5, date: '2026-12-05', week: 1, phase: 'Phase 1', hours: 4.0,
+        theme: 'Database Decision Tree: Cloud SQL, AlloyDB, Cloud Spanner & Firestore',
+        domains: ['Section 1 (25%)', 'Section 2 (17.5%)'], caseStudy: 'Cymbal Retail',
+        driveRef: { label: 'Open Diagnostic Questions PDF', url: 'https://drive.google.com/file/d/1mnj_YkWnVK-erV8pe6OrawylkaesHNfY/view?usp=drivesdk&resourcekey=0-k7G55F6BA6jxGe-Zlw7tGw' },
+        tasks: [
+          'Build database selection matrix: Cloud SQL vs. AlloyDB vs. Cloud Spanner (global horizontal ACID) vs. Firestore.',
+          'Complete Course: Elastic Google Cloud Infrastructure: Scaling and Automation.',
+          'Draft 1-page cheat sheets for Altostrat Media and Cymbal Retail in Tab 4.'
+        ],
+        cli: 'gcloud spanner instances create cymbal-global-inv --config=nam3 --nodes=1'
+      },
+      {
+        dayNum: 6, date: '2026-12-06', week: 1, phase: 'Phase 1', hours: 3.5,
+        theme: 'Analytics & Streaming Pipelines: BigQuery, Bigtable, Pub/Sub & Dataflow',
+        domains: ['Section 1 (25%)', 'Section 2 (17.5%)'], caseStudy: 'KnightMotives Automotive',
+        driveRef: { label: 'Open Session #2 Recording', url: 'https://drive.google.com/file/d/184m2k96_4nR9W3A7wM1_l0Q5oS9uX6zY/view?usp=drivesdk' },
+        tasks: [
+          'Watch Cohort Recording #2 (Module 1 Trainer Review) & review Cymbal Direct IoT/Dataflow architecture.',
+          'Contrast BigQuery (SQL data warehouse) vs. Cloud Bigtable (sub-10ms IoT/telemetry wide-column).',
+          'Read EHR Healthcare & KnightMotives Automotive case studies.'
+        ],
+        cli: 'bq mk --dataset project_id:vehicle_telemetry && gcloud pubsub topics create sensor-stream'
+      },
+      {
+        dayNum: 7, date: '2026-12-07', week: 1, phase: 'Phase 1', hours: 2.5,
+        theme: 'Week 1 Diagnostic Drill (Domain 1) & Case Study Matrix',
+        domains: ['Section 1 (25%)', 'Section 2 (17.5%)'], caseStudy: 'All Case Studies',
+        driveRef: { label: 'Open Diagnostic Questions PDF', url: 'https://drive.google.com/file/d/1mnj_YkWnVK-erV8pe6OrawylkaesHNfY/view?usp=drivesdk&resourcekey=0-k7G55F6BA6jxGe-Zlw7tGw' },
+        tasks: [
+          'Solve Domain 1 questions in Diagnostic_Questions_PCA.pdf & complete the interactive drill in Tab 6.',
+          'Finish 1-page cheat sheets for EHR Healthcare and KnightMotives Automotive.',
+          'Log any missed questions in the Closed-Loop Error Log.'
+        ],
+        cli: 'Review: Compute, Storage, Spanner vs Bigtable vs BigQuery decision triggers'
+      },
+
+      // WEEK 2: Dec 8 - Dec 14 (22.0 hrs)
+      {
+        dayNum: 8, date: '2026-12-08', week: 2, phase: 'Phase 1', hours: 3.0,
+        theme: 'Module 2: VPC Fundamentals, RFC 1918 Subnets, Routes & Firewall Policies',
+        domains: ['Section 2 (17.5%)'], caseStudy: 'EHR Healthcare',
+        driveRef: { label: 'Open Module 2 PDF', url: 'https://drive.google.com/file/d/1PPKwfrr_1bUDL4QHKcXY6wFeQNGGnKaN/view?usp=drivesdk&resourcekey=0-6uPsqCZ8ksQ3c0tH5pOvsg' },
+        tasks: [
+          'Study Week 3 Preparing_for_PCA_Module_2_Version2.0.pdf & Course: Networking in Google Cloud: Network Architecture.',
+          'Practice custom-mode VPC creation with RFC 1918 Class B (172.16.0.0/12) non-overlapping subnets.',
+          'Attend/watch Live Session #6 (Dec 8, 11:00 AM CDT) for final trainer Q&A.'
+        ],
+        cli: 'gcloud compute networks create custom-vpc --subnet-mode=custom'
+      },
+      {
+        dayNum: 9, date: '2026-12-09', week: 2, phase: 'Phase 1', hours: 3.0,
+        theme: 'Shared VPC, VPC Network Peering, Cloud NAT & Private Service Connect',
+        domains: ['Section 1 (25%)', 'Section 2 (17.5%)'], caseStudy: 'EHR Healthcare',
+        driveRef: { label: 'Open Session #3 Recording', url: 'https://drive.google.com/file/d/127p4n18_6pT1Y5C9yO3_n2S7qU1wZ8bA/view?usp=drivesdk' },
+        tasks: [
+          'Watch Cohort Recording #3 (Module 2 Networking Review).',
+          'Contrast Shared VPC (centralized network/security team, host/service projects) vs. VPC Peering (non-transitive).',
+          'Master Private Google Access, Cloud NAT, and Private Service Connect (PSC).'
+        ],
+        cli: 'gcloud compute shared-vpc enable host-project-id'
+      },
+      {
+        dayNum: 10, date: '2026-12-10', week: 2, phase: 'Phase 1', hours: 3.0,
+        theme: 'Required Skill Badge #2: Implement Load Balancing on Compute Engine',
+        domains: ['Section 2 (17.5%)'], caseStudy: 'Cymbal Retail',
+        driveRef: { label: 'Open Learning Plan PDF', url: 'https://drive.google.com/file/d/1LYug2mJRzE0uSy3h3e8UV56SD7QkL8sS/view?usp=drivesdk&resourcekey=0-shDR7X7s2NBtEyWEc_nXxw' },
+        tasks: [
+          'Complete Required Cohort Skill Badge: Implement Load Balancing on Compute Engine.',
+          'Master Load Balancer decision tree: Global External Application LB, Proxy Network LB, Passthrough Network LB, Internal LBs.',
+          'Study Cloud CDN caching & Cloud Armor WAF/DDoS protection policies.'
+        ],
+        cli: 'gcloud compute security-policies create cymbal-waf --description="Cloud Armor policy"'
+      },
+      {
+        dayNum: 11, date: '2026-12-11', week: 2, phase: 'Phase 1', hours: 2.5,
+        theme: 'Hybrid Connectivity: HA VPN, Dedicated/Partner Interconnect & Cloud DNS',
+        domains: ['Section 1 (25%)', 'Section 2 (17.5%)'], caseStudy: 'EHR Healthcare',
+        driveRef: { label: 'Open Module 2 PDF', url: 'https://drive.google.com/file/d/1PPKwfrr_1bUDL4QHKcXY6wFeQNGGnKaN/view?usp=drivesdk&resourcekey=0-6uPsqCZ8ksQ3c0tH5pOvsg' },
+        tasks: [
+          'Compare HA VPN (99.99% SLA over internet) vs. Dedicated Interconnect (dual-metro 99.99% SLA, 10/100 Gbps) vs. Partner Interconnect.',
+          'Study Cloud Router dynamic BGP routing, MED values & Cloud DNS forwarding/peering zones.',
+          'Map EHR Healthcare dual-metro Dedicated Interconnect topology.'
+        ],
+        cli: 'gcloud compute routers create ehr-bgp-router --network=custom-vpc --asn=65001'
+      },
+      {
+        dayNum: 12, date: '2026-12-12', week: 2, phase: 'Phase 1', hours: 4.0,
+        theme: 'Mandatory Skill Badge: Engineer AI Agents with Agent Development Kit (ADK)',
+        domains: ['Section 1 (25%)', 'Section 2 (17.5%)'], caseStudy: 'KnightMotives Automotive',
+        driveRef: { label: 'Open Learning Plan PDF', url: 'https://drive.google.com/file/d/1LYug2mJRzE0uSy3h3e8UV56SD7QkL8sS/view?usp=drivesdk&resourcekey=0-shDR7X7s2NBtEyWEc_nXxw' },
+        tasks: [
+          'Complete MANDATORY Skill Badge: Engineer AI Agents with Agent Development Kit (ADK) (cannot be skipped for voucher).',
+          'Complete Course: Introduction to AI and Machine Learning on Google Cloud.',
+          'Study AI Hypercomputer, GPUs/TPUs, Vertex AI, Agent Platform & RAG architectures.'
+        ],
+        cli: 'gcloud ai endpoints list --region=us-central1'
+      },
+      {
+        dayNum: 13, date: '2026-12-13', week: 2, phase: 'Phase 1', hours: 3.5,
+        theme: 'Required Skill Badge #3: Develop Serverless Applications on Cloud Run',
+        domains: ['Section 2 (17.5%)', 'Section 5 (12.5%)'], caseStudy: 'Cymbal Retail',
+        driveRef: { label: 'Open Learning Plan PDF', url: 'https://drive.google.com/file/d/1LYug2mJRzE0uSy3h3e8UV56SD7QkL8sS/view?usp=drivesdk&resourcekey=0-shDR7X7s2NBtEyWEc_nXxw' },
+        tasks: [
+          'Complete Required Cohort Skill Badge: Develop Serverless Applications on Cloud Run.',
+          'Practice Cloud Run revisions, traffic splitting, Eventarc triggers & VPC connectors.',
+          'Update Voucher Checklist in Tab 1 (3 Skill Badges completed!).'
+        ],
+        cli: 'gcloud run services update-traffic svc-name --to-revisions=rev2=20,rev1=80'
+      },
+      {
+        dayNum: 14, date: '2026-12-14', week: 2, phase: 'Phase 1', hours: 3.0,
+        theme: 'Week 2 Diagnostic Drill (Domain 2) & Network Topology Whiteboarding',
+        domains: ['Section 2 (17.5%)'], caseStudy: 'All Case Studies',
+        driveRef: { label: 'Open Diagnostic Questions PDF', url: 'https://drive.google.com/file/d/1mnj_YkWnVK-erV8pe6OrawylkaesHNfY/view?usp=drivesdk&resourcekey=0-k7G55F6BA6jxGe-Zlw7tGw' },
+        tasks: [
+          'Solve Domain 2 questions in Diagnostic_Questions_PCA.pdf.',
+          'Draw Shared VPC, Hybrid Interconnect & Load Balancing diagrams from memory.',
+          'Log weak spots in the Closed-Loop Error Log.'
+        ],
+        cli: 'Review: Shared VPC vs Peering, HA VPN vs Dedicated Interconnect, Cloud Run'
+      },
+
+      // WEEK 3: Dec 15 - Dec 21 (22.0 hrs)
+      {
+        dayNum: 15, date: '2026-12-15', week: 3, phase: 'Phase 2', hours: 3.0,
+        theme: 'Module 3: Cloud IAM, Service Accounts, Workload Identity & Least Privilege',
+        domains: ['Section 3 (17.5%)'], caseStudy: 'EHR Healthcare',
+        driveRef: { label: 'Open Module 3 PDF', url: 'https://drive.google.com/file/d/1b2oItz8Wx_QR0AYEEfdUes0Tc-mmBNkv/view?usp=drivesdk&resourcekey=0-KaV1O8454VSg4mmW2bZbRw' },
+        tasks: [
+          'Study Week 4 Preparing_for_PCA_Module_3_Version2.0.pdf & Course: Managing Security in Google Cloud.',
+          'Master IAM policy inheritance, Predefined vs. Custom roles, IAM Conditions, Deny policies & Workload Identity Federation.',
+          'Watch Cohort Recording #4 (Security, Containers & Altostrat Media).'
+        ],
+        cli: 'gcloud projects add-iam-policy-binding PROJECT_ID --member="serviceAccount:..." --role="roles/..."'
+      },
+      {
+        dayNum: 16, date: '2026-12-16', week: 3, phase: 'Phase 2', hours: 3.0,
+        theme: 'Required Skill Badge #4: Implement Cloud Security Fundamentals on Google Cloud',
+        domains: ['Section 3 (17.5%)'], caseStudy: 'EHR Healthcare',
+        driveRef: { label: 'Open Learning Plan PDF', url: 'https://drive.google.com/file/d/1LYug2mJRzE0uSy3h3e8UV56SD7QkL8sS/view?usp=drivesdk&resourcekey=0-shDR7X7s2NBtEyWEc_nXxw' },
+        tasks: [
+          'Complete Required Cohort Skill Badge: Implement Cloud Security Fundamentals on Google Cloud.',
+          'Master Organization Policy constraints (e.g., constraints/compute.vmExternalIpAccess list constraints, uniform bucket access, resource locations).',
+          'Verify 4 Skill Badges completed toward voucher requirement.'
+        ],
+        cli: 'gcloud resource-manager org-policies describe compute.vmExternalIpAccess --project=PROJECT_ID'
+      },
+      {
+        dayNum: 17, date: '2026-12-17', week: 3, phase: 'Phase 2', hours: 3.0,
+        theme: 'Encryption & Secrets: Cloud KMS, CMEK, CSEK, Cloud EKM, HSM & Secret Manager',
+        domains: ['Section 3 (17.5%)'], caseStudy: 'EHR Healthcare',
+        driveRef: { label: 'Open Module 3 PDF', url: 'https://drive.google.com/file/d/1b2oItz8Wx_QR0AYEEfdUes0Tc-mmBNkv/view?usp=drivesdk&resourcekey=0-KaV1O8454VSg4mmW2bZbRw' },
+        tasks: [
+          'Contrast Google-managed encryption vs. CMEK (Cloud KMS) vs. CSEK vs. Cloud EKM vs. Cloud HSM.',
+          'Learn Secret Manager rotation & IAM separation of duties vs. Cloud KMS.',
+          'Map encryption key control for EHR Healthcare PHI.'
+        ],
+        cli: 'gcloud kms keys create phi-key --location=us --keyring=ehr-ring --purpose=encryption'
+      },
+      {
+        dayNum: 18, date: '2026-12-18', week: 3, phase: 'Phase 2', hours: 3.0,
+        theme: 'VPC Service Controls, Access Context Manager & Data Exfiltration Defense',
+        domains: ['Section 3 (17.5%)'], caseStudy: 'EHR Healthcare',
+        driveRef: { label: 'Open Module 3 PDF', url: 'https://drive.google.com/file/d/1b2oItz8Wx_QR0AYEEfdUes0Tc-mmBNkv/view?usp=drivesdk&resourcekey=0-KaV1O8454VSg4mmW2bZbRw' },
+        tasks: [
+          'Deep-dive into VPC Service Controls (VPC-SC): service perimeters, perimeter bridges, ingress/egress rules & dry-run mode.',
+          'Understand Context-Aware Access (Chrome Enterprise Premium / IAP) with Access Context Manager.',
+          'Practice reading VPC-SC violation logs in Cloud Audit Logs.'
+        ],
+        cli: 'gcloud access-context-manager perimeters list --policy=POLICY_ID'
+      },
+      {
+        dayNum: 19, date: '2026-12-19', week: 3, phase: 'Phase 2', hours: 4.0,
+        theme: 'Required Skill Badge #5: Manage Kubernetes in Google Cloud (GKE Security & Ops)',
+        domains: ['Section 2 (17.5%)', 'Section 3 (17.5%)'], caseStudy: 'Cymbal Retail',
+        driveRef: { label: 'Open Learning Plan PDF', url: 'https://drive.google.com/file/d/1LYug2mJRzE0uSy3h3e8UV56SD7QkL8sS/view?usp=drivesdk&resourcekey=0-shDR7X7s2NBtEyWEc_nXxw' },
+        tasks: [
+          'Complete Required Cohort Skill Badge: Manage Kubernetes in Google Cloud.',
+          'Complete Course: Manage Scalable Workloads in GKE (HPA, VPA, Cluster Autoscaler, Node Auto-Provisioning, Workload Identity).',
+          'Milestone: 5/6 Required Badges + Mandatory ADK Badge DONE -> Voucher Eligible!'
+        ],
+        cli: 'gcloud container clusters get-credentials prod-cluster --region=us-central1'
+      },
+      {
+        dayNum: 20, date: '2026-12-20', week: 3, phase: 'Phase 2', hours: 3.5,
+        theme: 'Sensitive Data Protection (DLP), Assured Workloads & Security Command Center',
+        domains: ['Section 3 (17.5%)'], caseStudy: 'EHR Healthcare',
+        driveRef: { label: 'Open Session #4 Recording', url: 'https://drive.google.com/file/d/151r6p30_8rV3A7E1aQ5_p4U9sW3yB0dC/view?usp=drivesdk' },
+        tasks: [
+          'Study Sensitive Data Protection (Cloud DLP) de-identification/masking before BigQuery ingestion.',
+          'Review HIPAA BAA, GDPR, PCI-DSS, Assured Workloads (data residency) & Security Command Center (SCC).',
+          'Audit all 4 case studies for security & compliance gaps.'
+        ],
+        cli: 'gcloud scc findings list ORG_ID --filter="state=\"ACTIVE\""'
+      },
+      {
+        dayNum: 21, date: '2026-12-21', week: 3, phase: 'Phase 2', hours: 2.5,
+        theme: 'Week 3 Diagnostic Drill (Domain 3) & Submit Exam Voucher Form Early',
+        domains: ['Section 3 (17.5%)'], caseStudy: 'EHR Healthcare',
+        driveRef: { label: 'Open Diagnostic Questions PDF', url: 'https://drive.google.com/file/d/1mnj_YkWnVK-erV8pe6OrawylkaesHNfY/view?usp=drivesdk&resourcekey=0-k7G55F6BA6jxGe-Zlw7tGw' },
+        tasks: [
+          'Solve Domain 3 questions in Diagnostic_Questions_PCA.pdf.',
+          'Submit Cohort Exam Voucher Request Form (well ahead of Dec 29, 2026 deadline) with public Google Skills URL.',
+          'Log security distractors in Closed-Loop Error Log.'
+        ],
+        cli: 'Verify: Public Google Skills Profile URL + 5 Required + 1 Mandatory ADK Badge'
+      },
+
+      // WEEK 4: Dec 22 - Dec 28 (20.5 hrs)
+      {
+        dayNum: 22, date: '2026-12-22', week: 4, phase: 'Phase 2', hours: 3.0,
+        theme: 'Infrastructure as Code: Getting Started with Terraform for Google Cloud',
+        domains: ['Section 5 (12.5%)', 'Section 4 (15%)'], caseStudy: 'Altostrat Media',
+        driveRef: { label: 'Open Module 4 PDF', url: 'https://drive.google.com/file/d/1TqUK9XJ1QU1Q-E3ngS3dkpeinfpkO2PX/view?usp=drivesdk&resourcekey=0-7ui_eQfUQNHR2CVRX71HlQ' },
+        tasks: [
+          'Study Week 5 Preparing_for_PCA_Module_4_Version2.0.pdf & Course: Getting Started with Terraform for Google Cloud.',
+          'Master Terraform remote state in GCS (with state locking), modules, Cloud Foundation Toolkit & Infrastructure Manager.',
+          'Practice terraform init/plan/apply/import workflows.'
+        ],
+        cli: 'terraform init && terraform plan -out=tfplan && terraform apply tfplan'
+      },
+      {
+        dayNum: 23, date: '2026-12-23', week: 4, phase: 'Phase 2', hours: 3.0,
+        theme: 'CI/CD Pipelines, Artifact Registry, Cloud Build, Binary Authorization & Emulators',
+        domains: ['Section 4 (15%)', 'Section 5 (12.5%)'], caseStudy: 'Cymbal Retail',
+        driveRef: { label: 'Open Module 4 PDF', url: 'https://drive.google.com/file/d/1TqUK9XJ1QU1Q-E3ngS3dkpeinfpkO2PX/view?usp=drivesdk&resourcekey=0-7ui_eQfUQNHR2CVRX71HlQ' },
+        tasks: [
+          'Design secure software supply chains: Cloud Build, Artifact Registry (vulnerability scanning), Binary Authorization & Cloud Deploy.',
+          'Practice local testing with Google Cloud CLI Emulators (Pub/Sub, Bigtable, Firestore, Spanner) & Gemini Cloud Assist.',
+          'Map CI/CD canary rollouts for Cymbal Retail.'
+        ],
+        cli: 'gcloud builds submit --config=cloudbuild.yaml . && gcloud beta emulators pubsub start'
+      },
+      {
+        dayNum: 24, date: '2026-12-24', week: 4, phase: 'Phase 2', hours: 2.5,
+        theme: 'API Management (Apigee), Service Catalog & Event-Driven Architectures',
+        domains: ['Section 5 (12.5%)', 'Section 4 (15%)'], caseStudy: 'Cymbal Retail',
+        driveRef: { label: 'Open Module 4 PDF', url: 'https://drive.google.com/file/d/1TqUK9XJ1QU1Q-E3ngS3dkpeinfpkO2PX/view?usp=drivesdk&resourcekey=0-7ui_eQfUQNHR2CVRX71HlQ' },
+        tasks: [
+          'Compare Apigee API Management (monetization, OAuth/JWT mediation, rate limiting, developer portal) vs. API Gateway vs. Cloud Endpoints.',
+          'Understand Service Catalog for pre-approved enterprise IaC templates & Eventarc.',
+          'Map Apigee into Cymbal Retail external partner APIs.'
+        ],
+        cli: 'gcloud api-gateway apis list && gcloud eventarc triggers list'
+      },
+      {
+        dayNum: 25, date: '2026-12-25', week: 4, phase: 'Phase 2', hours: 2.5,
+        theme: 'Workload & Data Migration Strategies (Migrate to VMs, DMS, Transfer Appliance)',
+        domains: ['Section 1 (25%)', 'Section 5 (12.5%)'], caseStudy: 'Altostrat Media',
+        driveRef: { label: 'Open Module 1 PDF', url: 'https://drive.google.com/file/d/1njz1ZZ3WyX0iv_XM9v7KLgcOP2nRQUDP/view?usp=drivesdk&resourcekey=0-O88kKuqSEY_kHiLX3abSsQ' },
+        tasks: [
+          'Master the 4 migration strategies: Rehost (lift-and-shift), Replatform, Refactor & Retire/Replace.',
+          'Study Migration Center, Migrate to Virtual Machines, Migrate to Containers, Database Migration Service (DMS), Storage Transfer Service & Transfer Appliance.',
+          'Map phased migration plans for Altostrat Media.'
+        ],
+        cli: 'gcloud transfer jobs create gs://onprem-stage gs://altostrat-prod'
+      },
+      {
+        dayNum: 26, date: '2026-12-26', week: 4, phase: 'Phase 2', hours: 4.0,
+        theme: 'Required Skill Badge #6: Cloud Architecture: Design, Implement, and Manage',
+        domains: ['Section 1 (25%)', 'Section 4 (15%)'], caseStudy: 'All Case Studies',
+        driveRef: { label: 'Open Learning Plan PDF', url: 'https://drive.google.com/file/d/1LYug2mJRzE0uSy3h3e8UV56SD7QkL8sS/view?usp=drivesdk&resourcekey=0-shDR7X7s2NBtEyWEc_nXxw' },
+        tasks: [
+          'Complete Required Cohort Skill Badge #6: Cloud Architecture: Design, Implement, and Manage (100% of all 7 Cohort Badges completed!).',
+          'Complete Course: Reliable Google Cloud Infrastructure: Design and Process.',
+          'Master Disaster Recovery tiers (Cold backup/restore, Warm pilot light, Hot multi-region active-active) & RPO/RTO trade-offs.'
+        ],
+        cli: 'gcloud sql instances failover [INSTANCE_NAME]'
+      },
+      {
+        dayNum: 27, date: '2026-12-27', week: 4, phase: 'Phase 2', hours: 3.0,
+        theme: 'FinOps & Cost Optimization: CUDs, SUDs, Spot VMs, Billing Exports & Budgets',
+        domains: ['Section 4 (15%)'], caseStudy: 'All Case Studies',
+        driveRef: { label: 'Open Module 3 PDF', url: 'https://drive.google.com/file/d/1b2oItz8Wx_QR0AYEEfdUes0Tc-mmBNkv/view?usp=drivesdk&resourcekey=0-KaV1O8454VSg4mmW2bZbRw' },
+        tasks: [
+          'Master GCP cost levers: Committed Use Discounts (1-yr/3-yr resource vs. spend-based), Sustained Use Discounts, Spot VMs & Active Assist.',
+          'Configure Cloud Billing export to BigQuery + Looker Studio + programmatic budget alerts via Pub/Sub.',
+          'Review CapEx vs. OpEx and TCO justifications.'
+        ],
+        cli: 'gcloud billing budgets list --billing-account=BILLING_ID'
+      },
+      {
+        dayNum: 28, date: '2026-12-28', week: 4, phase: 'Phase 2', hours: 2.5,
+        theme: 'Week 4 Diagnostic Drill (Domains 4 & 5) & Final Voucher Cutoff Check',
+        domains: ['Section 4 (15%)', 'Section 5 (12.5%)'], caseStudy: 'All Case Studies',
+        driveRef: { label: 'Open Diagnostic Questions PDF', url: 'https://drive.google.com/file/d/1mnj_YkWnVK-erV8pe6OrawylkaesHNfY/view?usp=drivesdk&resourcekey=0-k7G55F6BA6jxGe-Zlw7tGw' },
+        tasks: [
+          'Solve Domains 4 & 5 questions in Diagnostic_Questions_PCA.pdf.',
+          'Confirm Exam Voucher Form is submitted before tomorrow’s Dec 29, 2026 cutoff.',
+          'Log weak spots in the Closed-Loop Error Log.'
+        ],
+        cli: 'Final Voucher Deadline Reminder: Dec 29, 2026'
+      },
+
+      // WEEK 5: Dec 29 - Jan 4 (21.5 hrs)
+      {
+        dayNum: 29, date: '2026-12-29', week: 5, phase: 'Phase 3', hours: 3.0,
+        theme: 'Trainer Guide: Avoiding Customer Pain, Four Golden Signals & Cloud Monitoring',
+        domains: ['Section 6 (12.5%)'], caseStudy: 'Altostrat Media',
+        driveRef: { label: 'Open Avoiding Customer Pain PDF', url: 'https://drive.google.com/file/d/1u6m6YzA1ziqCmFjpY8P31EgCZI6REt_L/view?usp=drivesdk&resourcekey=0-WqpDPZg3LQUo3w_Qcmudzw' },
+        tasks: [
+          'Study Trainer Guide: 02_Avoiding_Customer_Pain.pdf & Course: Observability in Google Cloud.',
+          'Master the Four Golden Signals (Latency, Traffic, Errors, Saturation), Ops Agent, Uptime checks & Notification Channels (PagerDuty/Slack).',
+          'Understand Multi-Project Monitoring Metrics Scopes.'
+        ],
+        cli: 'gcloud monitoring policies list && gcloud alpha monitoring channels list'
+      },
+      {
+        dayNum: 30, date: '2026-12-30', week: 5, phase: 'Phase 3', hours: 3.0,
+        theme: 'Cloud Logging, Log Router Sinks, Log Buckets & Cloud Audit Logs',
+        domains: ['Section 6 (12.5%)', 'Section 3 (17.5%)'], caseStudy: 'EHR Healthcare',
+        driveRef: { label: 'Open Observability Practice Guide', url: 'https://drive.google.com/file/d/1DGp73t6TTtmMfEZ76AZ_urn-a-YHCG1P/view?usp=drivesdk&resourcekey=0-TTLqbCmQXVEcHzrwmgDi6g' },
+        tasks: [
+          'Master Cloud Audit Logs (Admin Activity, Data Access, System Event, Policy Denied) & retention rules.',
+          'Configure Log Router sinks exporting to BigQuery (SQL analysis), Cloud Storage (compliance archive) & Pub/Sub (SIEM).',
+          'Practice log-based metrics & exclusion filters.'
+        ],
+        cli: 'gcloud logging sinks create audit-to-bq bigquery.googleapis.com/projects/PROJ/datasets/audit'
+      },
+      {
+        dayNum: 31, date: '2026-12-31', week: 5, phase: 'Phase 3', hours: 2.5,
+        theme: 'Trainer Observability Practice Guide: Ratio-Based SLIs, SLOs & Error Budgets',
+        domains: ['Section 6 (12.5%)', 'Section 4 (15%)'], caseStudy: 'Cymbal Retail',
+        driveRef: { label: 'Open Observability Practice Guide', url: 'https://drive.google.com/file/d/1DGp73t6TTtmMfEZ76AZ_urn-a-YHCG1P/view?usp=drivesdk&resourcekey=0-TTLqbCmQXVEcHzrwmgDi6g' },
+        tasks: [
+          'Study GCP_Professional_Cloud_Architect_Practice_Guide__Observability,_SLIs,_SLOs_&_Error_Budgets.pdf.',
+          'Master ratio-based SLIs (good events / valid events), SLO targets, Error Budget burn-rate alerts & release freeze policies.',
+          'Study Cloud Trace, Cloud Profiler & Error Reporting for root-cause analysis.'
+        ],
+        cli: 'gcloud services enable cloudtrace.googleapis.com cloudprofiler.googleapis.com'
+      },
+      {
+        dayNum: 32, date: '2027-01-01', week: 5, phase: 'Phase 3', hours: 3.0,
+        theme: 'Release Management Patterns, Support Tiers & Domain 6 Diagnostic Drill',
+        domains: ['Section 6 (12.5%)', 'Section 4 (15%)'], caseStudy: 'Cymbal Retail',
+        driveRef: { label: 'Open Diagnostic Questions PDF', url: 'https://drive.google.com/file/d/1mnj_YkWnVK-erV8pe6OrawylkaesHNfY/view?usp=drivesdk&resourcekey=0-k7G55F6BA6jxGe-Zlw7tGw' },
+        tasks: [
+          'Compare Blue/Green, Canary, Rolling & A/B deployment patterns and automated rollbacks.',
+          'Review Google Cloud Support tiers (Standard, Enhanced, Premium) and incident escalation.',
+          'Solve Domain 6 questions in Diagnostic_Questions_PCA.pdf.'
+        ],
+        cli: 'gcloud run services update-traffic svc-name --to-revisions=rev2=10,rev1=90'
+      },
+      {
+        dayNum: 33, date: '2027-01-02', week: 5, phase: 'Phase 3', hours: 3.5,
+        theme: 'Cold-Recall Synthesis of All 4 Official Case Studies + Cymbal Direct',
+        domains: ['Section 1 (25%)', 'Section 2 (17.5%)', 'Section 3 (17.5%)'], caseStudy: 'All Case Studies',
+        driveRef: { label: 'Open Module 0 PDF', url: 'https://drive.google.com/file/d/1LU1feZ0XGiTLe_LXO_B2iv5bnUm4mgpE/view?usp=drivesdk&resourcekey=0-MTTZHKMaHFSppmInAjzyoQ' },
+        tasks: [
+          'Cold-recall drill: Without notes, write out target architecture, network topology, DB choice, security controls & migration path for Altostrat Media, Cymbal Retail, EHR Healthcare & KnightMotives.',
+          'Verify every detail against your Tab 4 Case Study cheat sheets.'
+        ],
+        cli: 'Cold-recall check: Altostrat Media, Cymbal Retail, EHR Healthcare, KnightMotives'
+      },
+      {
+        dayNum: 34, date: '2027-01-03', week: 5, phase: 'Phase 3', hours: 3.5,
+        theme: 'FULL TIMED MOCK EXAM #1 (120 Mins / 50–60 Questions + 2 Case Studies)',
+        domains: ['All 6 Domains'], caseStudy: 'All Case Studies',
+        driveRef: { label: 'Open Diagnostic Questions PDF', url: 'https://drive.google.com/file/d/1mnj_YkWnVK-erV8pe6OrawylkaesHNfY/view?usp=drivesdk&resourcekey=0-k7G55F6BA6jxGe-Zlw7tGw' },
+        tasks: [
+          'Take Full Timed Mock Exam #1 under strict 120-minute exam conditions (no notes, no pauses).',
+          'Practice split-screen case study pacing (< 2 mins per standalone question, < 12 mins per case study set).',
+          'Log your score and domain breakdown in Tab 6.'
+        ],
+        cli: 'Benchmark Milestone: Establish full-exam baseline accuracy & pacing'
+      },
+      {
+        dayNum: 35, date: '2027-01-04', week: 5, phase: 'Phase 3', hours: 3.0,
+        theme: 'Deep Post-Mortem Review of Mock Exam #1',
+        domains: ['All 6 Domains'], caseStudy: 'All Case Studies',
+        driveRef: { label: 'Open All Cohort Modules', url: 'https://drive.google.com/drive/folders/1RPVLeMj52gaU5NdQ1i-IDR53tEh6VtWr?resourcekey=0-w0VwqlHWllTs76yIgqg5qA' },
+        tasks: [
+          'Review 100% of missed AND guessed questions from Mock Exam #1.',
+          'Verify every explanation in official Google Cloud Documentation & Cohort Module decks.',
+          'Populate the Closed-Loop Error Log with exact decision rules.'
+        ],
+        cli: 'Convert every Mock #1 error into a concrete architectural rule'
+      },
+
+      // WEEK 6: Jan 5 - Jan 11 (21.5 hrs)
+      {
+        dayNum: 36, date: '2027-01-05', week: 6, phase: 'Phase 3', hours: 3.0,
+        theme: 'Targeted Weak-Spot Lab Patching (Using Remaining Google Skills Credits)',
+        domains: ['Section 2 (17.5%)', 'Section 3 (17.5%)'], caseStudy: 'EHR Healthcare',
+        driveRef: { label: 'Open Module 3 PDF', url: 'https://drive.google.com/file/d/1b2oItz8Wx_QR0AYEEfdUes0Tc-mmBNkv/view?usp=drivesdk&resourcekey=0-KaV1O8454VSg4mmW2bZbRw' },
+        tasks: [
+          'Re-run targeted Google Skills labs on your lowest-scoring domains from Mock #1.',
+          'Drill IAM, VPC-SC, KMS, Shared VPC & Hybrid Networking edge cases.'
+        ],
+        cli: 'Re-verify CLI flags for lowest-scoring domain from Mock #1'
+      },
+      {
+        dayNum: 37, date: '2027-01-06', week: 6, phase: 'Phase 3', hours: 3.5,
+        theme: 'FULL TIMED MOCK EXAM #2 (120 Mins Strict Simulation)',
+        domains: ['All 6 Domains'], caseStudy: 'All Case Studies',
+        driveRef: { label: 'Open Diagnostic Questions PDF', url: 'https://drive.google.com/file/d/1mnj_YkWnVK-erV8pe6OrawylkaesHNfY/view?usp=drivesdk&resourcekey=0-k7G55F6BA6jxGe-Zlw7tGw' },
+        tasks: [
+          'Take Full Timed Mock Exam #2 (120 minutes strict simulation).',
+          'Apply constraint-first elimination (Security > Compliance > Cost > Operational Simplicity).',
+          'Log score in Tab 6 and compare against Mock #1.'
+        ],
+        cli: 'Benchmark Milestone: Push accuracy into 85%+ range'
+      },
+      {
+        dayNum: 38, date: '2027-01-07', week: 6, phase: 'Phase 3', hours: 2.5,
+        theme: 'Deep Post-Mortem Review of Mock Exam #2',
+        domains: ['All 6 Domains'], caseStudy: 'All Case Studies',
+        driveRef: { label: 'Open All Cohort Modules', url: 'https://drive.google.com/drive/folders/1RPVLeMj52gaU5NdQ1i-IDR53tEh6VtWr?resourcekey=0-w0VwqlHWllTs76yIgqg5qA' },
+        tasks: [
+          'Analyze every wrong and flagged question from Mock #2.',
+          'Update Closed-Loop Error Log and audit misread constraints ("most cost-effective", "minimal operational overhead").'
+        ],
+        cli: 'Audit flagged questions for constraint keywords'
+      },
+      {
+        dayNum: 39, date: '2027-01-08', week: 6, phase: 'Phase 3', hours: 2.5,
+        theme: 'Official Google Cloud PCA Sample Questions & Complete Diagnostic Bank Re-Test',
+        domains: ['Section 1 (25%)', 'Section 4 (15%)'], caseStudy: 'All Case Studies',
+        driveRef: { label: 'Open Diagnostic Questions PDF', url: 'https://drive.google.com/file/d/1mnj_YkWnVK-erV8pe6OrawylkaesHNfY/view?usp=drivesdk&resourcekey=0-k7G55F6BA6jxGe-Zlw7tGw' },
+        tasks: [
+          'Re-take all questions in Diagnostic_Questions_PCA.pdf + Official Google Cloud PCA Sample Questions.',
+          'Verify 95%+ accuracy on cohort diagnostic questions.'
+        ],
+        cli: 'Verify: Official Google Cloud Sample Questions + Cohort Diagnostic PDF'
+      },
+      {
+        dayNum: 40, date: '2027-01-09', week: 6, phase: 'Phase 3', hours: 4.0,
+        theme: 'FULL TIMED MOCK EXAM #3 (90%+ Target Validation)',
+        domains: ['All 6 Domains'], caseStudy: 'All Case Studies',
+        driveRef: { label: 'Open Diagnostic Questions PDF', url: 'https://drive.google.com/file/d/1mnj_YkWnVK-erV8pe6OrawylkaesHNfY/view?usp=drivesdk&resourcekey=0-k7G55F6BA6jxGe-Zlw7tGw' },
+        tasks: [
+          'Take Full Timed Mock Exam #3 (120 minutes strict simulation).',
+          'Finish all 50–60 questions with at least 20 minutes remaining for flagged review.',
+          'Log score in Tab 6.'
+        ],
+        cli: 'Benchmark Milestone: Achieve >= 90.0% accuracy'
+      },
+      {
+        dayNum: 41, date: '2027-01-10', week: 6, phase: 'Phase 3', hours: 3.5,
+        theme: 'Mock #3 Post-Mortem & Final Google Skills Lab Polish',
+        domains: ['All 6 Domains'], caseStudy: 'All Case Studies',
+        driveRef: { label: 'Open Trainer Documents', url: 'https://drive.google.com/drive/folders/15bUeUqxDwCd1aeM7rfxbCmeyU3ab0b0_?resourcekey=0-5OYFY5qmRN1KUAkfyA8-dA' },
+        tasks: [
+          'Review every missed/flagged item from Mock #3.',
+          'Use any remaining Google Skills credits for short focused labs on lingering weak areas.'
+        ],
+        cli: 'Confirm all lab sandboxes are cleanly closed'
+      },
+      {
+        dayNum: 42, date: '2027-01-11', week: 6, phase: 'Phase 3', hours: 2.5,
+        theme: 'Case Study Rapid-Fire Scenario Drills (All 4 Official Case Studies)',
+        domains: ['Section 1 (25%)', 'Section 3 (17.5%)'], caseStudy: 'All Case Studies',
+        driveRef: { label: 'Open Module 0 PDF', url: 'https://drive.google.com/file/d/1LU1feZ0XGiTLe_LXO_B2iv5bnUm4mgpE/view?usp=drivesdk&resourcekey=0-MTTZHKMaHFSppmInAjzyoQ' },
+        tasks: [
+          'Drill 30 case-study-specific questions across Altostrat Media, Cymbal Retail, EHR Healthcare & KnightMotives.',
+          'Verify you can recall every company’s existing environment and business/technical constraints in < 30 seconds.'
+        ],
+        cli: 'Speed check: Business vs Technical requirements for all 4 case studies'
+      },
+
+      // FINAL SPRINT: Jan 12 - Jan 17 (14.5 hrs)
+      {
+        dayNum: 43, date: '2027-01-12', week: 7, phase: 'Final Sprint', hours: 3.0,
+        theme: 'FULL TIMED MOCK EXAM #4 (Final Endurance & 90%+ Confirmation)',
+        domains: ['All 6 Domains'], caseStudy: 'All Case Studies',
+        driveRef: { label: 'Open Diagnostic Questions PDF', url: 'https://drive.google.com/file/d/1mnj_YkWnVK-erV8pe6OrawylkaesHNfY/view?usp=drivesdk&resourcekey=0-k7G55F6BA6jxGe-Zlw7tGw' },
+        tasks: [
+          'Take Full Timed Mock Exam #4 to confirm consistent 90%+ performance.',
+          'Log final mock metrics and review any remaining edge cases.'
+        ],
+        cli: 'Benchmark Milestone: Consistent 90%+ readiness'
+      },
+      {
+        dayNum: 44, date: '2027-01-13', week: 7, phase: 'Final Sprint', hours: 2.5,
+        theme: 'CLI Commands, Emulators, Terraform & Observability Rapid Review',
+        domains: ['Section 5 (12.5%)', 'Section 6 (12.5%)'], caseStudy: 'General',
+        driveRef: { label: 'Open Module 4 PDF', url: 'https://drive.google.com/file/d/1TqUK9XJ1QU1Q-E3ngS3dkpeinfpkO2PX/view?usp=drivesdk&resourcekey=0-7ui_eQfUQNHR2CVRX71HlQ' },
+        tasks: [
+          'Review key gcloud, gsutil/gcloud storage, bq, kubectl, terraform & emulator commands.',
+          'Review Ratio-based SLIs, Error Budgets, Log Sinks & Apigee vs. API Gateway.'
+        ],
+        cli: 'gcloud, gsutil, bq, kubectl, terraform, gcloud beta emulators'
+      },
+      {
+        dayNum: 45, date: '2027-01-14', week: 7, phase: 'Final Sprint', hours: 2.5,
+        theme: 'Security, IAM, KMS, VPC-SC & Org Policy Final Audit',
+        domains: ['Section 3 (17.5%)'], caseStudy: 'EHR Healthcare',
+        driveRef: { label: 'Open Module 3 PDF', url: 'https://drive.google.com/file/d/1b2oItz8Wx_QR0AYEEfdUes0Tc-mmBNkv/view?usp=drivesdk&resourcekey=0-KaV1O8454VSg4mmW2bZbRw' },
+        tasks: [
+          'Review IAM roles, Workload Identity Federation, Org Policy list/boolean constraints, CMEK/EKM & VPC-SC.',
+          'Review every security entry in your Closed-Loop Error Log.'
+        ],
+        cli: 'Zero-trust & least-privilege checklist verification'
+      },
+      {
+        dayNum: 46, date: '2027-01-15', week: 7, phase: 'Final Sprint', hours: 2.5,
+        theme: '4 Official Case Studies Final Walkthrough',
+        domains: ['Section 1 (25%)'], caseStudy: 'All Case Studies',
+        driveRef: { label: 'Open Module 0 PDF', url: 'https://drive.google.com/file/d/1LU1feZ0XGiTLe_LXO_B2iv5bnUm4mgpE/view?usp=drivesdk&resourcekey=0-MTTZHKMaHFSppmInAjzyoQ' },
+        tasks: [
+          'Re-read the official text of Altostrat Media, Cymbal Retail, EHR Healthcare & KnightMotives Automotive.',
+          'Review your 4 completed Case Study cheat sheets in Tab 4.'
+        ],
+        cli: 'Verify business requirements vs technical requirements alignment'
+      },
+      {
+        dayNum: 47, date: '2027-01-16', week: 7, phase: 'Final Sprint', hours: 2.0,
+        theme: 'Light Error-Log Review & Exam Day Logistics Check',
+        domains: ['All 6 Domains'], caseStudy: 'All Case Studies',
+        driveRef: { label: 'Open Kickoff Template PDF', url: 'https://drive.google.com/file/d/16cxg-cYLsq0Z7ef-4e_ihR9Jd3y5vWm6/view?usp=drivesdk&resourcekey=0-1bERUwAoPF_2Uu2ZabnwGA' },
+        tasks: [
+          'Spend 90 minutes max reviewing your Closed-Loop Error Log and high-level decision trees (no heavy cramming).',
+          'Verify government ID, exam voucher confirmation, test center route or online proctoring check, and rest early.'
+        ],
+        cli: 'Stop studying by evening; prioritize sleep and mental clarity'
+      },
+      {
+        dayNum: 48, date: '2027-01-17', week: 7, phase: 'Exam Day', hours: 2.0,
+        theme: 'EXAM DAY: Google Cloud Professional Cloud Architect (PCA)',
+        domains: ['All 6 Domains'], caseStudy: 'Exam Execution',
+        driveRef: { label: 'Open Main Cohort Folder', url: 'https://drive.google.com/drive/folders/1pm2GTNkAJkYWyBMilHjJcAGak61oRPNR?resourcekey=0-D3wRquvOZOKhQ742LBUsIg' },
+        tasks: [
+          'Arrive or log in 30 minutes early with valid ID.',
+          'Check case study requirements directly in the split-screen text, eliminate constraint violations first, and pace 120 minutes.',
+          'Complete exam and record final certification outcome!'
+        ],
+        cli: 'Target: Pass with 90%+ mastery!'
+      }
+    ];
+
+    /***************************************************************************
+     * 3. OFFICIAL PCA EXAM BLUEPRINT (6 DOMAINS, 36 SUB-TOPICS + COHORT MAP)
+     ***************************************************************************/
+    const BLUEPRINT_SECTIONS = [
+      {
+        id: 'sec1',
+        title: '1. Designing and planning a cloud solution architecture',
+        weight: '~25%',
+        cohortRef: 'Module 0 & Module 1 PDFs',
+        topics: [
+          '1.1 Designing a solution infrastructure that meets business requirements (use cases, cost/TCO, regulatory compliance, SLA/SLO alignment)',
+          '1.2 Designing a solution infrastructure that meets technical requirements (high availability, failover, scalability, latency, data lifecycle)',
+          '1.3 Designing network, storage, and compute resources (integration with on-prem/multi-cloud, Google Cloud Well-Architected Framework)',
+          '1.4 Creating a migration plan (assessments, workload sequencing, rehost/replatform/refactor, data & network cutover)',
+          '1.5 Envisioning future solution improvements (AI/ML & Agent Platform / ADK integration, cloud-native modernization, sustainability)',
+          '1.6 Evaluating and selecting compute, database, and analytics services based on trade-offs'
+        ]
+      },
+      {
+        id: 'sec2',
+        title: '2. Managing and provisioning a cloud solution infrastructure',
+        weight: '~17.5%',
+        cohortRef: 'Module 2 PDF',
+        topics: [
+          '2.1 Configuring network topologies (VPCs, subnets, Shared VPC, VPC Peering, Cloud NAT, Private Service Connect, Cloud Load Balancing, Cloud DNS, Cloud VPN, Interconnect)',
+          '2.2 Configuring individual storage systems (Cloud Storage classes/lifecycle, Persistent Disk, Hyperdisk, Filestore, Cloud SQL, AlloyDB, Spanner, Bigtable, Firestore, BigQuery)',
+          '2.3 Configuring compute systems (Compute Engine, MIGs, GKE Standard/Autopilot, Cloud Run, Cloud Run functions, GPUs/TPUs, AI Hypercomputer)',
+          '2.4 Configuring AI/ML & API platforms (Vertex AI, Agent Platform, Google AI APIs, resource quotas & capacity reservations)',
+          '2.5 Implementing data ingestion, streaming, and batch processing (Pub/Sub, Dataflow, Dataproc, Datastream)',
+          '2.6 Managing resource hierarchy, folders, projects, and billing accounts'
+        ]
+      },
+      {
+        id: 'sec3',
+        title: '3. Designing for security and compliance',
+        weight: '~17.5%',
+        cohortRef: 'Module 3 PDF',
+        topics: [
+          '3.1 Designing for security (Cloud IAM, least privilege, separation of duties, Workload Identity Federation, Service Accounts, IAM Conditions/Deny)',
+          '3.2 Designing for data security & encryption (Cloud KMS, CMEK, CSEK, Cloud EKM, Cloud HSM, Secret Manager, Sensitive Data Protection / DLP)',
+          '3.3 Designing network security & perimeter controls (VPC Service Controls, Access Context Manager, Context-Aware Access, Cloud Armor, hierarchical firewalls)',
+          '3.4 Designing for compliance & governance (Organization Policies, Assured Workloads, data residency/sovereignty, HIPAA/GDPR/PCI-DSS, Cloud Audit Logs)',
+          '3.5 Threat detection and posture management (Security Command Center, Binary Authorization, Artifact Analysis)',
+          '3.6 Securing hybrid and multi-cloud connectivity (Private Google Access, encrypted tunnels, identity federation)'
+        ]
+      },
+      {
+        id: 'sec4',
+        title: '4. Analyzing and optimizing technical and business processes',
+        weight: '~15%',
+        cohortRef: 'Module 3 & Module 4 PDFs',
+        topics: [
+          '4.1 Analyzing and defining technical processes (SDLC, CI/CD pipelines, testing/validation frameworks, Service Catalog, incident post-mortems)',
+          '4.2 Analyzing and defining business processes (stakeholder management, change management, FinOps governance, CapEx vs. OpEx evaluation)',
+          '4.3 Developing procedures to ensure reliability of solutions in production (chaos engineering, disaster recovery drills, RPO/RTO validation)',
+          '4.4 Optimizing cloud resource costs (Committed Use Discounts, Sustained Use Discounts, Spot VMs, Active Assist rightsizing, BigQuery slot/byte optimization)',
+          '4.5 Troubleshooting and Root Cause Analysis (RCA) across compute, networking, IAM, and data pipelines',
+          '4.6 Evaluating build vs. buy and managed service adoption trade-offs'
+        ]
+      },
+      {
+        id: 'sec5',
+        title: '5. Managing implementation',
+        weight: '~12.5%',
+        cohortRef: 'Module 4 PDF',
+        topics: [
+          '5.1 Advising development and operations teams on implementation (API management with Apigee, Gemini Cloud Assist, microservices patterns)',
+          '5.2 Interacting with Google Cloud programmatically (gcloud, gsutil/gcloud storage, bq, kubectl, Client Libraries, Cloud SDK Emulators)',
+          '5.3 Implementing Infrastructure as Code (Terraform state/modules, Infrastructure Manager, Cloud Foundation Toolkit)',
+          '5.4 Executing workload and data migrations (Migration Center, Migrate to Virtual Machines, Database Migration Service, Storage Transfer Service)',
+          '5.5 Implementing automated build, test, and deployment pipelines (Cloud Build, Artifact Registry, Cloud Deploy)',
+          '5.6 Managing API lifecycles, versioning, security policies, and developer portals'
+        ]
+      },
+      {
+        id: 'sec6',
+        title: '6. Ensuring solution and operations excellence',
+        weight: '~12.5%',
+        cohortRef: 'Module 4 + Trainer Observability PDFs',
+        topics: [
+          '6.1 Monitoring, logging, profiling, and alerting (Cloud Monitoring, Cloud Logging, Log Router sinks, Cloud Trace, Cloud Profiler, Error Reporting, Ops Agent)',
+          '6.2 Deployment and release management (Blue/Green, Canary, Rolling updates, automated rollbacks, traffic splitting)',
+          '6.3 Ensuring solution reliability and SRE operations (SLIs, SLOs, Error Budgets, uptime checks, incident response workflows)',
+          '6.4 Ensuring quality control and performance validation (load testing, capacity planning, autoscaling tuning)',
+          '6.5 Managing Google Cloud Support cases, escalation paths, and operational runbooks',
+          '6.6 Multi-project observability architecture (Monitoring metrics scopes and centralized log aggregation)'
+        ]
+      }
+    ];
+
+    /***************************************************************************
+     * 4. CASE STUDIES (4 OFFICIAL EXAM CASE STUDIES + CYMBAL DIRECT WORKSHOP)
+     ***************************************************************************/
+    const CASE_STUDIES = [
+      {
+        id: 'altostrat',
+        name: 'Altostrat Media',
+        badge: 'Official Exam Case Study',
+        industry: 'Global Media & Digital Content Distribution (Reviewed in Cohort Session #4)',
+        summary: 'A global media company modernizing legacy on-premises virtualization infrastructure to improve global content delivery, lower operational overhead, and support peak streaming/publishing traffic.',
+        businessReqs: [
+          'Reduce data center footprint and CapEx while improving global content delivery speed.',
+          'Handle unpredictable traffic spikes during breaking news and major media events.',
+          'Maintain strict licensing/regional content access restrictions and control cloud spend.'
+        ],
+        technicalReqs: [
+          'Migrate existing VMware/on-prem workloads quickly while refactoring stateless web/API tiers.',
+          'Implement global caching, CDN, and low-latency media storage with lifecycle archival.',
+          'Establish hybrid connectivity and incident alerting (PagerDuty/Slack) with Cloud Monitoring.'
+        ],
+        recommendedArch: [
+          'Migration: Migrate to Virtual Machines (rehost legacy apps) + Cloud Run / GKE (modernized services).',
+          'Storage & CDN: Cloud Storage (Multi-Regional + Object Lifecycle to Archive) + Cloud CDN + Global External Application Load Balancer + Cloud Armor.',
+          'Streaming & Ops: Pub/Sub -> Dataflow -> BigQuery -> Cloud Run + Cloud Monitoring Notification Channels (PagerDuty/Slack) + CUDs.'
+        ]
+      },
+      {
+        id: 'cymbal',
+        name: 'Cymbal Retail',
+        badge: 'Official Exam Case Study',
+        industry: 'Omnichannel Retail & E-Commerce',
+        summary: 'An expanding omnichannel retailer unifying online e-commerce, mobile apps, and physical point-of-sale (POS) inventory systems with real-time personalization and seasonal flash-sale scalability.',
+        businessReqs: [
+          'Eliminate checkout outages during Black Friday / seasonal flash sales.',
+          'Provide real-time inventory visibility across stores and online channels.',
+          'Enable partner ecosystem integrations and personalized AI product recommendations.'
+        ],
+        technicalReqs: [
+          'Globally consistent transactional database for inventory/orders + real-time analytics.',
+          'Zero-downtime CI/CD deployments (Canary/Blue-Green) with automated rollback.',
+          'Secure external API gateway with rate limiting and PCI-DSS compliance.'
+        ],
+        recommendedArch: [
+          'Compute & APIs: GKE Autopilot or Cloud Run for stateless microservices + Apigee for partner API management + Cloud Build / Cloud Deploy.',
+          'Databases & Analytics: Cloud Spanner (global ACID inventory/orders) + BigQuery + Pub/Sub + Dataflow + Vertex AI Search/Recommendations.',
+          'Security & Edge: Global External Application LB + Cloud Armor + Cloud KMS (CMEK) + PCI-DSS scoped projects.'
+        ]
+      },
+      {
+        id: 'ehr',
+        name: 'EHR Healthcare',
+        badge: 'Official Exam Case Study',
+        industry: 'Healthcare & Electronic Health Records (Reviewed in Module 3)',
+        summary: 'A healthcare technology provider hosting sensitive patient records (PHI) across multiple hospital networks, requiring strict HIPAA compliance, multi-region high availability, and zero-trust data perimeter security.',
+        businessReqs: [
+          'Maintain strict HIPAA compliance (signed BAA), patient privacy, and auditable access logs.',
+          'Achieve 99.99% availability with rapid disaster recovery across regions.',
+          'Onboard new hospital clinics rapidly via secure hybrid connectivity without IP conflicts.'
+        ],
+        technicalReqs: [
+          'Prevent data exfiltration of PHI and enforce customer-controlled encryption keys.',
+          'De-identify clinical data before running population health analytics or ML models.',
+          'Enforce Org Policy constraints (e.g., constraints/compute.vmExternalIpAccess) across projects.'
+        ],
+        recommendedArch: [
+          'Hybrid & Network: Dual-metro Dedicated Interconnect (99.99% SLA) + Shared VPC + VPC Service Controls (service perimeters).',
+          'Security & Compliance: Cloud KMS (CMEK/EKM) + Sensitive Data Protection (Cloud DLP) + Cloud Audit Logs (BigQuery/GCS sinks) + Org Policies.',
+          'Compute & Data: GKE / Cloud Run + Cloud SQL (HA) or AlloyDB + BigQuery (de-identified analytics) + Apigee (FHIR APIs).'
+        ]
+      },
+      {
+        id: 'knightmotives',
+        name: 'KnightMotives Automotive',
+        badge: 'Official Exam Case Study',
+        industry: 'Connected Vehicles & Autonomous Mobility',
+        summary: 'An automotive manufacturer building a connected-vehicle telemetry and autonomous driving data platform ingesting high-frequency sensor streams from millions of vehicles worldwide.',
+        businessReqs: [
+          'Ingest and process massive real-time vehicle telemetry with sub-second alerting for safety/maintenance.',
+          'Support large-scale AI/ML model training on petabytes of driving video/LiDAR data.',
+          'Ensure regional data sovereignty across North America, Europe, and Asia.'
+        ],
+        technicalReqs: [
+          'High-throughput, low-latency streaming ingestion and time-series storage.',
+          'GPU/TPU compute clusters for autonomous model training and edge inference pipelines.',
+          'Multi-region active-active resilience and automated CI/CD for over-the-air (OTA) services.'
+        ],
+        recommendedArch: [
+          'Streaming & Storage: Pub/Sub + Dataflow + Cloud Bigtable (sub-10ms time-series telemetry) + Cloud Storage (raw video/LiDAR data lake) + BigQuery.',
+          'AI/ML & Compute: Vertex AI + AI Hypercomputer (GPUs/TPUs) + GKE Autopilot for vehicle backend microservices.',
+          'Global & Compliance: Regional deployments with Assured Workloads (data residency) + Cloud Spanner (global vehicle registry) + Cloud Monitoring SLOs.'
+        ]
+      },
+      {
+        id: 'cymbaldirect',
+        name: 'Cymbal Direct (Cohort Workshop)',
+        badge: 'Cohort Modules 1–3 Scenario',
+        industry: 'Cohort Running Architecture Scenario (Trainers Gene & Guillermo)',
+        summary: 'Running architectural scenario used across Cohort Modules 1, 2, and 3 to practice translating business goals into GCP service selections, custom VPC IP plans, IoT ingestion, and cost optimization.',
+        businessReqs: [
+          'Modernize legacy retail/logistics operations while maintaining strict cost controls.',
+          'Support real-time IoT device telemetry ingestion alongside historical cold archive storage.',
+          'Ensure non-overlapping RFC 1918 IP addressing for future hybrid expansion.'
+        ],
+        technicalReqs: [
+          'Ingest IoT sensor events via Pub/Sub and transform with Dataflow into BigQuery + Nearline/Archive GCS.',
+          'Right-size compute workloads using custom machine types (e.g., e2-custom-4-30720) instead of over-provisioned standard types.',
+          'Isolate environments using Shared VPC and custom RFC 1918 Class B subnets.'
+        ],
+        recommendedArch: [
+          'IoT & Data Pipeline: Pub/Sub -> Dataflow -> BigQuery (hot analytics) + Cloud Storage Nearline/Archive (cost-optimized retention).',
+          'Compute & Cost: Custom E2/N2 machine types + Managed Instance Groups + Committed Use Discounts (CUDs).',
+          'Networking & Security: Custom-mode Shared VPC (RFC 1918 Class B) + Service Account firewall rules + Least-privilege IAM.'
+        ]
+      }
+    ];
+
+    /***************************************************************************
+     * 5. 300-CREDIT GOOGLE SKILLS LABS, 7 COHORT BADGES & 10 COHORT COURSES
+     ***************************************************************************/
+    const DEFAULT_LABS = [
+      // 1 Mandatory + 6 Required Cohort Skill Badges
+      { id: 'sb_adk', title: 'Engineer AI Agents with Agent Development Kit (ADK)', category: 'Mandatory Badge', skills: 'Week 5 Plan • Mandatory for Exam Voucher (Cannot be skipped)', credits: 25, done: false },
+      { id: 'sb_appdev', title: 'Set Up an App Dev Environment on Google Cloud', category: 'Required Badge', skills: 'Week 1 Plan • Cloud Storage, IAM, Pub/Sub, Cloud Run functions', credits: 25, done: false },
+      { id: 'sb_lb', title: 'Implement Load Balancing on Compute Engine', category: 'Required Badge', skills: 'Week 2 Plan • MIGs, HTTP(S) & Network Load Balancers, Health Checks', credits: 25, done: false },
+      { id: 'sb_sec', title: 'Implement Cloud Security Fundamentals on Google Cloud', category: 'Required Badge', skills: 'Week 3 Plan • Custom IAM Roles, Service Accounts, KMS, VPC Security', credits: 25, done: false },
+      { id: 'sb_arch', title: 'Cloud Architecture: Design, Implement, and Manage', category: 'Required Badge', skills: 'Week 4 Plan • End-to-End Solution Architecture Challenge Labs', credits: 30, done: false },
+      { id: 'sb_gke', title: 'Manage Kubernetes in Google Cloud', category: 'Required Badge', skills: 'Week 5 Plan • GKE Clusters, Workloads, Autoscaling & Networking', credits: 25, done: false },
+      { id: 'sb_run', title: 'Develop Serverless Applications on Cloud Run', category: 'Required Badge', skills: 'Week 5 Plan • Cloud Run Revisions, Traffic Splitting, Eventarc', credits: 25, done: false },
+
+      // 10 Cohort On-Demand Courses (from Learning Plan PDF)
+      { id: 'crs_1', title: 'Google Cloud Fundamentals: Core Infrastructure', category: 'Cohort Course', skills: 'Week 1 Plan • Resource Hierarchy, Compute, Storage & IAM Basics', credits: 10, done: false },
+      { id: 'crs_2', title: 'Essential Google Cloud Infrastructure: Core Services', category: 'Cohort Course', skills: 'Week 1 Plan • IAM, Storage, Databases & Resource Management', credits: 10, done: false },
+      { id: 'crs_3', title: 'Elastic Google Cloud Infrastructure: Scaling and Automation', category: 'Cohort Course', skills: 'Week 2 Plan • Load Balancing, Autoscaling & Managed Services', credits: 10, done: false },
+      { id: 'crs_4', title: 'Networking in Google Cloud: Network Architecture', category: 'Cohort Course', skills: 'Week 2 Plan • VPCs, Shared VPC, Hybrid Connectivity & DNS', credits: 10, done: false },
+      { id: 'crs_5', title: 'Managing Security in Google Cloud', category: 'Cohort Course', skills: 'Week 3 Plan • Org Policies, KMS, VPC-SC & DDoS Mitigation', credits: 10, done: false },
+      { id: 'crs_6', title: 'Getting Started with Terraform for Google Cloud', category: 'Cohort Course', skills: 'Week 4 Plan • HCL, Remote State in GCS, Modules & Automation', credits: 10, done: false },
+      { id: 'crs_7', title: 'Manage Scalable Workloads in GKE', category: 'Cohort Course', skills: 'Week 5 Plan • HPA, VPA, Cluster Autoscaler & Node Pools', credits: 10, done: false },
+      { id: 'crs_8', title: 'Introduction to AI and Machine Learning on Google Cloud', category: 'Cohort Course', skills: 'Week 5 Plan • Vertex AI, Foundation Models & ML Pipelines', credits: 5, done: false },
+      { id: 'crs_9', title: 'Observability in Google Cloud', category: 'Cohort Course', skills: 'Week 6 Plan • Cloud Monitoring, Logging, Trace, Profiler & SLOs', credits: 10, done: false },
+      { id: 'crs_10', title: 'Reliable Google Cloud Infrastructure: Design and Process', category: 'Cohort Course', skills: 'Week 6 Plan • High Availability, Disaster Recovery, FinOps & SRE', credits: 10, done: false },
+
+      // Bonus High-Yield Exam Deep-Dive Labs
+      { id: 'bon_1', title: 'Build a Secure Google Cloud Network (VPC-SC, IAP & Cloud Armor)', category: 'Bonus Deep-Dive Lab', skills: 'Deep-Dive • VPC Service Controls Perimeters & Cloud Armor WAF', credits: 20, done: false },
+      { id: 'bon_2', title: 'Centralized Audit Log Routing to BigQuery & Cloud Storage', category: 'Bonus Deep-Dive Lab', skills: 'Deep-Dive • Cloud Audit Logs, Log Router Sinks & HIPAA Retention', credits: 15, done: false }
+    ];
+
+    /***************************************************************************
+     * 6. COHORT DIAGNOSTIC & OBSERVABILITY INTERACTIVE SCENARIO QUESTIONS
+     ***************************************************************************/
+    const DIAGNOSTIC_QUESTIONS = [
+      {
+        id: 'dq1',
+        source: 'Diagnostic_Questions_PCA.pdf • Domain 1 (Designing & Planning)',
+        question: 'Cymbal Direct is migrating a legacy web application to Compute Engine. Profiling shows the workload requires exactly 4 vCPUs and 30 GB of RAM to avoid memory swapping without paying for unused vCPUs. Which machine configuration is most cost-effective?',
+        options: [
+          'Provision an n2-standard-8 instance and enable Sustained Use Discounts.',
+          'Provision an e2-custom-4-30720 custom machine type with Extended Memory.',
+          'Provision a c2-standard-4 compute-optimized instance with Local SSD.',
+          'Provision a sole-tenant node with default overcommit enabled.'
+        ],
+        correctIdx: 1,
+        rationale: 'Custom machine types (such as e2-custom-4-30720, specifying 4 vCPUs and 30,720 MB RAM) allow you to tailor vCPU-to-memory ratios independently so you do not overpay for 8 vCPUs just to get 30 GB of RAM.'
+      },
+      {
+        id: 'dq2',
+        source: 'Diagnostic_Questions_PCA.pdf • Domain 1 & 2 (Cymbal Direct IoT)',
+        question: 'Cymbal Direct needs to ingest high-frequency IoT telemetry from retail store sensors, perform real-time windowing/enrichment, run ad-hoc SQL analytics on recent data, and retain raw events for 5 years at minimal cost. Which architecture should you recommend?',
+        options: [
+          'Cloud IoT -> Cloud SQL -> Compute Engine batch scripts -> Persistent Disk snapshots',
+          'Pub/Sub -> Dataflow -> BigQuery (analytics) + Cloud Storage Nearline/Archive (long-term raw retention)',
+          'Cloud Endpoints -> Firestore -> Dataproc -> Filestore',
+          'Apigee -> Cloud Spanner -> Memorystore -> Local SSD'
+        ],
+        correctIdx: 1,
+        rationale: 'Pub/Sub provides global decoupled ingestion, Dataflow handles real-time streaming transformations and dual writes, BigQuery serves fast SQL analytics, and Cloud Storage lifecycle policies transition raw data to Nearline/Archive for lowest-cost 5-year retention.'
+      },
+      {
+        id: 'dq3',
+        source: 'Diagnostic_Questions_PCA.pdf • Domain 2 (Networking)',
+        question: 'You are designing a new custom-mode VPC network for an enterprise that plans to connect multiple regional subnets to on-premises data centers via Cloud Interconnect without IP address overlap. Which CIDR allocation best follows Google Cloud networking best practices?',
+        options: [
+          'Use auto-mode VPC subnets in 10.128.0.0/9 so Google manages all CIDR blocks automatically.',
+          'Create a custom-mode VPC and allocate non-overlapping RFC 1918 Class B (172.16.0.0/12) regional subnet ranges.',
+          'Use overlapping 192.168.1.0/24 ranges in every region and rely on Cloud NAT for internal routing.',
+          'Assign public IPv4 ranges to internal VM interfaces to guarantee global uniqueness.'
+        ],
+        correctIdx: 1,
+        rationale: 'Auto-mode VPCs use fixed 10.128.0.0/9 ranges that frequently conflict with enterprise 10.0.0.0/8 on-prem networks. Custom-mode VPCs with planned, non-overlapping RFC 1918 Class B (172.16.0.0/12) blocks prevent routing collisions during hybrid peering/Interconnect.'
+      },
+      {
+        id: 'dq4',
+        source: 'Diagnostic_Questions_PCA.pdf • Domain 2 (Storage & Databases)',
+        question: 'KnightMotives Automotive ingests millions of time-series sensor readings per second from connected vehicles and requires single-digit millisecond (< 10 ms) read/write latency at petabyte scale. Which database should you select?',
+        options: [
+          'Cloud SQL for PostgreSQL with read replicas',
+          'Cloud Bigtable',
+          'Firestore in Native mode',
+          'Cloud Storage Coldline'
+        ],
+        correctIdx: 1,
+        rationale: 'Cloud Bigtable is Google Cloud’s petabyte-scale NoSQL wide-column database purpose-built for high-throughput, sub-10ms latency IoT, telemetry, and time-series workloads.'
+      },
+      {
+        id: 'dq5',
+        source: 'Diagnostic_Questions_PCA.pdf • Domain 2 & 3 (EHR Healthcare)',
+        question: 'EHR Healthcare requires dedicated, private hybrid connectivity between its on-premises clinical data centers and Google Cloud with a 99.99% availability SLA and high bandwidth for medical imaging transfers. What should you recommend?',
+        options: [
+          'A single Cloud VPN tunnel over the public internet.',
+          'Dedicated Interconnect configured with redundant connections across two different metropolitan areas (edge availability domains).',
+          'Cloud NAT with Private Google Access enabled.',
+          'VPC Network Peering between the on-prem router and a Compute Engine bastion host.'
+        ],
+        correctIdx: 1,
+        rationale: 'Achieving the 99.99% SLA for Dedicated Interconnect requires at least four Interconnect attachments across two distinct metropolitan areas (two edge availability domains per metro).'
+      },
+      {
+        id: 'dq6',
+        source: 'Diagnostic_Questions_PCA.pdf • Domain 3 (Security & Org Policies)',
+        question: 'A security architect must prevent developers from assigning external (public) IP addresses to new Compute Engine VMs across an entire folder, except for two specific bastion VMs. How should this be enforced?',
+        options: [
+          'Create a firewall rule blocking egress traffic to 0.0.0.0/0.',
+          'Apply the Organization Policy list constraint constraints/compute.vmExternalIpAccess at the folder level, allowing only the two specific VM instances.',
+          'Remove the Compute Instance Admin role from all developers.',
+          'Enable Private Google Access on all subnets.'
+        ],
+        correctIdx: 1,
+        rationale: 'constraints/compute.vmExternalIpAccess is a list-type Organization Policy constraint that restricts which VM instances are permitted to have external IPs, supporting granular exceptions for specific bastion VMs.'
+      },
+      {
+        id: 'dq7',
+        source: 'Trainer Observability Practice Guide • Domain 6 (SLIs, SLOs & Error Budgets)',
+        question: 'Your SRE team is defining an availability SLI for a customer-facing checkout API on Cloud Run to accurately reflect user experience across varying traffic volumes. Which SLI formulation aligns with Google SRE best practices?',
+        options: [
+          'Average CPU utilization across all container instances staying below 60%.',
+          'Ratio-based SLI: (Count of HTTP 2xx/3xx responses served under 300ms) / (Total valid HTTP requests).',
+          'Total number of container restarts per week.',
+          'Peak memory consumption measured every 5 minutes.'
+        ],
+        correctIdx: 1,
+        rationale: 'Per the Trainer Observability Practice Guide, ratio-based SLIs (good events divided by valid events) directly measure user-facing reliability and scale cleanly across peak and off-peak traffic.'
+      },
+      {
+        id: 'dq8',
+        source: '02_Avoiding_Customer_Pain.pdf • Domain 6 (Error Budgets & Incident Response)',
+        question: 'A microservice has a 99.9% monthly availability SLO (43.2 minutes of error budget). After a buggy release, the service consumes 100% of its monthly error budget in the first 10 days. According to Google SRE best practices, what action should be taken?',
+        options: [
+          'Lower the SLO target to 95% immediately so alerts stop firing.',
+          'Freeze non-critical feature releases and prioritize reliability, testing, and rollback hardening until the error budget recovers.',
+          'Disable Cloud Monitoring burn-rate alerts until the next calendar month.',
+          'Double the number of Compute Engine VMs without investigating the root cause.'
+        ],
+        correctIdx: 1,
+        rationale: 'When an error budget is exhausted, SRE policy halts non-critical feature launches and shifts engineering focus exclusively to reliability improvements, post-mortems, and automated rollback safeguards.'
+      }
+    ];
+
+    // External Verified Resources
+    const STUDY_RESOURCES = [
+      {
+        category: 'Official Blueprint',
+        title: 'Official PCA Exam Guide (PDF)',
+        desc: 'Authoritative Google Cloud syllabus detailing all 6 exam domains, current case studies, and technical skills tested.',
+        url: 'https://services.google.com/fh/files/misc/professional_cloud_architect_exam_guide_english.pdf'
+      },
+      {
+        category: 'Official Sample Questions',
+        title: 'Google Cloud PCA Certification Page & Sample Set',
+        desc: 'Official exam details, booking links, and official sample questions with rationale breakdowns.',
+        url: 'https://cloud.google.com/learn/certification/cloud-architect'
+      },
+      {
+        category: 'Hands-On Labs (300+ Credits)',
+        title: 'Google Cloud Skills Boost — Cloud Architect Path',
+        desc: 'Launch your 7 Cohort Skill Badges (6 Required + Mandatory ADK) and 10 Cohort Courses.',
+        url: 'https://www.cloudskillsboost.google/paths/12'
+      },
+      {
+        category: 'Architecture Center',
+        title: 'Google Cloud Well-Architected Framework',
+        desc: 'Official decision trees for compute, databases, networking, security, cost optimization, and operational excellence.',
+        url: 'https://cloud.google.com/architecture/framework'
+      },
+      {
+        category: 'Practice Exams',
+        title: 'Tutorials Dojo — GCP PCA Study Guide & Practice Sampler',
+        desc: 'Scenario-based practice questions and service comparison tables to test trade-off reasoning.',
+        url: 'https://tutorialsdojo.com/google-cloud-certified-professional-cloud-architect-exam-study-guide/'
+      },
+      {
+        category: 'Community Study Guide',
+        title: 'Sailor.sh — Professional Cloud Architect Study Guide & Tests',
+        desc: 'Concise domain summaries, case study breakdowns, and timed practice test sets.',
+        url: 'https://www.sailor.sh/'
+      }
+    ];
+
+    /***************************************************************************
+     * 7. APPLICATION STATE & LOCALSTORAGE PERSISTENCE
+     ***************************************************************************/
+    const STORAGE_KEY = 'vinay_gcp_pca_cohort_planner_v2';
+
+    function getDefaultState() {
+      const caseNotes = {};
+      CASE_STUDIES.forEach(cs => { caseNotes[cs.id] = ''; });
+      return {
+        activeTab: 'cohort',
+        selectedDayNum: 1,
+        selectedWeekFilter: 'ALL',
+        selectedCaseStudyId: 'altostrat',
+        selectedLabFilter: 'ALL',
+        completedVoucherMilestones: {},
+        completedDayTasks: {},
+        completedTopics: {},
+        caseStudyNotes: caseNotes,
+        labs: JSON.parse(JSON.stringify(DEFAULT_LABS)),
+        drillAnswers: {}, // { dq1: 1 }
+        mocks: [],
+        errors: []
+      };
+    }
+
+    let appState = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return getDefaultState();
+        const parsed = JSON.parse(raw);
+        return {
+          ...getDefaultState(),
+          ...parsed
+        };
+      } catch (e) {
+        console.error('State load error:', e);
+        return getDefaultState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        console.error('State save error:', e);
+      }
+      updateKPIs();
+    }
+
+    /***************************************************************************
+     * 8. TOAST NOTIFICATION & TAB SWITCHING
+     ***************************************************************************/
+    let toastTimeout = null;
+    function showToast(message, actionButtons = []) {
+      const banner = document.getElementById('toastBanner');
+      const textEl = document.getElementById('toastText');
+      const actionsEl = document.getElementById('toastActions');
+
+      textEl.textContent = message;
+      actionsEl.innerHTML = '';
+
+      actionButtons.forEach(btn => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = btn.label;
+        b.className = btn.primary
+          ? 'px-2.5 py-1 rounded bg-rose-600 text-white font-medium hover:bg-rose-500'
+          : 'px-2.5 py-1 rounded bg-slate-700 text-slate-200 hover:bg-slate-600';
+        b.onclick = () => {
+          banner.classList.add('hidden');
+          if (btn.onClick) btn.onClick();
+        };
+        actionsEl.appendChild(b);
+      });
+
+      banner.classList.remove('hidden');
+      if (toastTimeout) clearTimeout(toastTimeout);
+      if (actionButtons.length === 0) {
+        toastTimeout = setTimeout(() => banner.classList.add('hidden'), 2800);
+      }
+    }
+
+    function switchTab(targetTab) {
+      appState.activeTab = targetTab;
+      saveState();
+
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        const isTarget = b.getAttribute('data-tab') === targetTab;
+        if (isTarget) {
+          b.classList.remove('border-transparent', 'text-slate-600');
+          b.classList.add('border-gcpBlue', 'text-gcpBlue');
+        } else {
+          b.classList.remove('border-gcpBlue', 'text-gcpBlue');
+          b.classList.add('border-transparent', 'text-slate-600');
+        }
+      });
+
+      document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.add('hidden'));
+      const activePanel = document.getElementById(`tab-${targetTab}`);
+      if (activePanel) activePanel.classList.remove('hidden');
+    }
+
+    /***************************************************************************
+     * 9. KPI SUMMARY BAR UPDATES
+     ***************************************************************************/
+    function updateKPIs() {
+      // 1. Days Remaining until Jan 17, 2027
+      const now = new Date();
+      const examDate = new Date('2027-01-17T09:00:00');
+      const diffMs = examDate - now;
+      const daysLeft = Math.max(0, Math.ceil(diffMs / (1000 * 60 * 60 * 24)));
+      document.getElementById('kpiDaysLeft').textContent = `${daysLeft}d`;
+
+      // 2. Cohort Voucher Badges (Required Badges + Mandatory ADK)
+      const reqBadges = appState.labs.filter(l => l.category === 'Required Badge');
+      const reqDone = reqBadges.filter(l => l.done).length;
+      const adkBadge = appState.labs.find(l => l.id === 'sb_adk' || l.category === 'Mandatory Badge');
+      const adkDone = adkBadge ? !!adkBadge.done : false;
+
+      document.getElementById('kpiVoucherBadges').textContent = `${reqDone}/${reqBadges.length} Req`;
+      const adkStatusEl = document.getElementById('kpiAdkStatus');
+      const voucherBarEl = document.getElementById('kpiVoucherBar');
+      const overallBadgeEl = document.getElementById('voucherOverallBadge');
+
+      const voucherPct = Math.min(100, Math.round(((Math.min(5, reqDone) + (adkDone ? 1 : 0)) / 6) * 100));
+      voucherBarEl.style.width = `${voucherPct}%`;
+
+      if (adkDone) {
+        adkStatusEl.textContent = 'ADK Done';
+        adkStatusEl.className = 'text-[11px] font-semibold text-emerald-700';
+      } else {
+        adkStatusEl.textContent = 'ADK Pending';
+        adkStatusEl.className = 'text-[11px] font-medium text-amber-700';
+      }
+
+      if (reqDone >= 5 && adkDone) {
+        voucherBarEl.className = 'bg-emerald-600 h-full transition-all duration-300';
+        if (overallBadgeEl) {
+          overallBadgeEl.textContent = 'Voucher Eligible';
+          overallBadgeEl.className = 'px-2 py-0.5 text-[11px] font-mono font-semibold rounded bg-emerald-50 text-emerald-800 border border-emerald-200';
+        }
+      } else {
+        voucherBarEl.className = 'bg-amber-500 h-full transition-all duration-300';
+        if (overallBadgeEl) {
+          overallBadgeEl.textContent = `${Math.min(5, reqDone)}/5 Req + ${adkDone ? '1' : '0'}/1 ADK`;
+          overallBadgeEl.className = 'px-2 py-0.5 text-[11px] font-mono font-semibold rounded bg-amber-50 text-amber-800 border border-amber-200';
+        }
+      }
+
+      // 3. Daily Tasks & Hours Completed
+      let totalTasks = 0;
+      let doneTasks = 0;
+      let totalHours = 0;
+      let completedHours = 0;
+      STUDY_DAYS.forEach(day => {
+        totalHours += day.hours;
+        let dayDoneCount = 0;
+        day.tasks.forEach((_, idx) => {
+          totalTasks++;
+          if (appState.completedDayTasks[`${day.dayNum}-${idx}`]) {
+            doneTasks++;
+            dayDoneCount++;
+          }
+        });
+        if (day.tasks.length > 0) {
+          completedHours += day.hours * (dayDoneCount / day.tasks.length);
+        }
+      });
+      const taskPct = totalTasks ? Math.round((doneTasks / totalTasks) * 100) : 0;
+      document.getElementById('kpiTasksDone').textContent = `${doneTasks}/${totalTasks}`;
+      document.getElementById('kpiHoursLogged').textContent = `${completedHours.toFixed(1)}/${totalHours.toFixed(0)}h`;
+      document.getElementById('kpiTasksBar').style.width = `${taskPct}%`;
+
+      // 4. Syllabus Completion %
+      let totalTopics = 0;
+      let doneTopics = 0;
+      BLUEPRINT_SECTIONS.forEach(sec => {
+        sec.topics.forEach((_, idx) => {
+          totalTopics++;
+          if (appState.completedTopics[`${sec.id}-${idx}`]) doneTopics++;
+        });
+      });
+      const sylPct = totalTopics ? Math.round((doneTopics / totalTopics) * 100) : 0;
+      document.getElementById('kpiSyllabusPct').textContent = `${sylPct}%`;
+      document.getElementById('kpiSyllabusCount').textContent = `${doneTopics}/${totalTopics} topics`;
+      document.getElementById('kpiSyllabusBar').style.width = `${sylPct}%`;
+
+      // 5. Google Skills Credits Remaining
+      const usedCredits = appState.labs
+        .filter(l => l.done)
+        .reduce((sum, l) => sum + Number(l.credits || 0), 0);
+      const remainingCredits = Math.max(0, INITIAL_CREDITS - usedCredits);
+      const creditPct = Math.min(100, Math.round((remainingCredits / INITIAL_CREDITS) * 100));
+      document.getElementById('kpiCreditsLeft').textContent = remainingCredits;
+      document.getElementById('kpiCreditsUsed').textContent = `${usedCredits} used`;
+      document.getElementById('kpiCreditsBar').style.width = `${creditPct}%`;
+
+      const creditSummaryUsed = document.getElementById('creditSummaryUsed');
+      const creditSummaryRemaining = document.getElementById('creditSummaryRemaining');
+      if (creditSummaryUsed && creditSummaryRemaining) {
+        const plannedTotal = appState.labs.reduce((sum, l) => sum + Number(l.credits || 0), 0);
+        creditSummaryUsed.textContent = `${usedCredits} Spent (${plannedTotal} Planned)`;
+        creditSummaryRemaining.textContent = `${remainingCredits} Credits`;
+      }
+
+      // 6. Latest Mock Score vs 90% Target
+      const latestMockEl = document.getElementById('kpiLatestMock');
+      const mockDeltaEl = document.getElementById('kpiMockDelta');
+      const mockBarEl = document.getElementById('kpiMockBar');
+
+      if (appState.mocks.length === 0) {
+        latestMockEl.textContent = '--%';
+        mockDeltaEl.textContent = 'Target: 90%+';
+        mockDeltaEl.className = 'text-[11px] font-medium text-slate-500';
+        mockBarEl.style.width = '0%';
+      } else {
+        const latest = appState.mocks[appState.mocks.length - 1];
+        const score = Number(latest.score);
+        const delta = (score - 90).toFixed(1);
+        latestMockEl.textContent = `${score}%`;
+        mockBarEl.style.width = `${Math.min(100, score)}%`;
+        if (score >= 90) {
+          mockDeltaEl.textContent = `+${delta}% vs 90%`;
+          mockDeltaEl.className = 'text-[11px] font-semibold text-emerald-700';
+          mockBarEl.className = 'bg-emerald-600 h-full transition-all duration-300';
+        } else {
+          mockDeltaEl.textContent = `${delta}% to 90%`;
+          mockDeltaEl.className = 'text-[11px] font-medium text-amber-700';
+          mockBarEl.className = 'bg-amber-500 h-full transition-all duration-300';
+        }
+      }
+    }
+
+    /***************************************************************************
+     * 10. TAB 1: COHORT DRIVE HUB & VOUCHER TRACKER RENDERING
+     ***************************************************************************/
+    function renderCohortHub() {
+      // 1. Subfolders Grid
+      const subGrid = document.getElementById('cohortSubfoldersGrid');
+      subGrid.innerHTML = '';
+      COHORT_SUBFOLDERS.forEach(folder => {
+        const a = document.createElement('a');
+        a.href = folder.url;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        a.className = 'flex items-start justify-between gap-2 p-3 rounded-lg border border-slate-200 hover:border-gcpBlue hover:bg-blue-50/30 transition group';
+        a.innerHTML = `
+          <div>
+            <div class="text-xs font-mono font-semibold text-slate-900 group-hover:text-gcpBlue">${folder.name}/</div>
+            <p class="text-[11px] text-slate-500 mt-0.5 leading-snug">${folder.desc}</p>
+          </div>
+          <svg class="w-3.5 h-3.5 text-slate-400 group-hover:text-gcpBlue shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+        `;
+        subGrid.appendChild(a);
+      });
+
+      // 2. Voucher Checklist
+      const vContainer = document.getElementById('voucherChecklistContainer');
+      vContainer.innerHTML = '';
+      VOUCHER_MILESTONES.forEach(item => {
+        const checked = !!appState.completedVoucherMilestones[item.id];
+        const label = document.createElement('label');
+        label.className = `flex items-start gap-2.5 p-2.5 rounded-lg border text-xs cursor-pointer transition ${
+          checked ? 'bg-slate-50 border-slate-200 text-slate-500' : 'bg-white border-slate-200 hover:bg-slate-50 text-slate-800'
+        }`;
+        const cb = document.createElement('input');
+        cb.type = 'checkbox';
+        cb.checked = checked;
+        cb.className = 'mt-0.5 rounded border-slate-300';
+        cb.onchange = () => {
+          appState.completedVoucherMilestones[item.id] = cb.checked;
+          saveState();
+          renderCohortHub();
+        };
+        const span = document.createElement('span');
+        span.className = `leading-relaxed ${checked ? 'line-through' : ''}`;
+        span.textContent = item.label;
+        label.appendChild(cb);
+        label.appendChild(span);
+        vContainer.appendChild(label);
+      });
+
+      // 3. Cohort Modules List
+      const modList = document.getElementById('cohortModulesList');
+      modList.innerHTML = '';
+      COHORT_MODULES.forEach(doc => {
+        const a = document.createElement('a');
+        a.href = doc.url;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        a.className = 'flex items-start justify-between gap-3 p-3 rounded-lg border border-slate-200 hover:border-gcpBlue hover:bg-blue-50/20 transition group';
+        a.innerHTML = `
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-1.5 py-0.5 text-[10px] font-mono font-semibold rounded bg-blue-50 text-blue-700 border border-blue-200">${doc.tag}</span>
+              <span class="text-xs font-mono font-medium text-slate-900 group-hover:text-gcpBlue break-all">${doc.title}</span>
+            </div>
+            <p class="text-xs text-slate-500 leading-relaxed">${doc.desc}</p>
+          </div>
+          <span class="text-[11px] font-medium text-gcpBlue whitespace-nowrap shrink-0 mt-0.5">Open PDF &rarr;</span>
+        `;
+        modList.appendChild(a);
+      });
+
+      // 4. Trainer Docs & Program Templates
+      const trList = document.getElementById('cohortTrainerDocsList');
+      trList.innerHTML = '';
+      COHORT_TRAINER_DOCS.forEach(doc => {
+        const a = document.createElement('a');
+        a.href = doc.url;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        a.className = 'flex items-start justify-between gap-3 p-3 rounded-lg border border-slate-200 hover:border-gcpBlue hover:bg-blue-50/20 transition group';
+        a.innerHTML = `
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-1.5 py-0.5 text-[10px] font-mono font-semibold rounded bg-slate-100 text-slate-700 border border-slate-200">${doc.tag}</span>
+              <span class="text-xs font-mono font-medium text-slate-900 group-hover:text-gcpBlue break-all">${doc.title}</span>
+            </div>
+            <p class="text-xs text-slate-500 leading-relaxed">${doc.desc}</p>
+          </div>
+          <span class="text-[11px] font-medium text-gcpBlue whitespace-nowrap shrink-0 mt-0.5">Open PDF &rarr;</span>
+        `;
+        trList.appendChild(a);
+      });
+
+      // 5. Session Recordings Grid
+      const recGrid = document.getElementById('cohortRecordingsGrid');
+      recGrid.innerHTML = '';
+      COHORT_RECORDINGS.forEach(rec => {
+        const isRecorded = rec.status === 'Recorded';
+        const a = document.createElement('a');
+        a.href = rec.url;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        a.className = 'p-3.5 rounded-lg border border-slate-200 hover:border-gcpBlue hover:bg-blue-50/20 transition flex flex-col justify-between gap-2 group';
+        a.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-mono font-semibold text-slate-700">${rec.num} &bull; ${rec.date}</span>
+              <span class="px-1.5 py-0.5 text-[10px] font-medium rounded ${
+                isRecorded
+                  ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                  : 'bg-amber-50 text-amber-800 border border-amber-200'
+              }">${rec.status}</span>
+            </div>
+            <div class="text-xs font-semibold text-slate-900 group-hover:text-gcpBlue mt-1.5 leading-snug">${rec.title}</div>
+          </div>
+          <div class="text-[11px] font-medium text-gcpBlue">Watch / Open in Drive &rarr;</div>
+        `;
+        recGrid.appendChild(a);
+      });
+    }
+
+    /***************************************************************************
+     * 11. TAB 2: INTERACTIVE 48-DAY CALENDAR RENDERING & DAY INSPECTOR
+     ***************************************************************************/
+    const WEEK_FILTERS = [
+      { id: 'ALL', label: 'All 48 Days (Dec 1 – Jan 17)' },
+      { id: 'W1', label: 'Week 1 (Dec 1–7)' },
+      { id: 'W2', label: 'Week 2 (Dec 8–14)' },
+      { id: 'W3', label: 'Week 3 (Dec 15–21)' },
+      { id: 'W4', label: 'Week 4 (Dec 22–28)' },
+      { id: 'W5', label: 'Week 5 (Dec 29–Jan 4)' },
+      { id: 'W6', label: 'Week 6 (Jan 5–11)' },
+      { id: 'W7', label: 'Final Sprint (Jan 12–17)' }
+    ];
+
+    function getPhaseAccent(week) {
+      if (week <= 2) return { dot: 'bg-blue-600' };
+      if (week <= 4) return { dot: 'bg-indigo-600' };
+      return { dot: 'bg-emerald-600' };
+    }
+
+    function renderWeekFilterButtons() {
+      const container = document.getElementById('weekFilterButtons');
+      container.innerHTML = '';
+      WEEK_FILTERS.forEach(wf => {
+        const active = appState.selectedWeekFilter === wf.id;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = wf.label;
+        btn.className = active
+          ? 'px-2.5 py-1 text-xs font-medium rounded-md bg-slate-900 text-white transition'
+          : 'px-2.5 py-1 text-xs font-medium rounded-md bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
+        btn.onclick = () => {
+          appState.selectedWeekFilter = wf.id;
+          if (wf.id !== 'ALL') {
+            const wkNum = parseInt(wf.id.replace('W', ''), 10);
+            const firstDayOfWeek = STUDY_DAYS.find(d => d.week === wkNum);
+            if (firstDayOfWeek) appState.selectedDayNum = firstDayOfWeek.dayNum;
+          }
+          saveState();
+          renderWeekFilterButtons();
+          renderCalendars();
+        };
+        container.appendChild(btn);
+      });
+    }
+
+    function renderCalendars() {
+      const decContainer = document.getElementById('decemberContainer');
+      const janContainer = document.getElementById('januaryContainer');
+      const decGrid = document.getElementById('decGrid');
+      const janGrid = document.getElementById('janGrid');
+      decGrid.innerHTML = '';
+      janGrid.innerHTML = '';
+
+      const wf = appState.selectedWeekFilter;
+      const showDec = wf === 'ALL' || ['W1', 'W2', 'W3', 'W4', 'W5'].includes(wf);
+      const showJan = wf === 'ALL' || ['W5', 'W6', 'W7'].includes(wf);
+
+      decContainer.classList.toggle('hidden', !showDec);
+      janContainer.classList.toggle('hidden', !showJan);
+
+      // December 2026 starts on Tuesday (index 2: Sun=0, Mon=1, Tue=2)
+      for (let i = 0; i < 2; i++) {
+        const empty = document.createElement('div');
+        empty.className = 'bg-slate-50/60 min-h-[106px]';
+        decGrid.appendChild(empty);
+      }
+
+      STUDY_DAYS.filter(d => d.date.startsWith('2026-12')).forEach(day => {
+        decGrid.appendChild(createCalendarCell(day));
+      });
+
+      for (let i = 0; i < 2; i++) {
+        const empty = document.createElement('div');
+        empty.className = 'bg-slate-50/60 min-h-[106px]';
+        decGrid.appendChild(empty);
+      }
+
+      // January 2027 starts on Friday (index 5)
+      for (let i = 0; i < 5; i++) {
+        const empty = document.createElement('div');
+        empty.className = 'bg-slate-50/60 min-h-[106px]';
+        janGrid.appendChild(empty);
+      }
+
+      STUDY_DAYS.filter(d => d.date.startsWith('2027-01')).forEach(day => {
+        janGrid.appendChild(createCalendarCell(day));
+      });
+
+      for (let i = 0; i < 6; i++) {
+        const empty = document.createElement('div');
+        empty.className = 'bg-slate-50/60 min-h-[106px]';
+        janGrid.appendChild(empty);
+      }
+
+      renderDayDetail(appState.selectedDayNum);
+    }
+
+    function createCalendarCell(day) {
+      const dateObj = new Date(day.date + 'T12:00:00');
+      const dayOfMonth = dateObj.getDate();
+      const isSelected = appState.selectedDayNum === day.dayNum;
+      const isExamDay = day.date === EXAM_DATE_STR;
+      const isVoucherCutoff = day.date === '2026-12-29';
+      const accent = getPhaseAccent(day.week);
+
+      const wf = appState.selectedWeekFilter;
+      const isDimmed = wf !== 'ALL' && `W${day.week}` !== wf;
+
+      const doneCount = day.tasks.filter((_, idx) => appState.completedDayTasks[`${day.dayNum}-${idx}`]).length;
+      const allDone = doneCount === day.tasks.length && day.tasks.length > 0;
+
+      const cell = document.createElement('button');
+      cell.type = 'button';
+      cell.className = [
+        'text-left p-2 min-h-[108px] flex flex-col justify-between transition relative focus:outline-none',
+        isSelected ? 'bg-blue-50/80 ring-2 ring-inset ring-gcpBlue' : 'bg-white hover:bg-slate-50',
+        isExamDay ? 'bg-slate-900 text-white hover:bg-slate-800' : '',
+        isDimmed ? 'opacity-35' : ''
+      ].join(' ');
+
+      cell.onclick = () => {
+        appState.selectedDayNum = day.dayNum;
+        saveState();
+        renderCalendars();
+      };
+
+      const shortTitle = day.theme.split(':')[0];
+
+      cell.innerHTML = `
+        <div class="w-full flex items-center justify-between">
+          <span class="text-xs font-mono font-semibold ${isExamDay ? 'text-white' : 'text-slate-800'}">
+            ${dayOfMonth}
+          </span>
+          <span class="text-[10px] font-mono ${isExamDay ? 'text-blue-300' : 'text-slate-400'}">
+            D${day.dayNum} &bull; ${day.hours}h
+          </span>
+        </div>
+        <div class="my-1.5">
+          <div class="text-[11px] font-medium leading-snug line-clamp-2 ${isExamDay ? 'text-white' : 'text-slate-700'}">
+            ${isExamDay ? 'EXAM DAY: PCA Certification' : shortTitle}
+          </div>
+          ${isVoucherCutoff ? '<div class="mt-0.5 text-[9px] font-mono font-semibold text-amber-700 uppercase">Voucher Cutoff</div>' : ''}
+        </div>
+        <div class="w-full flex items-center justify-between pt-1">
+          <span class="inline-flex items-center gap-1 text-[10px] font-medium ${isExamDay ? 'text-blue-300' : 'text-slate-500'}">
+            <span class="w-1.5 h-1.5 rounded-full ${isExamDay ? 'bg-blue-400' : accent.dot}"></span>
+            Wk ${day.week}
+          </span>
+          <span class="text-[10px] font-mono px-1.5 py-0.5 rounded ${
+            allDone
+              ? 'bg-emerald-100 text-emerald-800 font-semibold'
+              : isExamDay
+                ? 'bg-slate-700 text-slate-200'
+                : 'bg-slate-100 text-slate-600'
+          }">
+            ${doneCount}/${day.tasks.length}
+          </span>
+        </div>
+      `;
+
+      return cell;
+    }
+
+    function renderDayDetail(dayNum) {
+      const day = STUDY_DAYS.find(d => d.dayNum === dayNum) || STUDY_DAYS[0];
+      const dateObj = new Date(day.date + 'T12:00:00');
+      const formattedDate = dateObj.toLocaleDateString('en-US', {
+        weekday: 'long', month: 'short', day: 'numeric', year: 'numeric'
+      });
+
+      document.getElementById('detailDayBadge').textContent = `DAY ${String(day.dayNum).padStart(2, '0')}`;
+      document.getElementById('detailWeekLabel').textContent = `Week ${day.week} • ${day.phase}`;
+      document.getElementById('detailDateTitle').textContent = formattedDate;
+      document.getElementById('detailHours').textContent = `${day.hours.toFixed(1)} hrs`;
+      document.getElementById('detailThemeTitle').textContent = day.theme;
+      document.getElementById('detailCliNote').textContent = day.cli;
+
+      const tagsEl = document.getElementById('detailTags');
+      tagsEl.innerHTML = '';
+      day.domains.forEach(dom => {
+        const span = document.createElement('span');
+        span.className = 'px-2 py-0.5 text-[11px] font-medium rounded bg-slate-100 text-slate-700 border border-slate-200';
+        span.textContent = dom;
+        tagsEl.appendChild(span);
+      });
+      const csBadge = document.createElement('span');
+      csBadge.className = 'px-2 py-0.5 text-[11px] font-medium rounded bg-blue-50 text-blue-700 border border-blue-200';
+      csBadge.textContent = `Case: ${day.caseStudy}`;
+      tagsEl.appendChild(csBadge);
+
+      const driveLinkContainer = document.getElementById('detailDriveLinkContainer');
+      driveLinkContainer.innerHTML = '';
+      if (day.driveRef) {
+        const a = document.createElement('a');
+        a.href = day.driveRef.url;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        a.className = 'inline-flex items-center gap-1.5 mt-1 px-2.5 py-1 text-[11px] font-medium text-gcpBlue bg-blue-50/80 border border-blue-200 rounded-md hover:bg-blue-100 transition';
+        a.innerHTML = `
+          <span>${day.driveRef.label}</span>
+          <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+        `;
+        driveLinkContainer.appendChild(a);
+      }
+
+      const taskListEl = document.getElementById('detailTaskList');
+      taskListEl.innerHTML = '';
+      day.tasks.forEach((taskText, idx) => {
+        const key = `${day.dayNum}-${idx}`;
+        const checked = !!appState.completedDayTasks[key];
+
+        const label = document.createElement('label');
+        label.className = `flex items-start gap-2.5 p-2.5 rounded-lg border cursor-pointer transition ${
+          checked ? 'bg-slate-50 border-slate-200 text-slate-500' : 'bg-white border-slate-200 hover:border-slate-300 text-slate-800'
+        }`;
+
+        const checkbox = document.createElement('input');
+        checkbox.type = 'checkbox';
+        checkbox.checked = checked;
+        checkbox.className = 'mt-0.5 rounded border-slate-300';
+        checkbox.onchange = () => {
+          appState.completedDayTasks[key] = checkbox.checked;
+          saveState();
+          renderCalendars();
+        };
+
+        const span = document.createElement('span');
+        span.className = `text-xs leading-relaxed ${checked ? 'line-through' : ''}`;
+        span.textContent = taskText;
+
+        label.appendChild(checkbox);
+        label.appendChild(span);
+        taskListEl.appendChild(label);
+      });
+
+      document.getElementById('btnPrevDay').disabled = day.dayNum <= 1;
+      document.getElementById('btnNextDay').disabled = day.dayNum >= STUDY_DAYS.length;
+    }
+
+    /***************************************************************************
+     * 12. TAB 3: OFFICIAL EXAM BLUEPRINT CHECKLIST
+     ***************************************************************************/
+    function renderBlueprint() {
+      const container = document.getElementById('blueprintDomainsContainer');
+      container.innerHTML = '';
+
+      let totalAll = 0;
+      let doneAll = 0;
+
+      BLUEPRINT_SECTIONS.forEach(sec => {
+        let secDone = 0;
+        sec.topics.forEach((_, idx) => {
+          totalAll++;
+          if (appState.completedTopics[`${sec.id}-${idx}`]) {
+            secDone++;
+            doneAll++;
+          }
+        });
+        const pct = Math.round((secDone / sec.topics.length) * 100);
+
+        const card = document.createElement('div');
+        card.className = 'bg-white border border-slate-200 rounded-xl p-5 flex flex-col justify-between space-y-4';
+
+        const headerHtml = `
+          <div>
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <span class="text-[11px] font-mono font-medium text-gcpBlue">${sec.cohortRef}</span>
+                <h3 class="text-sm font-semibold text-slate-900 leading-snug mt-0.5">${sec.title}</h3>
+              </div>
+              <span class="px-2 py-0.5 text-xs font-mono font-semibold rounded bg-slate-100 text-slate-800 border border-slate-200 whitespace-nowrap">
+                ${sec.weight}
+              </span>
+            </div>
+            <div class="mt-2.5 flex items-center justify-between text-xs text-slate-500">
+              <span>${secDone} of ${sec.topics.length} mastered</span>
+              <span class="font-mono font-medium text-slate-700">${pct}%</span>
+            </div>
+            <div class="mt-1.5 w-full bg-slate-100 h-1.5 rounded-full overflow-hidden">
+              <div class="bg-gcpBlue h-full transition-all duration-300" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        `;
+
+        const listDiv = document.createElement('div');
+        listDiv.className = 'space-y-2 pt-1';
+
+        sec.topics.forEach((topic, idx) => {
+          const key = `${sec.id}-${idx}`;
+          const isChecked = !!appState.completedTopics[key];
+
+          const row = document.createElement('label');
+          row.className = `flex items-start gap-2.5 p-2 rounded-lg border text-xs cursor-pointer transition ${
+            isChecked ? 'bg-slate-50 border-slate-200 text-slate-500' : 'bg-white border-slate-200 hover:bg-slate-50 text-slate-800'
+          }`;
+
+          const cb = document.createElement('input');
+          cb.type = 'checkbox';
+          cb.checked = isChecked;
+          cb.className = 'mt-0.5 rounded border-slate-300';
+          cb.onchange = () => {
+            appState.completedTopics[key] = cb.checked;
+            saveState();
+            renderBlueprint();
+          };
+
+          const text = document.createElement('span');
+          text.className = `leading-relaxed ${isChecked ? 'line-through' : ''}`;
+          text.textContent = topic;
+
+          row.appendChild(cb);
+          row.appendChild(text);
+          listDiv.appendChild(row);
+        });
+
+        card.innerHTML = headerHtml;
+        card.appendChild(listDiv);
+        container.appendChild(card);
+      });
+
+      document.getElementById('blueprintSummaryText').textContent = `${doneAll} of ${totalAll} sub-topics mastered`;
+    }
+
+    /***************************************************************************
+     * 13. TAB 4: CASE STUDIES WORKSPACE (4 OFFICIAL + CYMBAL DIRECT)
+     ***************************************************************************/
+    function renderCaseStudies() {
+      const selectorContainer = document.getElementById('caseStudySelectorButtons');
+      const detailContainer = document.getElementById('caseStudyDetailWorkspace');
+      selectorContainer.innerHTML = '';
+
+      CASE_STUDIES.forEach(cs => {
+        const active = appState.selectedCaseStudyId === cs.id;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = cs.name;
+        btn.className = active
+          ? 'px-3 py-1.5 text-xs font-semibold rounded-md bg-slate-900 text-white transition'
+          : 'px-3 py-1.5 text-xs font-medium rounded-md bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
+        btn.onclick = () => {
+          appState.selectedCaseStudyId = cs.id;
+          saveState();
+          renderCaseStudies();
+        };
+        selectorContainer.appendChild(btn);
+      });
+
+      const current = CASE_STUDIES.find(c => c.id === appState.selectedCaseStudyId) || CASE_STUDIES[0];
+      const userNote = appState.caseStudyNotes[current.id] || '';
+
+      detailContainer.innerHTML = `
+        <div class="space-y-6">
+          <div class="border-b border-slate-200 pb-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div>
+              <span class="text-xs font-mono uppercase tracking-wider text-gcpBlue font-semibold">${current.industry}</span>
+              <h3 class="text-lg font-semibold text-slate-900 mt-0.5">${current.name}</h3>
+            </div>
+            <span class="px-2.5 py-1 text-xs font-medium rounded bg-slate-100 text-slate-700 border border-slate-200 self-start">
+              ${current.badge}
+            </span>
+          </div>
+
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed bg-slate-50 border border-slate-200 rounded-lg p-4">
+            ${current.summary}
+          </p>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="border border-slate-200 rounded-lg p-4 space-y-2.5">
+              <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Business Requirements</div>
+              <ul class="space-y-2 text-xs text-slate-700 list-disc pl-4 leading-relaxed">
+                ${current.businessReqs.map(r => `<li>${r}</li>`).join('')}
+              </ul>
+            </div>
+
+            <div class="border border-slate-200 rounded-lg p-4 space-y-2.5">
+              <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Technical &amp; Compliance Constraints</div>
+              <ul class="space-y-2 text-xs text-slate-700 list-disc pl-4 leading-relaxed">
+                ${current.technicalReqs.map(r => `<li>${r}</li>`).join('')}
+              </ul>
+            </div>
+
+            <div class="border border-blue-200 bg-blue-50/40 rounded-lg p-4 space-y-2.5">
+              <div class="text-xs font-semibold uppercase tracking-wider text-blue-800">Target GCP Architecture Mapping</div>
+              <ul class="space-y-2 text-xs text-slate-800 list-disc pl-4 leading-relaxed">
+                ${current.recommendedArch.map(r => `<li>${r}</li>`).join('')}
+              </ul>
+            </div>
+          </div>
+
+          <div class="space-y-2 pt-2">
+            <div class="flex items-center justify-between">
+              <label for="caseNoteTextarea" class="text-xs font-semibold uppercase tracking-wider text-slate-700">
+                Your 1-Page Exam Cheat Sheet Notes (${current.name})
+              </label>
+              <span class="text-[11px] text-slate-400">Auto-saved locally</span>
+            </div>
+            <textarea id="caseNoteTextarea" rows="6" placeholder="Write your custom service trade-offs, security perimeter rules, migration phases, and tricky exam distractors for ${current.name}..." class="w-full p-3 text-xs font-mono text-slate-800 bg-white border border-slate-200 rounded-lg focus:outline-none focus:border-gcpBlue leading-relaxed">${userNote}</textarea>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('caseNoteTextarea').addEventListener('input', (e) => {
+        appState.caseStudyNotes[current.id] = e.target.value;
+        saveState();
+      });
+    }
+
+    /***************************************************************************
+     * 14. TAB 5: 300-CREDIT GOOGLE SKILLS BADGES & COURSES BUDGETER
+     ***************************************************************************/
+    const LAB_FILTERS = ['ALL', 'Mandatory Badge', 'Required Badge', 'Cohort Course', 'Bonus Deep-Dive Lab'];
+
+    function renderLabCategoryFilters() {
+      const container = document.getElementById('labCategoryFilterBtns');
+      container.innerHTML = '';
+      LAB_FILTERS.forEach(cat => {
+        const active = appState.selectedLabFilter === cat;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = cat === 'ALL' ? 'All Items (19)' : cat;
+        btn.className = active
+          ? 'px-2.5 py-1 text-xs font-medium rounded-md bg-slate-900 text-white transition'
+          : 'px-2.5 py-1 text-xs font-medium rounded-md bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
+        btn.onclick = () => {
+          appState.selectedLabFilter = cat;
+          saveState();
+          renderLabCategoryFilters();
+          renderLabs();
+        };
+        container.appendChild(btn);
+      });
+    }
+
+    function getCategoryBadgeClass(cat) {
+      if (cat === 'Mandatory Badge') return 'bg-rose-50 text-rose-800 border-rose-200 font-semibold';
+      if (cat === 'Required Badge') return 'bg-blue-50 text-blue-800 border-blue-200 font-medium';
+      if (cat === 'Cohort Course') return 'bg-slate-100 text-slate-700 border-slate-200';
+      return 'bg-emerald-50 text-emerald-800 border-emerald-200';
+    }
+
+    function renderLabs() {
+      const tbody = document.getElementById('labsTableBody');
+      tbody.innerHTML = '';
+
+      const filtered = appState.selectedLabFilter === 'ALL'
+        ? appState.labs
+        : appState.labs.filter(l => l.category === appState.selectedLabFilter);
+
+      filtered.forEach(lab => {
+        const tr = document.createElement('tr');
+        tr.className = lab.done ? 'bg-slate-50/80 text-slate-500' : 'bg-white hover:bg-slate-50/60 text-slate-800';
+
+        tr.innerHTML = `
+          <td class="py-3 px-4">
+            <input type="checkbox" ${lab.done ? 'checked' : ''} data-lab-id="${lab.id}" class="lab-cb rounded border-slate-300" />
+          </td>
+          <td class="py-3 px-4 font-medium ${lab.done ? 'line-through' : 'text-slate-900'}">${lab.title}</td>
+          <td class="py-3 px-4">
+            <span class="px-2 py-0.5 text-[11px] rounded border whitespace-nowrap ${getCategoryBadgeClass(lab.category)}">${lab.category}</span>
+          </td>
+          <td class="py-3 px-4 font-mono text-[11px] text-slate-600">${lab.skills}</td>
+          <td class="py-3 px-4 text-right font-mono font-semibold ${lab.done ? 'text-emerald-700' : 'text-slate-900'}">${lab.credits}</td>
+          <td class="py-3 px-4 text-right">
+            <button type="button" data-del-lab="${lab.id}" class="text-slate-400 hover:text-rose-600 font-medium">Remove</button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      document.querySelectorAll('.lab-cb').forEach(cb => {
+        cb.onchange = () => {
+          const id = cb.getAttribute('data-lab-id');
+          const target = appState.labs.find(l => l.id === id);
+          if (target) {
+            target.done = cb.checked;
+            saveState();
+            renderLabs();
+          }
+        };
+      });
+
+      document.querySelectorAll('[data-del-lab]').forEach(btn => {
+        btn.onclick = () => {
+          const id = btn.getAttribute('data-del-lab');
+          appState.labs = appState.labs.filter(l => l.id !== id);
+          saveState();
+          renderLabs();
+          showToast('Item removed from credit tracker.');
+        };
+      });
+
+      updateKPIs();
+    }
+
+    /***************************************************************************
+     * 15. TAB 6: COHORT DIAGNOSTIC DRILL, MOCK TRACKER & ERROR LOG
+     ***************************************************************************/
+    function renderDiagnosticDrill() {
+      const container = document.getElementById('diagnosticQuestionsContainer');
+      container.innerHTML = '';
+
+      let answeredCount = 0;
+      let correctCount = 0;
+
+      DIAGNOSTIC_QUESTIONS.forEach((q, qIdx) => {
+        const chosenIdx = appState.drillAnswers[q.id];
+        const isAnswered = typeof chosenIdx === 'number';
+        if (isAnswered) {
+          answeredCount++;
+          if (chosenIdx === q.correctIdx) correctCount++;
+        }
+
+        const card = document.createElement('div');
+        card.className = 'p-4 rounded-lg border border-slate-200 bg-slate-50/40 space-y-3';
+
+        const optionsHtml = q.options.map((opt, oIdx) => {
+          let btnStyle = 'bg-white border-slate-200 text-slate-800 hover:border-slate-300';
+          let badgeText = String.fromCharCode(65 + oIdx);
+
+          if (isAnswered) {
+            if (oIdx === q.correctIdx) {
+              btnStyle = 'bg-emerald-50 border-emerald-400 text-emerald-950 font-medium';
+            } else if (oIdx === chosenIdx) {
+              btnStyle = 'bg-rose-50 border-rose-400 text-rose-950';
+            } else {
+              btnStyle = 'bg-white border-slate-200 text-slate-400';
+            }
+          }
+
+          return `
+            <button type="button" data-qid="${q.id}" data-oidx="${oIdx}" class="drill-opt w-full text-left p-2.5 rounded-md border text-xs flex items-start gap-2.5 transition ${btnStyle}">
+              <span class="font-mono font-semibold px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 shrink-0">${badgeText}</span>
+              <span class="leading-relaxed">${opt}</span>
+            </button>
+          `;
+        }).join('');
+
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-[11px] font-mono font-medium text-gcpBlue">Q${qIdx + 1} &bull; ${q.source}</span>
+            ${isAnswered ? `<span class="text-[11px] font-mono font-semibold ${chosenIdx === q.correctIdx ? 'text-emerald-700' : 'text-rose-700'}">${chosenIdx === q.correctIdx ? 'Correct' : 'Review Rationale'}</span>` : ''}
+          </div>
+          <p class="text-xs sm:text-sm font-medium text-slate-900 leading-relaxed">${q.question}</p>
+          <div class="space-y-2">${optionsHtml}</div>
+          ${isAnswered ? `
+            <div class="p-3 rounded-md bg-blue-50/70 border border-blue-200 text-xs text-slate-800 leading-relaxed">
+              <strong class="text-blue-900">Trainer Rationale:</strong> ${q.rationale}
+            </div>
+          ` : ''}
+        `;
+
+        container.appendChild(card);
+      });
+
+      document.getElementById('drillScoreBadge').textContent = `Score: ${correctCount}/${answeredCount} (${DIAGNOSTIC_QUESTIONS.length} Total)`;
+
+      document.querySelectorAll('.drill-opt').forEach(btn => {
+        btn.onclick = () => {
+          const qid = btn.getAttribute('data-qid');
+          const oidx = parseInt(btn.getAttribute('data-oidx'), 10);
+          appState.drillAnswers[qid] = oidx;
+          saveState();
+          renderDiagnosticDrill();
+        };
+      });
+    }
+
+    function renderResourcesAndMocks() {
+      renderDiagnosticDrill();
+
+      // Render External Resources
+      const resGrid = document.getElementById('resourcesGrid');
+      resGrid.innerHTML = '';
+      STUDY_RESOURCES.forEach(res => {
+        const card = document.createElement('a');
+        card.href = res.url;
+        card.target = '_blank';
+        card.rel = 'noopener noreferrer';
+        card.className = 'block p-4 rounded-lg border border-slate-200 hover:border-gcpBlue hover:bg-blue-50/20 transition group';
+        card.innerHTML = `
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-gcpBlue">${res.category}</span>
+            <svg class="w-3.5 h-3.5 text-slate-400 group-hover:text-gcpBlue" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+          </div>
+          <div class="mt-1.5 text-sm font-semibold text-slate-900 group-hover:text-gcpBlue">${res.title}</div>
+          <p class="mt-1 text-xs text-slate-500 leading-relaxed">${res.desc}</p>
+        `;
+        resGrid.appendChild(card);
+      });
+
+      // Render Mock Exam Score Table
+      const mockBody = document.getElementById('mockTableBody');
+      mockBody.innerHTML = '';
+      if (appState.mocks.length === 0) {
+        mockBody.innerHTML = `
+          <tr>
+            <td colspan="7" class="py-6 px-4 text-center text-slate-400">
+              No practice exams logged yet. Log your diagnostic quizzes and timed 2-hour mocks above to track progress toward 90%+.
+            </td>
+          </tr>
+        `;
+      } else {
+        appState.mocks.forEach(m => {
+          const score = Number(m.score);
+          const passed90 = score >= 90;
+          const tr = document.createElement('tr');
+          tr.className = 'bg-white hover:bg-slate-50/70';
+          tr.innerHTML = `
+            <td class="py-2.5 px-4 font-medium text-slate-900">${m.name}</td>
+            <td class="py-2.5 px-4 font-mono text-slate-600">${m.date}</td>
+            <td class="py-2.5 px-4 font-mono font-semibold ${passed90 ? 'text-emerald-700' : 'text-slate-900'}">${score.toFixed(1)}%</td>
+            <td class="py-2.5 px-4">
+              <span class="px-2 py-0.5 rounded text-[11px] font-medium ${
+                passed90
+                  ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                  : 'bg-amber-50 text-amber-800 border border-amber-200'
+              }">
+                ${passed90 ? '90%+ Ready' : `${(90 - score).toFixed(1)}% Below Target`}
+              </span>
+            </td>
+            <td class="py-2.5 px-4 font-mono text-slate-600">${m.duration}m</td>
+            <td class="py-2.5 px-4 text-slate-600">${m.notes || '—'}</td>
+            <td class="py-2.5 px-4 text-right">
+              <button type="button" data-del-mock="${m.id}" class="text-slate-400 hover:text-rose-600">Remove</button>
+            </td>
+          `;
+          mockBody.appendChild(tr);
+        });
+
+        document.querySelectorAll('[data-del-mock]').forEach(btn => {
+          btn.onclick = () => {
+            const id = btn.getAttribute('data-del-mock');
+            appState.mocks = appState.mocks.filter(m => m.id !== id);
+            saveState();
+            renderResourcesAndMocks();
+          };
+        });
+      }
+
+      // Render Error Log Table
+      const errBody = document.getElementById('errorTableBody');
+      const filterDom = document.getElementById('filterErrorDomain').value;
+      errBody.innerHTML = '';
+
+      const visibleErrors = filterDom === 'ALL'
+        ? appState.errors
+        : appState.errors.filter(e => e.domain === filterDom);
+
+      if (visibleErrors.length === 0) {
+        errBody.innerHTML = `
+          <tr>
+            <td colspan="5" class="py-6 px-4 text-center text-slate-400">
+              No entries in the Closed-Loop Error Log for this filter. Add missed practice questions above to eliminate repeat mistakes.
+            </td>
+          </tr>
+        `;
+      } else {
+        visibleErrors.forEach(err => {
+          const tr = document.createElement('tr');
+          tr.className = 'bg-white hover:bg-slate-50/70';
+          tr.innerHTML = `
+            <td class="py-2.5 px-4 font-medium text-slate-800">${err.domain}</td>
+            <td class="py-2.5 px-4 text-slate-600">${err.caseStudy}</td>
+            <td class="py-2.5 px-4 text-slate-700">${err.rootCause}</td>
+            <td class="py-2.5 px-4 text-slate-900 font-medium">${err.action}</td>
+            <td class="py-2.5 px-4 text-right">
+              <button type="button" data-del-err="${err.id}" class="text-slate-400 hover:text-rose-600">Remove</button>
+            </td>
+          `;
+          errBody.appendChild(tr);
+        });
+
+        document.querySelectorAll('[data-del-err]').forEach(btn => {
+          btn.onclick = () => {
+            const id = btn.getAttribute('data-del-err');
+            appState.errors = appState.errors.filter(e => e.id !== id);
+            saveState();
+            renderResourcesAndMocks();
+          };
+        });
+      }
+    }
+
+    /***************************************************************************
+     * 16. EVENT LISTENERS & INITIALIZATION
+     ***************************************************************************/
+    function initEventListeners() {
+      // Tab switching
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          switchTab(btn.getAttribute('data-tab'));
+        });
+      });
+
+      // Day detail navigation & Toggle All Done
+      document.getElementById('btnPrevDay').onclick = () => {
+        if (appState.selectedDayNum > 1) {
+          appState.selectedDayNum--;
+          saveState();
+          renderCalendars();
+        }
+      };
+      document.getElementById('btnNextDay').onclick = () => {
+        if (appState.selectedDayNum < STUDY_DAYS.length) {
+          appState.selectedDayNum++;
+          saveState();
+          renderCalendars();
+        }
+      };
+      document.getElementById('btnMarkDayComplete').onclick = () => {
+        const day = STUDY_DAYS.find(d => d.dayNum === appState.selectedDayNum);
+        if (!day) return;
+        const allCurrentlyDone = day.tasks.every((_, idx) => appState.completedDayTasks[`${day.dayNum}-${idx}`]);
+        day.tasks.forEach((_, idx) => {
+          appState.completedDayTasks[`${day.dayNum}-${idx}`] = !allCurrentlyDone;
+        });
+        saveState();
+        renderCalendars();
+      };
+
+      // Add Custom Lab / Badge / Course Form
+      document.getElementById('formAddLab').onsubmit = (e) => {
+        e.preventDefault();
+        const title = document.getElementById('inputLabTitle').value.trim();
+        const category = document.getElementById('inputLabCategory').value;
+        const credits = Number(document.getElementById('inputLabCost').value) || 0;
+        if (!title) return;
+
+        appState.labs.push({
+          id: 'lab_' + Date.now(),
+          title,
+          category,
+          skills: 'Custom hands-on Google Skills module',
+          credits,
+          done: false
+        });
+        document.getElementById('inputLabTitle').value = '';
+        saveState();
+        renderLabs();
+        showToast('Added item to your 300-credit tracker.');
+      };
+
+      // Reset Diagnostic Drill
+      document.getElementById('btnResetDrill').onclick = () => {
+        appState.drillAnswers = {};
+        saveState();
+        renderDiagnosticDrill();
+        showToast('Diagnostic drill answers cleared.');
+      };
+
+      // Add Mock Score Form
+      document.getElementById('mockDate').value = '2026-12-07';
+      document.getElementById('formAddMock').onsubmit = (e) => {
+        e.preventDefault();
+        const name = document.getElementById('mockName').value.trim();
+        const date = document.getElementById('mockDate').value;
+        const score = parseFloat(document.getElementById('mockScore').value);
+        const duration = parseInt(document.getElementById('mockDuration').value, 10) || 120;
+        const notes = document.getElementById('mockNotes').value.trim();
+        if (!name || isNaN(score)) return;
+
+        appState.mocks.push({
+          id: 'mock_' + Date.now(),
+          name,
+          date,
+          score,
+          duration,
+          notes
+        });
+        document.getElementById('mockName').value = '';
+        document.getElementById('mockScore').value = '';
+        document.getElementById('mockNotes').value = '';
+        saveState();
+        renderResourcesAndMocks();
+        showToast(`Logged ${name}: ${score}%`);
+      };
+
+      // Add Error Log Form & Domain Filter
+      document.getElementById('filterErrorDomain').onchange = () => renderResourcesAndMocks();
+      document.getElementById('formAddError').onsubmit = (e) => {
+        e.preventDefault();
+        const domain = document.getElementById('errDomain').value;
+        const caseStudy = document.getElementById('errCaseStudy').value;
+        const rootCause = document.getElementById('errRootCause').value.trim();
+        const action = document.getElementById('errAction').value.trim();
+        if (!rootCause || !action) return;
+
+        appState.errors.unshift({
+          id: 'err_' + Date.now(),
+          domain,
+          caseStudy,
+          rootCause,
+          action
+        });
+        document.getElementById('errRootCause').value = '';
+        document.getElementById('errAction').value = '';
+        saveState();
+        renderResourcesAndMocks();
+        showToast('Error entry added to Closed-Loop Log.');
+      };
+
+      // Export JSON Backup
+      document.getElementById('btnExport').onclick = () => {
+        const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `vinay-gcp-pca-cohort-backup-${new Date().toISOString().slice(0, 10)}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('Backup exported as JSON.');
+      };
+
+      // Import JSON Backup
+      document.getElementById('inputImport').onchange = (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (evt) => {
+          try {
+            const imported = JSON.parse(evt.target.result);
+            appState = { ...getDefaultState(), ...imported };
+            saveState();
+            renderAll();
+            showToast('Progress imported successfully.');
+          } catch (err) {
+            showToast('Invalid JSON backup file.');
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      };
+
+      // Reset Progress
+      document.getElementById('btnReset').onclick = () => {
+        showToast('Reset all study tasks, voucher checkboxes, notes, credits, and mock logs?', [
+          {
+            label: 'Cancel',
+            primary: false
+          },
+          {
+            label: 'Confirm Reset',
+            primary: true,
+            onClick: () => {
+              localStorage.removeItem(STORAGE_KEY);
+              appState = getDefaultState();
+              saveState();
+              renderAll();
+              showToast('All study tracker data has been reset.');
+            }
+          }
+        ]);
+      };
+    }
+
+    function renderAll() {
+      switchTab(appState.activeTab || 'cohort');
+      updateKPIs();
+      renderCohortHub();
+      renderWeekFilterButtons();
+      renderCalendars();
+      renderBlueprint();
+      renderCaseStudies();
+      renderLabCategoryFilters();
+      renderLabs();
+      renderResourcesAndMocks();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initEventListeners();
+      renderAll();
+    });
+  </script>
+</body>
+</html>
