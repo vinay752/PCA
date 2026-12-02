@@ -1,0 +1,2239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GCP Professional Cloud Architect (PCA) 6.5-Week Study Planner & Tracker</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            canvas: '#FAFAFA',
+            surface: '#FFFFFF',
+            borderSubtle: '#E2E8F0',
+            gcpBlue: '#1A73E8',
+            gcpBlueLight: '#E8F0FE',
+            slateInk: '#0F172A',
+            slateMuted: '#475569',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Base clean architectural aesthetics */
+    body {
+      background-color: #FAFAFA;
+      color: #0F172A;
+      -webkit-font-smoothing: antialiased;
+    }
+    /* Custom subtle scrollbars */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F1F5F9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+    /* Smooth checkbox transition */
+    input[type="checkbox"] {
+      accent-color: #1A73E8;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Header & Data Controls -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg bg-slate-900 text-white flex items-center justify-center font-mono text-xs font-semibold tracking-tight">
+          PCA
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-base sm:text-lg font-semibold text-slate-900 tracking-tight">
+              GCP Professional Cloud Architect Study Planner
+            </h1>
+            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-blue-50 text-blue-700 border border-blue-200">
+              Dec 1, 2026 – Jan 17, 2027
+            </span>
+          </div>
+          <p class="text-xs text-slate-500">
+            Zero-to-90%+ Blueprint &bull; 20+ Hrs/Week &bull; 300+ Google Skills Credits
+          </p>
+        </div>
+      </div>
+
+      <!-- Backup / Restore / Reset Actions -->
+      <div class="flex items-center gap-2 self-start md:self-auto">
+        <button id="btnExport" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-200 rounded-md hover:bg-slate-50 transition">
+          <svg class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+          Export JSON
+        </button>
+        <label class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-200 rounded-md hover:bg-slate-50 transition cursor-pointer">
+          <svg class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+          Import JSON
+          <input id="inputImport" type="file" accept=".json" class="hidden" />
+        </label>
+        <button id="btnReset" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-rose-700 bg-white border border-slate-200 rounded-md hover:bg-rose-50 transition">
+          Reset
+        </button>
+      </div>
+    </div>
+
+    <!-- Top KPI Summary Bar -->
+    <div class="bg-slate-50/80 border-t border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+        <!-- KPI 1: Days Remaining -->
+        <div class="bg-white border border-slate-200 rounded-lg p-3">
+          <div class="text-[11px] font-medium uppercase tracking-wider text-slate-500">Exam Countdown</div>
+          <div class="mt-1 flex items-baseline justify-between">
+            <span id="kpiDaysLeft" class="text-xl font-semibold text-slate-900 font-mono">47d</span>
+            <span class="text-xs text-slate-500">Jan 17, 2027</span>
+          </div>
+        </div>
+
+        <!-- KPI 2: Syllabus Completion -->
+        <div class="bg-white border border-slate-200 rounded-lg p-3">
+          <div class="text-[11px] font-medium uppercase tracking-wider text-slate-500">Blueprint Mastery</div>
+          <div class="mt-1 flex items-baseline justify-between">
+            <span id="kpiSyllabusPct" class="text-xl font-semibold text-slate-900 font-mono">0%</span>
+            <span id="kpiSyllabusCount" class="text-xs text-slate-500">0 / 36 topics</span>
+          </div>
+          <div class="mt-1.5 w-full bg-slate-100 h-1.5 rounded-full overflow-hidden">
+            <div id="kpiSyllabusBar" class="bg-gcpBlue h-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- KPI 3: Daily Study Tasks -->
+        <div class="bg-white border border-slate-200 rounded-lg p-3">
+          <div class="text-[11px] font-medium uppercase tracking-wider text-slate-500">48-Day Schedule</div>
+          <div class="mt-1 flex items-baseline justify-between">
+            <span id="kpiTasksDone" class="text-xl font-semibold text-slate-900 font-mono">0 / 144</span>
+            <span id="kpiHoursLogged" class="text-xs text-slate-500">0.0 / 144 hrs</span>
+          </div>
+          <div class="mt-1.5 w-full bg-slate-100 h-1.5 rounded-full overflow-hidden">
+            <div id="kpiTasksBar" class="bg-slate-800 h-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- KPI 4: Google Skills Credits -->
+        <div class="bg-white border border-slate-200 rounded-lg p-3">
+          <div class="text-[11px] font-medium uppercase tracking-wider text-slate-500">Skills Credits Left</div>
+          <div class="mt-1 flex items-baseline justify-between">
+            <span id="kpiCreditsLeft" class="text-xl font-semibold text-slate-900 font-mono">300</span>
+            <span id="kpiCreditsUsed" class="text-xs text-slate-500">0 used of 300</span>
+          </div>
+          <div class="mt-1.5 w-full bg-slate-100 h-1.5 rounded-full overflow-hidden">
+            <div id="kpiCreditsBar" class="bg-emerald-600 h-full transition-all duration-300" style="width: 100%"></div>
+          </div>
+        </div>
+
+        <!-- KPI 5: Latest Mock Score vs 90% Target -->
+        <div class="bg-white border border-slate-200 rounded-lg p-3 col-span-2 sm:col-span-1">
+          <div class="text-[11px] font-medium uppercase tracking-wider text-slate-500">Latest Mock vs 90%</div>
+          <div class="mt-1 flex items-baseline justify-between">
+            <span id="kpiLatestMock" class="text-xl font-semibold text-slate-900 font-mono">--%</span>
+            <span id="kpiMockDelta" class="text-xs font-medium text-slate-500">Target: 90%+</span>
+          </div>
+          <div class="mt-1.5 w-full bg-slate-100 h-1.5 rounded-full overflow-hidden">
+            <div id="kpiMockBar" class="bg-gcpBlue h-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex overflow-x-auto border-t border-slate-200 bg-white" aria-label="Primary Tabs">
+      <button data-tab="calendar" class="tab-btn active whitespace-nowrap px-4 py-3 text-sm font-medium border-b-2 border-gcpBlue text-gcpBlue transition">
+        1. Interactive Calendar (48 Days)
+      </button>
+      <button data-tab="blueprint" class="tab-btn whitespace-nowrap px-4 py-3 text-sm font-medium border-b-2 border-transparent text-slate-600 hover:text-slate-900 transition">
+        2. Official Exam Blueprint
+      </button>
+      <button data-tab="casestudies" class="tab-btn whitespace-nowrap px-4 py-3 text-sm font-medium border-b-2 border-transparent text-slate-600 hover:text-slate-900 transition">
+        3. Official Case Studies (4)
+      </button>
+      <button data-tab="credits" class="tab-btn whitespace-nowrap px-4 py-3 text-sm font-medium border-b-2 border-transparent text-slate-600 hover:text-slate-900 transition">
+        4. 300-Credit Lab Budget
+      </button>
+      <button data-tab="mocks" class="tab-btn whitespace-nowrap px-4 py-3 text-sm font-medium border-b-2 border-transparent text-slate-600 hover:text-slate-900 transition">
+        5. Practice Grounds & 90% Mocks
+      </button>
+    </nav>
+  </header>
+
+  <!-- Notification Toast Banner (replaces alert/confirm) -->
+  <div id="toastBanner" class="hidden fixed bottom-5 right-5 z-50 max-w-md bg-slate-900 text-white text-xs px-4 py-3 rounded-lg shadow-lg border border-slate-700 flex items-center justify-between gap-4">
+    <span id="toastText">Saved</span>
+    <div id="toastActions" class="flex items-center gap-2"></div>
+  </div>
+
+  <!-- Main Workspace Container -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- ===================================================================== -->
+    <!-- TAB 1: INTERACTIVE CALENDAR (DEC 1, 2026 - JAN 17, 2027)              -->
+    <!-- ===================================================================== -->
+    <section id="tab-calendar" class="tab-panel space-y-6">
+      <!-- Phase & Filter Legend Bar -->
+      <div class="bg-white border border-slate-200 rounded-xl p-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div>
+          <h2 class="text-sm font-semibold text-slate-900">6.5-Week Execution Calendar (20+ Hours / Week)</h2>
+          <p class="text-xs text-slate-500 mt-0.5">
+            Click any date block to inspect daily concept readings, Google Skills CLI/console labs, and case study drills.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-blue-50 text-blue-800 border border-blue-200 font-medium">
+            <span class="w-2 h-2 rounded-full bg-blue-600"></span> Wk 1–2: Foundations & Networking
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-indigo-50 text-indigo-800 border border-indigo-200 font-medium">
+            <span class="w-2 h-2 rounded-full bg-indigo-600"></span> Wk 3–4: Security, IaC & Migration
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-800 border border-emerald-200 font-medium">
+            <span class="w-2 h-2 rounded-full bg-emerald-600"></span> Wk 5–6.5: SRE, Mocks & 90% Calibration
+          </span>
+        </div>
+      </div>
+
+      <!-- Calendar Split Layout: Calendar Grid (Left) + Day Detail Drawer/Panel (Right) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Calendar Grids Column -->
+        <div class="lg:col-span-8 space-y-6">
+          <!-- Month Switcher / Quick Jump -->
+          <div class="flex items-center justify-between bg-white border border-slate-200 rounded-xl px-4 py-3">
+            <div class="flex items-center gap-2">
+              <button id="btnShowAllMonths" class="px-3 py-1.5 text-xs font-medium rounded-md bg-slate-900 text-white">All 48 Days</button>
+              <button id="btnShowDec" class="px-3 py-1.5 text-xs font-medium rounded-md bg-slate-100 text-slate-700 hover:bg-slate-200">December 2026</button>
+              <button id="btnShowJan" class="px-3 py-1.5 text-xs font-medium rounded-md bg-slate-100 text-slate-700 hover:bg-slate-200">January 2027</button>
+            </div>
+            <div class="text-xs text-slate-500 font-mono">
+              Target: 2.5–3h Weekday / 3.5–4h Weekend
+            </div>
+          </div>
+
+          <!-- December 2026 Grid -->
+          <div id="decemberContainer" class="bg-white border border-slate-200 rounded-xl overflow-hidden">
+            <div class="px-4 py-3 border-b border-slate-200 flex items-center justify-between bg-slate-50/70">
+              <h3 class="text-sm font-semibold text-slate-900">December 2026</h3>
+              <span class="text-xs text-slate-500">Days 1 – 31 &bull; Weeks 1 to 5</span>
+            </div>
+            <div class="grid grid-cols-7 border-b border-slate-200 bg-slate-50 text-[11px] font-semibold uppercase tracking-wider text-slate-500 text-center py-2">
+              <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+            </div>
+            <div id="decGrid" class="grid grid-cols-7 divide-x divide-y divide-slate-200"></div>
+          </div>
+
+          <!-- January 2027 Grid -->
+          <div id="januaryContainer" class="bg-white border border-slate-200 rounded-xl overflow-hidden">
+            <div class="px-4 py-3 border-b border-slate-200 flex items-center justify-between bg-slate-50/70">
+              <h3 class="text-sm font-semibold text-slate-900">January 2027</h3>
+              <span class="text-xs text-slate-500">Days 32 – 48 &bull; Exam Day: Jan 17, 2027</span>
+            </div>
+            <div class="grid grid-cols-7 border-b border-slate-200 bg-slate-50 text-[11px] font-semibold uppercase tracking-wider text-slate-500 text-center py-2">
+              <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+            </div>
+            <div id="janGrid" class="grid grid-cols-7 divide-x divide-y divide-slate-200"></div>
+          </div>
+        </div>
+
+        <!-- Sticky Day Inspector Panel -->
+        <aside class="lg:col-span-4 bg-white border border-slate-200 rounded-xl p-5 lg:sticky lg:top-44 space-y-4">
+          <div class="flex items-start justify-between gap-2 border-b border-slate-200 pb-3">
+            <div>
+              <div class="flex items-center gap-2">
+                <span id="detailDayBadge" class="px-2 py-0.5 text-[11px] font-mono font-semibold rounded bg-blue-50 text-blue-700 border border-blue-200">
+                  DAY 01
+                </span>
+                <span id="detailWeekLabel" class="text-xs font-medium text-slate-500">Week 1 &bull; Phase 1</span>
+              </div>
+              <h3 id="detailDateTitle" class="text-base font-semibold text-slate-900 mt-1.5">
+                Tuesday, Dec 1, 2026
+              </h3>
+            </div>
+            <div class="text-right">
+              <div class="text-[11px] uppercase tracking-wider text-slate-400">Planned</div>
+              <div id="detailHours" class="text-sm font-mono font-semibold text-slate-900">3.0 hrs</div>
+            </div>
+          </div>
+
+          <!-- Topic & Case Study Tags -->
+          <div class="space-y-2">
+            <div class="text-xs font-semibold text-slate-800" id="detailThemeTitle">
+              GCP Resource Hierarchy & Architecture Foundations
+            </div>
+            <div class="flex flex-wrap gap-1.5" id="detailTags"></div>
+          </div>
+
+          <!-- Checklist for Selected Day -->
+          <div class="space-y-2.5 pt-1">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Daily Action Plan</span>
+              <button id="btnMarkDayComplete" type="button" class="text-xs font-medium text-gcpBlue hover:underline">
+                Mark all done
+              </button>
+            </div>
+            <div id="detailTaskList" class="space-y-2"></div>
+          </div>
+
+          <!-- CLI / Architecture Note for the Day -->
+          <div class="bg-slate-50 border border-slate-200 rounded-lg p-3 space-y-1">
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">CLI & Architectural Focus</div>
+            <p id="detailCliNote" class="text-xs font-mono text-slate-700 leading-relaxed"></p>
+          </div>
+
+          <!-- Prev / Next Day Navigation -->
+          <div class="flex items-center justify-between pt-2 border-t border-slate-200">
+            <button id="btnPrevDay" type="button" class="px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-200 rounded-md hover:bg-slate-50">
+              &larr; Previous Day
+            </button>
+            <button id="btnNextDay" type="button" class="px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-200 rounded-md hover:bg-slate-50">
+              Next Day &rarr;
+            </button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 2: OFFICIAL EXAM BLUEPRINT & SYLLABUS CHECKLIST                   -->
+    <!-- ===================================================================== -->
+    <section id="tab-blueprint" class="tab-panel hidden space-y-6">
+      <div class="bg-white border border-slate-200 rounded-xl p-5 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div>
+          <h2 class="text-base font-semibold text-slate-900">Official Google Cloud PCA Exam Guide Checklist</h2>
+          <p class="text-xs text-slate-500 mt-0.5">
+            Covers all 6 domains from the official PCA study guide, including Well-Architected Framework, AI Hypercomputer/Agent Platform, VPC Service Controls, Terraform, Apigee, and SRE operations.
+          </p>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="text-right">
+            <div class="text-xs text-slate-500">Overall Syllabus Coverage</div>
+            <div id="blueprintSummaryText" class="text-sm font-mono font-semibold text-slate-900">0 of 36 sub-topics mastered</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="blueprintDomainsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 3: 4 OFFICIAL CASE STUDIES WORKSPACE                              -->
+    <!-- ===================================================================== -->
+    <section id="tab-casestudies" class="tab-panel hidden space-y-6">
+      <div class="bg-white border border-slate-200 rounded-xl p-5">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+          <div>
+            <h2 class="text-base font-semibold text-slate-900">Official Case Studies Architecture Workspace (20–30% of Exam)</h2>
+            <p class="text-xs text-slate-500 mt-0.5">
+              2 case studies appear on your exam. Review the baseline architectural synthesis below and add your own 1-page exam notes (auto-saved).
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2" id="caseStudySelectorButtons"></div>
+        </div>
+      </div>
+
+      <div id="caseStudyDetailWorkspace" class="bg-white border border-slate-200 rounded-xl p-6"></div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 4: 300+ GOOGLE SKILLS CREDIT & LAB BUDGET PLANNER                 -->
+    <!-- ===================================================================== -->
+    <section id="tab-credits" class="tab-panel hidden space-y-6">
+      <div class="bg-white border border-slate-200 rounded-xl p-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div>
+          <h2 class="text-base font-semibold text-slate-900">300-Credit Google Skills Hands-On Lab Budget</h2>
+          <p class="text-xs text-slate-500 mt-0.5">
+            Allocate your 300+ credits strictly to interactive labs and skill badges. Close every lab immediately after completion to prevent idle credit drain.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-4 bg-slate-50 border border-slate-200 rounded-lg px-4 py-2.5">
+          <div>
+            <div class="text-[11px] uppercase tracking-wider text-slate-500">Starting Pool</div>
+            <div class="text-sm font-mono font-semibold text-slate-900">300 Credits</div>
+          </div>
+          <div class="h-7 w-px bg-slate-200"></div>
+          <div>
+            <div class="text-[11px] uppercase tracking-wider text-slate-500">Planned / Spent</div>
+            <div id="creditSummaryUsed" class="text-sm font-mono font-semibold text-gcpBlue">0 Credits</div>
+          </div>
+          <div class="h-7 w-px bg-slate-200"></div>
+          <div>
+            <div class="text-[11px] uppercase tracking-wider text-slate-500">Buffer Remaining</div>
+            <div id="creditSummaryRemaining" class="text-sm font-mono font-semibold text-emerald-700">300 Credits</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Add Custom Lab Credit Entry -->
+      <form id="formAddLab" class="bg-white border border-slate-200 rounded-xl p-4 grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
+        <div class="sm:col-span-5">
+          <label class="block text-xs font-medium text-slate-700 mb-1">Custom Lab or Skill Badge Name</label>
+          <input id="inputLabTitle" type="text" required placeholder="e.g., Implement Private Google Access & Cloud NAT" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-md focus:outline-none focus:border-gcpBlue" />
+        </div>
+        <div class="sm:col-span-3">
+          <label class="block text-xs font-medium text-slate-700 mb-1">Domain Focus</label>
+          <select id="inputLabDomain" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-md bg-white focus:outline-none focus:border-gcpBlue">
+            <option value="Section 1 & 2: Compute & Storage">Section 1 & 2: Compute & Storage</option>
+            <option value="Section 2: Networking & Load Balancing">Section 2: Networking & Load Balancing</option>
+            <option value="Section 3: IAM, KMS & VPC-SC">Section 3: IAM, KMS & VPC-SC</option>
+            <option value="Section 4 & 5: Terraform & Migration">Section 4 & 5: Terraform & Migration</option>
+            <option value="Section 6: Logging, Monitoring & SRE">Section 6: Logging, Monitoring & SRE</option>
+          </select>
+        </div>
+        <div class="sm:col-span-2">
+          <label class="block text-xs font-medium text-slate-700 mb-1">Credit Cost</label>
+          <input id="inputLabCost" type="number" min="0" max="100" value="15" required class="w-full px-3 py-2 text-xs font-mono border border-slate-200 rounded-md focus:outline-none focus:border-gcpBlue" />
+        </div>
+        <div class="sm:col-span-2">
+          <button type="submit" class="w-full px-3 py-2 text-xs font-medium text-white bg-slate-900 rounded-md hover:bg-slate-800 transition">
+            + Add Lab
+          </button>
+        </div>
+      </form>
+
+      <!-- Labs Table -->
+      <div class="bg-white border border-slate-200 rounded-xl overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                <th class="py-3 px-4 w-10">Done</th>
+                <th class="py-3 px-4">Lab / Skill Badge Module</th>
+                <th class="py-3 px-4">Exam Domain</th>
+                <th class="py-3 px-4">Key CLI / Skills Reinforced</th>
+                <th class="py-3 px-4 text-right">Credits</th>
+                <th class="py-3 px-4 text-right w-16">Action</th>
+              </tr>
+            </thead>
+            <tbody id="labsTableBody" class="divide-y divide-slate-200 text-xs"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 5: RESOURCES, PRACTICE GROUNDS & 90%+ MOCK EXAM TRACKER           -->
+    <!-- ===================================================================== -->
+    <section id="tab-mocks" class="tab-panel hidden space-y-6">
+      <!-- Curated Resources Grid -->
+      <div class="bg-white border border-slate-200 rounded-xl p-5 space-y-4">
+        <div>
+          <h2 class="text-base font-semibold text-slate-900">Verified Official & Low-Friction Study Resources</h2>
+          <p class="text-xs text-slate-500 mt-0.5">
+            Anchor every architectural trade-off in official Google Cloud documentation and exam sample materials.
+          </p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="resourcesGrid"></div>
+      </div>
+
+      <!-- Mock Exam Score Tracker (90% Benchmark) -->
+      <div class="bg-white border border-slate-200 rounded-xl p-5 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-slate-200 pb-4">
+          <div>
+            <h2 class="text-base font-semibold text-slate-900">Timed Practice Exam Tracker (90%+ Target Benchmark)</h2>
+            <p class="text-xs text-slate-500 mt-0.5">
+              Simulate real 120-minute (50–60 questions + 2 case studies) exam conditions. Aim for 90%+ across at least 3 full mocks before Jan 17, 2027.
+            </p>
+          </div>
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-blue-50 border border-blue-200 text-xs font-medium text-blue-800">
+            Target Threshold: &ge; 90.0%
+          </div>
+        </div>
+
+        <!-- Log Mock Exam Form -->
+        <form id="formAddMock" class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end bg-slate-50 p-4 rounded-lg border border-slate-200">
+          <div class="sm:col-span-3">
+            <label class="block text-xs font-medium text-slate-700 mb-1">Mock Exam Title</label>
+            <input id="mockName" type="text" required placeholder="e.g., Official Sample / Full Mock #1" class="w-full px-3 py-2 text-xs bg-white border border-slate-200 rounded-md focus:outline-none focus:border-gcpBlue" />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-medium text-slate-700 mb-1">Date Taken</label>
+            <input id="mockDate" type="date" required class="w-full px-3 py-2 text-xs bg-white border border-slate-200 rounded-md focus:outline-none focus:border-gcpBlue" />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-medium text-slate-700 mb-1">Score (%)</label>
+            <input id="mockScore" type="number" min="0" max="100" step="0.5" required placeholder="88.5" class="w-full px-3 py-2 text-xs font-mono bg-white border border-slate-200 rounded-md focus:outline-none focus:border-gcpBlue" />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-medium text-slate-700 mb-1">Duration (mins)</label>
+            <input id="mockDuration" type="number" min="1" max="180" value="115" required class="w-full px-3 py-2 text-xs font-mono bg-white border border-slate-200 rounded-md focus:outline-none focus:border-gcpBlue" />
+          </div>
+          <div class="sm:col-span-3">
+            <label class="block text-xs font-medium text-slate-700 mb-1">Weakest Domain / Notes</label>
+            <div class="flex gap-2">
+              <input id="mockNotes" type="text" placeholder="e.g., VPC-SC & Spanner" class="w-full px-3 py-2 text-xs bg-white border border-slate-200 rounded-md focus:outline-none focus:border-gcpBlue" />
+              <button type="submit" class="px-3.5 py-2 text-xs font-medium text-white bg-gcpBlue rounded-md hover:bg-blue-700 whitespace-nowrap">
+                Log Score
+              </button>
+            </div>
+          </div>
+        </form>
+
+        <!-- Mock Score History Table -->
+        <div class="overflow-x-auto border border-slate-200 rounded-lg">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                <th class="py-2.5 px-4">Exam / Assessment</th>
+                <th class="py-2.5 px-4">Date</th>
+                <th class="py-2.5 px-4">Score</th>
+                <th class="py-2.5 px-4">90% Benchmark</th>
+                <th class="py-2.5 px-4">Time</th>
+                <th class="py-2.5 px-4">Weakest Domain / Observation</th>
+                <th class="py-2.5 px-4 text-right">Remove</th>
+              </tr>
+            </thead>
+            <tbody id="mockTableBody" class="divide-y divide-slate-200 text-xs"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Closed-Loop Error Log Table -->
+      <div class="bg-white border border-slate-200 rounded-xl p-5 space-y-5">
+        <div>
+          <h2 class="text-base font-semibold text-slate-900">Closed-Loop Root-Cause Error Log</h2>
+          <p class="text-xs text-slate-500 mt-0.5">
+            Every missed or guessed question must be logged by Exam Domain, Case Study, Root Cause, and Corrective Action to push scores from 75% to 90%+.
+          </p>
+        </div>
+
+        <form id="formAddError" class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end bg-slate-50 p-4 rounded-lg border border-slate-200">
+          <div class="sm:col-span-3">
+            <label class="block text-xs font-medium text-slate-700 mb-1">Exam Domain</label>
+            <select id="errDomain" class="w-full px-3 py-2 text-xs bg-white border border-slate-200 rounded-md focus:outline-none focus:border-gcpBlue">
+              <option value="1. Designing & Planning Architecture">1. Designing & Planning Architecture</option>
+              <option value="2. Managing & Provisioning Infrastructure">2. Managing & Provisioning Infrastructure</option>
+              <option value="3. Designing for Security & Compliance">3. Designing for Security & Compliance</option>
+              <option value="4. Analyzing & Optimizing Processes">4. Analyzing & Optimizing Processes</option>
+              <option value="5. Managing Implementation">5. Managing Implementation</option>
+              <option value="6. Solution & Operations Excellence">6. Solution & Operations Excellence</option>
+            </select>
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-medium text-slate-700 mb-1">Case Study</label>
+            <select id="errCaseStudy" class="w-full px-3 py-2 text-xs bg-white border border-slate-200 rounded-md focus:outline-none focus:border-gcpBlue">
+              <option value="General / Standalone">General / Standalone</option>
+              <option value="Altostrat Media">Altostrat Media</option>
+              <option value="Cymbal Retail">Cymbal Retail</option>
+              <option value="EHR Healthcare">EHR Healthcare</option>
+              <option value="KnightMotives Automotive">KnightMotives Automotive</option>
+            </select>
+          </div>
+          <div class="sm:col-span-3">
+            <label class="block text-xs font-medium text-slate-700 mb-1">Root Cause (Why Wrong)</label>
+            <input id="errRootCause" type="text" required placeholder="e.g., Confused VPC Peering with Shared VPC" class="w-full px-3 py-2 text-xs bg-white border border-slate-200 rounded-md focus:outline-none focus:border-gcpBlue" />
+          </div>
+          <div class="sm:col-span-4">
+            <label class="block text-xs font-medium text-slate-700 mb-1">Corrective Rule / Action Item</label>
+            <div class="flex gap-2">
+              <input id="errAction" type="text" required placeholder="e.g., Use Shared VPC for centralized IAM & firewall control" class="w-full px-3 py-2 text-xs bg-white border border-slate-200 rounded-md focus:outline-none focus:border-gcpBlue" />
+              <button type="submit" class="px-3.5 py-2 text-xs font-medium text-white bg-slate-900 rounded-md hover:bg-slate-800 whitespace-nowrap">
+                Add Entry
+              </button>
+            </div>
+          </div>
+        </form>
+
+        <div class="overflow-x-auto border border-slate-200 rounded-lg">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                <th class="py-2.5 px-4">Domain</th>
+                <th class="py-2.5 px-4">Case Study</th>
+                <th class="py-2.5 px-4">Root Cause</th>
+                <th class="py-2.5 px-4">Corrective Rule / Action</th>
+                <th class="py-2.5 px-4 text-right">Remove</th>
+              </tr>
+            </thead>
+            <tbody id="errorTableBody" class="divide-y divide-slate-200 text-xs"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <div>GCP Professional Cloud Architect (PCA) Study Planner &bull; Preparation Window: Dec 1, 2026 – Jan 17, 2027</div>
+      <div>All progress saved locally in browser storage. Use Export JSON for regular backups.</div>
+    </div>
+  </footer>
+
+  <script>
+    /***************************************************************************
+     * 1. STRUCTURED DATASET: 48-DAY SCHEDULE, OFFICIAL BLUEPRINT, CASE STUDIES,
+     *    300-CREDIT LAB PLAN, AND VERIFIED RESOURCES
+     ***************************************************************************/
+
+    const EXAM_DATE_STR = '2027-01-17';
+    const INITIAL_CREDITS = 300;
+
+    // 48-Day Schedule from Dec 1, 2026 (Day 1) to Jan 17, 2027 (Day 48)
+    // Tailored for 20+ hours/week (2.5-3.0h weekdays, 3.5-4.0h weekends) from zero GCP experience
+    const STUDY_DAYS = [
+      // WEEK 1: Dec 1 - Dec 7 (21.5 hrs) - Architecture Foundations, Compute, Storage & Case Studies
+      {
+        dayNum: 1, date: '2026-12-01', week: 1, phase: 'Phase 1', hours: 3.0,
+        theme: 'GCP Resource Hierarchy & Architecture Foundations',
+        domains: ['Section 1 (25%)'], caseStudy: 'All Case Studies',
+        tasks: [
+          'Read Official PCA Exam Guide PDF end-to-end and map all 6 exam sections.',
+          'Study GCP Resource Hierarchy (Organization, Folders, Projects, Billing Accounts) & Google Cloud Well-Architected Framework pillars.',
+          'Configure Google Cloud Skills Boost account, verify 300+ credits, and install/initialize Google Cloud SDK locally.'
+        ],
+        cli: 'gcloud init && gcloud projects list && gcloud config set project [PROJECT_ID]'
+      },
+      {
+        dayNum: 2, date: '2026-12-02', week: 1, phase: 'Phase 1', hours: 3.0,
+        theme: 'Compute Options: Compute Engine, MIGs & Preemptible/Spot VMs',
+        domains: ['Section 1 (25%)', 'Section 2 (17.5%)'], caseStudy: 'Altostrat Media',
+        tasks: [
+          'Compare custom machine types, sole-tenant nodes, Spot VMs, and Managed Instance Groups (autoscaling & autohealing).',
+          'Complete Google Skills Lab: Creating and Managing Compute Engine Instances & Instance Templates.',
+          'Read Altostrat Media case study; identify legacy VM/monolith lift-and-shift vs. modernization constraints.'
+        ],
+        cli: 'gcloud compute instance-templates create ... && gcloud compute instance-groups managed create ...'
+      },
+      {
+        dayNum: 3, date: '2026-12-03', week: 1, phase: 'Phase 1', hours: 3.0,
+        theme: 'Containers & Serverless: GKE vs. Cloud Run vs. Cloud Run Functions',
+        domains: ['Section 1 (25%)', 'Section 2 (17.5%)'], caseStudy: 'Cymbal Retail',
+        tasks: [
+          'Master the compute decision tree: Compute Engine vs. GKE (Standard vs. Autopilot) vs. Cloud Run vs. Cloud Run functions.',
+          'Complete Google Skills Lab: Deploying Containerized Applications on Cloud Run & GKE Autopilot.',
+          'Read Cymbal Retail case study; map bursty e-commerce traffic to serverless/container architectures.'
+        ],
+        cli: 'gcloud run deploy svc-name --image=REGION-docker.pkg.dev/... --platform=managed'
+      },
+      {
+        dayNum: 4, date: '2026-12-04', week: 1, phase: 'Phase 1', hours: 2.5,
+        theme: 'Object, Block & File Storage: Cloud Storage, Persistent Disk & Filestore',
+        domains: ['Section 2 (17.5%)'], caseStudy: 'Altostrat Media',
+        tasks: [
+          'Compare Cloud Storage classes (Standard, Nearline, Coldline, Archive), Object Lifecycle Management, and Autoclass.',
+          'Compare Persistent Disk (Balanced/SSD/Extreme), Hyperdisk, Local SSD, and Filestore (NFS).',
+          'Practice bucket lifecycle rules, versioning, and retention policies via CLI.'
+        ],
+        cli: 'gcloud storage buckets create gs://bucket-name --location=US --default-storage-class=NEARLINE'
+      },
+      {
+        dayNum: 5, date: '2026-12-05', week: 1, phase: 'Phase 1', hours: 4.0,
+        theme: 'Relational & Operational Databases: Cloud SQL, AlloyDB, Spanner & Firestore',
+        domains: ['Section 1 (25%)', 'Section 2 (17.5%)'], caseStudy: 'Cymbal Retail',
+        tasks: [
+          'Build database decision matrix: Cloud SQL vs. AlloyDB (PostgreSQL) vs. Cloud Spanner (global horizontal ACID) vs. Firestore.',
+          'Complete Google Skills Lab: Configuring High-Availability Cloud SQL & Spanner Instances.',
+          'Draft 1-page architecture cheat sheets for Altostrat Media and Cymbal Retail.'
+        ],
+        cli: 'gcloud spanner instances create prod-inst --config=regional-us-central1 --nodes=1'
+      },
+      {
+        dayNum: 6, date: '2026-12-06', week: 1, phase: 'Phase 1', hours: 3.5,
+        theme: 'Analytics & High-Throughput Data: BigQuery, Bigtable, Pub/Sub & Dataflow',
+        domains: ['Section 1 (25%)', 'Section 2 (17.5%)'], caseStudy: 'KnightMotives Automotive',
+        tasks: [
+          'Learn when to pick BigQuery (data warehouse/SQL analytics) vs. Cloud Bigtable (sub-10ms IoT/time-series wide-column).',
+          'Understand streaming ingestion pipelines: Pub/Sub + Dataflow + BigQuery/Bigtable.',
+          'Read EHR Healthcare & KnightMotives Automotive case studies; map telemetry and clinical data flows.'
+        ],
+        cli: 'bq mk --dataset project_id:telemetry_ds && gcloud pubsub topics create vehicle-events'
+      },
+      {
+        dayNum: 7, date: '2026-12-07', week: 1, phase: 'Phase 1', hours: 2.5,
+        theme: 'Week 1 Synthesis, Baseline Diagnostic Quiz & Case Study Matrix',
+        domains: ['Section 1 (25%)', 'Section 2 (17.5%)'], caseStudy: 'All Case Studies',
+        tasks: [
+          'Complete 1-page baseline architecture sheets for EHR Healthcare and KnightMotives Automotive.',
+          'Take a 25-question Week 1 diagnostic quiz on Compute, Storage, and Database trade-offs.',
+          'Log any missed concepts into the Closed-Loop Error Log and review CLI flags.'
+        ],
+        cli: 'Review: gcloud compute, gcloud run, gcloud storage, gcloud spanner, bq'
+      },
+
+      // WEEK 2: Dec 8 - Dec 14 (22.0 hrs) - VPC Networking, Hybrid Connectivity & AI/ML
+      {
+        dayNum: 8, date: '2026-12-08', week: 2, phase: 'Phase 1', hours: 3.0,
+        theme: 'VPC Fundamentals, Subnets, Routes & Firewall Rules',
+        domains: ['Section 2 (17.5%)'], caseStudy: 'EHR Healthcare',
+        tasks: [
+          'Study Global VPC architecture, regional subnets, IPv4/IPv6 CIDR planning, custom routes, and hierarchical firewall policies.',
+          'Understand network tags vs. service-account-based firewall rules (prefer service accounts for security).',
+          'Complete Google Skills Lab: VPC Networking Fundamentals & Custom Subnet Routing.'
+        ],
+        cli: 'gcloud compute networks create custom-vpc --subnet-mode=custom'
+      },
+      {
+        dayNum: 9, date: '2026-12-09', week: 2, phase: 'Phase 1', hours: 3.0,
+        theme: 'Multi-VPC Topologies: Shared VPC, VPC Peering & Private Service Connect',
+        domains: ['Section 1 (25%)', 'Section 2 (17.5%)'], caseStudy: 'EHR Healthcare',
+        tasks: [
+          'Contrast Shared VPC (centralized network/security admin, host/service projects) vs. VPC Network Peering (decentralized, non-transitive).',
+          'Study Private Google Access, Cloud NAT, and Private Service Connect (PSC) for consuming managed services privately.',
+          'Complete Google Skills Lab: Configuring Shared VPC & Cloud NAT.'
+        ],
+        cli: 'gcloud compute shared-vpc enable host-project-id'
+      },
+      {
+        dayNum: 10, date: '2026-12-10', week: 2, phase: 'Phase 1', hours: 3.0,
+        theme: 'Cloud Load Balancing, Cloud CDN & Cloud Armor',
+        domains: ['Section 2 (17.5%)'], caseStudy: 'Cymbal Retail',
+        tasks: [
+          'Master the Load Balancer selection tree: Global External Application LB (HTTP/S), Proxy Network LB, Passthrough Network LB, Internal LBs.',
+          'Study Cloud CDN caching modes, SSL policies, and Cloud Armor WAF / DDoS protection rules.',
+          'Complete Google Skills Lab: HTTP(S) Load Balancing with Cloud Armor & CDN.'
+        ],
+        cli: 'gcloud compute security-policies create armor-policy --description="WAF rules"'
+      },
+      {
+        dayNum: 11, date: '2026-12-11', week: 2, phase: 'Phase 1', hours: 2.5,
+        theme: 'Hybrid & Multi-Cloud Connectivity: Cloud VPN, Interconnect & Cloud DNS',
+        domains: ['Section 1 (25%)', 'Section 2 (17.5%)'], caseStudy: 'Altostrat Media',
+        tasks: [
+          'Compare HA VPN (99.99% SLA, IPsec over internet) vs. Dedicated Interconnect (10/100 Gbps, colocation) vs. Partner Interconnect.',
+          'Study Cloud Router dynamic BGP routing, MED values, and Cloud DNS private/forwarding/peering zones.',
+          'Diagram hybrid connectivity decision criteria from memory.'
+        ],
+        cli: 'gcloud compute routers create hybrid-router --network=custom-vpc --asn=65001'
+      },
+      {
+        dayNum: 12, date: '2026-12-12', week: 2, phase: 'Phase 1', hours: 4.0,
+        theme: 'AI/ML Infrastructure: AI Hypercomputer, GPUs/TPUs, Vertex AI & Agent Platform',
+        domains: ['Section 1 (25%)', 'Section 2 (17.5%)'], caseStudy: 'KnightMotives Automotive',
+        tasks: [
+          'Study official guide AI/ML architecture topics: AI Hypercomputer, GPU/TPU selection, Vertex AI, Agent Platform, and Google AI APIs.',
+          'Understand RAG architectures on GCP (Vertex AI Search, Vector Search, Cloud SQL/AlloyDB pgvector) & model governance.',
+          'Map KnightMotives autonomous/connected vehicle ML training and inference pipelines.'
+        ],
+        cli: 'gcloud ai endpoints list --region=us-central1'
+      },
+      {
+        dayNum: 13, date: '2026-12-13', week: 2, phase: 'Phase 1', hours: 3.5,
+        theme: 'Networking Skill Badge Lab & Topology Whiteboarding',
+        domains: ['Section 2 (17.5%)'], caseStudy: 'All Case Studies',
+        tasks: [
+          'Complete Google Skills Challenge Lab: Build and Secure Networks in Google Cloud.',
+          'Draw end-to-end network diagrams for EHR Healthcare (HIPAA isolation) and Cymbal Retail (global multi-region).'
+        ],
+        cli: 'gcloud compute forwarding-rules list && gcloud compute backend-services list'
+      },
+      {
+        dayNum: 14, date: '2026-12-14', week: 2, phase: 'Phase 1', hours: 3.0,
+        theme: 'Week 2 Checkpoint Quiz & Networking Error Analysis',
+        domains: ['Section 1 (25%)', 'Section 2 (17.5%)'], caseStudy: 'All Case Studies',
+        tasks: [
+          'Take a 30-question timed drill focused on Networking, Hybrid Connectivity, Load Balancing, and AI/ML.',
+          'Review every missed question and record root causes in the Error Log.'
+        ],
+        cli: 'Review: Shared VPC vs Peering, HA VPN vs Interconnect, LB decision matrix'
+      },
+
+      // WEEK 3: Dec 15 - Dec 21 (22.0 hrs) - Security, IAM, Governance & Compliance
+      {
+        dayNum: 15, date: '2026-12-15', week: 3, phase: 'Phase 2', hours: 3.0,
+        theme: 'Cloud IAM, Service Accounts, Workload Identity & Least Privilege',
+        domains: ['Section 3 (17.5%)'], caseStudy: 'EHR Healthcare',
+        tasks: [
+          'Master IAM policy inheritance, Basic vs. Predefined vs. Custom roles, IAM Conditions, and Deny policies.',
+          'Study Service Account best practices: Workload Identity Federation (keyless auth for AWS/GitHub/on-prem) and GKE Workload Identity.',
+          'Complete Google Skills Lab: Configuring IAM Roles, Service Accounts & Workload Identity.'
+        ],
+        cli: 'gcloud projects add-iam-policy-binding PROJECT_ID --member="serviceAccount:..." --role="roles/..."'
+      },
+      {
+        dayNum: 16, date: '2026-12-16', week: 3, phase: 'Phase 2', hours: 3.0,
+        theme: 'Organization Policies, Resource Manager & Separation of Duties',
+        domains: ['Section 3 (17.5%)'], caseStudy: 'EHR Healthcare',
+        tasks: [
+          'Study Organization Policy constraints (disable serial port, restrict public IPs, enforce uniform bucket-level access, restrict resource locations).',
+          'Understand separation of duties across Security Admin, Network Admin, and Billing Admin roles.',
+          'Test organization policy inheritance and boolean/list constraints in lab.'
+        ],
+        cli: 'gcloud resource-manager org-policies list --organization=ORG_ID'
+      },
+      {
+        dayNum: 17, date: '2026-12-17', week: 3, phase: 'Phase 2', hours: 3.0,
+        theme: 'Encryption & Secrets: Cloud KMS, CMEK, CSEK, Cloud HSM & Secret Manager',
+        domains: ['Section 3 (17.5%)'], caseStudy: 'EHR Healthcare',
+        tasks: [
+          'Contrast Google-managed encryption vs. CMEK (Cloud KMS) vs. CSEK vs. Cloud EKM (External Key Manager) vs. Cloud HSM.',
+          'Learn Secret Manager rotation, versioning, and IAM access patterns vs. KMS.',
+          'Complete Google Skills Lab: Managing Encryption Keys with Cloud KMS & Secret Manager.'
+        ],
+        cli: 'gcloud kms keys create my-key --location=global --keyring=my-ring --purpose=encryption'
+      },
+      {
+        dayNum: 18, date: '2026-12-18', week: 3, phase: 'Phase 2', hours: 3.0,
+        theme: 'VPC Service Controls, Access Context Manager & Data Exfiltration Defense',
+        domains: ['Section 3 (17.5%)'], caseStudy: 'EHR Healthcare',
+        tasks: [
+          'Deep-dive into VPC Service Controls (VPC-SC): service perimeters, perimeter bridges, ingress/egress rules, and dry-run mode.',
+          'Understand Context-Aware Access (BeyondCorp Enterprise / Chrome Enterprise Premium) with Access Context Manager.',
+          'Practice troubleshooting VPC-SC violations in Cloud Audit Logs.'
+        ],
+        cli: 'gcloud access-context-manager perimeters list --policy=POLICY_ID'
+      },
+      {
+        dayNum: 19, date: '2026-12-19', week: 3, phase: 'Phase 2', hours: 4.0,
+        theme: 'Data Governance, Sensitive Data Protection (DLP) & Regulatory Compliance',
+        domains: ['Section 3 (17.5%)'], caseStudy: 'EHR Healthcare',
+        tasks: [
+          'Study Sensitive Data Protection (Cloud DLP) inspection, de-identification/masking, and tokenization before BigQuery ingestion.',
+          'Review HIPAA, GDPR, PCI-DSS, Assured Workloads (data residency/sovereignty), and Security Command Center (SCC).',
+          'Complete Google Skills Lab: Data De-identification with Sensitive Data Protection & Security Command Center.'
+        ],
+        cli: 'gcloud scc findings list ORG_ID --filter="state=\"ACTIVE\""'
+      },
+      {
+        dayNum: 20, date: '2026-12-20', week: 3, phase: 'Phase 2', hours: 3.5,
+        theme: 'Security Architecture Case Study Audit (All 4 Case Studies)',
+        domains: ['Section 3 (17.5%)', 'Section 1 (25%)'], caseStudy: 'All Case Studies',
+        tasks: [
+          'Audit all 4 case studies for security gaps: key management, PII/PHI protection, network perimeters, and IAM least privilege.',
+          'Update the Security & Compliance section of your 4 case study cheat sheets.'
+        ],
+        cli: 'Review: CMEK vs EKM, VPC-SC vs Firewall rules, Workload Identity Federation'
+      },
+      {
+        dayNum: 21, date: '2026-12-21', week: 3, phase: 'Phase 2', hours: 2.5,
+        theme: 'Week 3 Security & Compliance Mastery Drill',
+        domains: ['Section 3 (17.5%)'], caseStudy: 'EHR Healthcare',
+        tasks: [
+          'Take a 30-question Security, IAM, KMS, and VPC-SC scenario quiz.',
+          'Analyze every distractor that violated least privilege or data sovereignty.'
+        ],
+        cli: 'gcloud logging read "protoPayload.metadata.@type=type.googleapis.com/google.cloud.audit.VpcServiceControlAuditMetadata"'
+      },
+
+      // WEEK 4: Dec 22 - Dec 28 (20.5 hrs) - Implementation, IaC, SDLC, Migration & Cost Optimization
+      {
+        dayNum: 22, date: '2026-12-22', week: 4, phase: 'Phase 2', hours: 3.0,
+        theme: 'Infrastructure as Code: Terraform on Google Cloud & Cloud Foundation Toolkit',
+        domains: ['Section 5 (12.5%)', 'Section 4 (15%)'], caseStudy: 'Altostrat Media',
+        tasks: [
+          'Study Terraform state management in GCS (with locking), modules, Cloud Foundation Toolkit, and Infrastructure Manager.',
+          'Complete Google Skills Lab: Automating Infrastructure on Google Cloud with Terraform.',
+          'Practice terraform plan/apply/import workflows for VPC and IAM resources.'
+        ],
+        cli: 'terraform init && terraform plan -out=tfplan && terraform apply tfplan'
+      },
+      {
+        dayNum: 23, date: '2026-12-23', week: 4, phase: 'Phase 2', hours: 3.0,
+        theme: 'CI/CD Pipelines, Artifact Registry, Cloud Build, Cloud Deploy & Gemini Cloud Assist',
+        domains: ['Section 4 (15%)', 'Section 5 (12.5%)'], caseStudy: 'Cymbal Retail',
+        tasks: [
+          'Design secure CI/CD pipelines: Cloud Build, Artifact Registry (vulnerability scanning), Binary Authorization, and Cloud Deploy.',
+          'Study local testing with Google Cloud CLI Emulators (Pub/Sub, Bigtable, Firestore, Spanner) and Gemini Cloud Assist workflows.',
+          'Complete Google Skills Lab: Secure Software Delivery with Cloud Build & Binary Authorization.'
+        ],
+        cli: 'gcloud builds submit --config=cloudbuild.yaml . && gcloud beta emulators pubsub start'
+      },
+      {
+        dayNum: 24, date: '2026-12-24', week: 4, phase: 'Phase 2', hours: 2.5,
+        theme: 'API Management (Apigee), Service Catalog & Microservices Integration',
+        domains: ['Section 5 (12.5%)', 'Section 4 (15%)'], caseStudy: 'Cymbal Retail',
+        tasks: [
+          'Compare Apigee API Management (monetization, OAuth/JWT mediation, rate limiting, developer portal) vs. API Gateway vs. Cloud Endpoints.',
+          'Understand Service Catalog for standardized enterprise templates and Eventarc for event-driven architectures.',
+          'Map Apigee into Cymbal Retail external partner APIs.'
+        ],
+        cli: 'gcloud api-gateway apis list && gcloud eventarc triggers list'
+      },
+      {
+        dayNum: 25, date: '2026-12-25', week: 4, phase: 'Phase 2', hours: 2.5,
+        theme: 'Cloud Migration Strategies & Tooling (Migrate to Virtual Machines, Database Migration)',
+        domains: ['Section 1 (25%)', 'Section 5 (12.5%)'], caseStudy: 'Altostrat Media',
+        tasks: [
+          'Master the 4 migration paths: Rehost (lift-and-shift), Replatform (lift-and-optimize), Refactor, and Retire/Replace.',
+          'Study Migration Center, Migrate to Virtual Machines, Migrate to Containers, Database Migration Service (DMS), Storage Transfer Service, and Transfer Appliance.',
+          'Map phased migration plans for Altostrat Media and EHR Healthcare.'
+        ],
+        cli: 'gcloud transfer jobs create gs://src-bucket gs://dest-bucket'
+      },
+      {
+        dayNum: 26, date: '2026-12-26', week: 4, phase: 'Phase 2', hours: 4.0,
+        theme: 'Business Continuity, Disaster Recovery (RPO/RTO) & High Availability Design',
+        domains: ['Section 1 (25%)', 'Section 4 (15%)'], caseStudy: 'KnightMotives Automotive',
+        tasks: [
+          'Design DR patterns across RPO/RTO tiers: Cold (backup/restore), Warm (pilot light), and Hot (multi-region active-active).',
+          'Study Backup and DR Service, multi-region GCS/Spanner/GKE failover, and chaos/DR game-day validation.',
+          'Complete Google Skills Lab: Multi-Region Failover & Disaster Recovery Testing.'
+        ],
+        cli: 'gcloud compute regions list && gcloud sql instances failover [INSTANCE_NAME]'
+      },
+      {
+        dayNum: 27, date: '2026-12-27', week: 4, phase: 'Phase 2', hours: 3.0,
+        theme: 'FinOps & Cost Optimization: CUDs, SUDs, Spot VMs, Billing Exports & Budgets',
+        domains: ['Section 4 (15%)'], caseStudy: 'All Case Studies',
+        tasks: [
+          'Master GCP cost levers: Committed Use Discounts (1-yr/3-yr resource vs. spend-based), Sustained Use Discounts, Spot VMs, and Active Assist rightsizing recommendations.',
+          'Configure Cloud Billing export to BigQuery + Looker Studio dashboards + programmatic budget alerts via Pub/Sub.',
+          'Review CapEx vs. OpEx and TCO justifications for executive stakeholders.'
+        ],
+        cli: 'gcloud billing budgets list --billing-account=BILLING_ID'
+      },
+      {
+        dayNum: 28, date: '2026-12-28', week: 4, phase: 'Phase 2', hours: 2.5,
+        theme: 'Week 4 Implementation, Migration & FinOps Checkpoint',
+        domains: ['Section 4 (15%)', 'Section 5 (12.5%)'], caseStudy: 'All Case Studies',
+        tasks: [
+          'Complete a 30-question quiz covering Terraform, CI/CD, Apigee, Migration tools, DR, and Cost Optimization.',
+          'Log weak spots and refine case study migration/cost sections.'
+        ],
+        cli: 'Review: gsutil/gcloud storage, bq, terraform, gcloud builds, DMS vs Datastream'
+      },
+
+      // WEEK 5: Dec 29 - Jan 4 (21.5 hrs) - Operations, Observability, SRE & First Full Mock
+      {
+        dayNum: 29, date: '2026-12-29', week: 5, phase: 'Phase 3', hours: 3.0,
+        theme: 'Cloud Observability: Cloud Monitoring, Metrics, Dashboards & Alerting Policies',
+        domains: ['Section 6 (12.5%)'], caseStudy: 'KnightMotives Automotive',
+        tasks: [
+          'Study Cloud Monitoring architecture: Metrics Explorer, Ops Agent (metrics + logs on VMs), Uptime checks, and multi-condition alerting policies.',
+          'Understand Monitoring Scopes (metrics scopes) for multi-project observability.',
+          'Complete Google Skills Lab: Monitoring and Alerting with Google Cloud Observability.'
+        ],
+        cli: 'gcloud monitoring policies list && gcloud alpha monitoring dashboards list'
+      },
+      {
+        dayNum: 30, date: '2026-12-30', week: 5, phase: 'Phase 3', hours: 3.0,
+        theme: 'Cloud Logging, Log Router, Sinks, Log Buckets & Cloud Audit Logs',
+        domains: ['Section 6 (12.5%)', 'Section 3 (17.5%)'], caseStudy: 'EHR Healthcare',
+        tasks: [
+          'Master Cloud Audit Logs (Admin Activity, Data Access, System Event, Policy Denied) and retention requirements.',
+          'Configure Log Router sinks exporting to BigQuery (SQL analysis), Cloud Storage (long-term compliance archive), and Pub/Sub (SIEM integration).',
+          'Complete Google Skills Lab: Centralized Log Routing & Audit Analysis.'
+        ],
+        cli: 'gcloud logging sinks create audit-to-bq bigquery.googleapis.com/projects/PROJ/datasets/audit'
+      },
+      {
+        dayNum: 31, date: '2026-12-31', week: 5, phase: 'Phase 3', hours: 2.5,
+        theme: 'Application Performance: Cloud Trace, Cloud Profiler & Error Reporting',
+        domains: ['Section 6 (12.5%)', 'Section 4 (15%)'], caseStudy: 'Cymbal Retail',
+        tasks: [
+          'Learn distributed latency troubleshooting with Cloud Trace, CPU/heap bottleneck analysis with Cloud Profiler, and Error Reporting.',
+          'Practice systematic Root Cause Analysis (RCA) workflows for production incidents.'
+        ],
+        cli: 'gcloud services enable cloudtrace.googleapis.com cloudprofiler.googleapis.com'
+      },
+      {
+        dayNum: 32, date: '2027-01-01', week: 5, phase: 'Phase 3', hours: 3.0,
+        theme: 'SRE Principles: SLIs, SLOs, Error Budgets & Release Management Patterns',
+        domains: ['Section 6 (12.5%)', 'Section 4 (15%)'], caseStudy: 'Cymbal Retail',
+        tasks: [
+          'Master SLI/SLO definitions, Error Budget burn-rate alerts, and toil automation.',
+          'Compare zero-downtime deployment patterns: Blue/Green, Canary (traffic splitting in Cloud Run/GKE/LB), Rolling updates, and A/B testing.',
+          'Review Google Cloud Support tiers (Standard, Enhanced, Premium) and escalation procedures.'
+        ],
+        cli: 'gcloud run services update-traffic svc-name --to-revisions=rev2=10,rev1=90'
+      },
+      {
+        dayNum: 33, date: '2027-01-02', week: 5, phase: 'Phase 3', hours: 3.5,
+        theme: 'Full End-to-End Case Study Synthesis (All 4 Official Case Studies)',
+        domains: ['Section 1 (25%)', 'Section 2 (17.5%)', 'Section 3 (17.5%)'], caseStudy: 'All Case Studies',
+        tasks: [
+          'Cold-recall drill: Without notes, write out target architecture, network topology, database choice, security controls, and migration path for all 4 case studies.',
+          'Verify every detail against your cheat sheets and official case study requirements.'
+        ],
+        cli: 'Cold-recall check: Altostrat Media, Cymbal Retail, EHR Healthcare, KnightMotives'
+      },
+      {
+        dayNum: 34, date: '2027-01-03', week: 5, phase: 'Phase 3', hours: 3.5,
+        theme: 'FULL TIMED MOCK EXAM #1 (2 Hours / 50–60 Questions + 2 Case Studies)',
+        domains: ['All 6 Domains'], caseStudy: 'All Case Studies',
+        tasks: [
+          'Take Full Timed Mock Exam #1 under strict 120-minute exam conditions (no notes, no pauses).',
+          'Practice split-screen case study reading speed (aim for < 2 mins per standalone question, < 12 mins per case study set).',
+          'Log your score and domain breakdown in Tab 5.'
+        ],
+        cli: 'Benchmark Milestone: Establish baseline full-exam accuracy & pacing'
+      },
+      {
+        dayNum: 35, date: '2027-01-04', week: 5, phase: 'Phase 3', hours: 3.0,
+        theme: 'Deep Post-Mortem Review of Mock Exam #1',
+        domains: ['All 6 Domains'], caseStudy: 'All Case Studies',
+        tasks: [
+          'Review 100% of missed AND guessed questions from Mock Exam #1.',
+          'Verify every explanation directly in Google Cloud Documentation.',
+          'Populate the Closed-Loop Error Log with exact decision rules.'
+        ],
+        cli: 'Target: Convert every Mock #1 error into a concrete architectural rule'
+      },
+
+      // WEEK 6: Jan 5 - Jan 11 (21.5 hrs) - Mock Calibration Cycle & Weak-Spot Patching
+      {
+        dayNum: 36, date: '2027-01-05', week: 6, phase: 'Phase 3', hours: 3.0,
+        theme: 'Targeted Weak-Spot Lab Patching (Round 1)',
+        domains: ['Section 2 (17.5%)', 'Section 3 (17.5%)'], caseStudy: 'EHR Healthcare',
+        tasks: [
+          'Identify lowest-scoring domains from Mock #1 and re-run targeted Google Skills labs or documentation deep-dives.',
+          'Drill IAM, VPC-SC, KMS, and Hybrid Networking edge cases.'
+        ],
+        cli: 'Re-verify CLI flags for lowest-scoring domain from Mock #1'
+      },
+      {
+        dayNum: 37, date: '2027-01-06', week: 6, phase: 'Phase 3', hours: 3.5,
+        theme: 'FULL TIMED MOCK EXAM #2 (2 Hours Strict Simulation)',
+        domains: ['All 6 Domains'], caseStudy: 'All Case Studies',
+        tasks: [
+          'Take Full Timed Mock Exam #2 (120 minutes strict simulation).',
+          'Apply constraint-first elimination (Security > Compliance > Cost > Operational Simplicity).',
+          'Log score in Tab 5 and compare against Mock #1.'
+        ],
+        cli: 'Benchmark Milestone: Push accuracy into 85%+ range'
+      },
+      {
+        dayNum: 38, date: '2027-01-07', week: 6, phase: 'Phase 3', hours: 2.5,
+        theme: 'Deep Post-Mortem Review of Mock Exam #2',
+        domains: ['All 6 Domains'], caseStudy: 'All Case Studies',
+        tasks: [
+          'Analyze every wrong and flagged question from Mock #2.',
+          'Update Error Log and check whether mistakes are knowledge gaps or misread constraints.'
+        ],
+        cli: 'Audit flagged questions: check for words like "most cost-effective", "minimal operational overhead", "strictest compliance"'
+      },
+      {
+        dayNum: 39, date: '2027-01-08', week: 6, phase: 'Phase 3', hours: 2.5,
+        theme: 'Official Google Cloud PCA Sample Questions & Architecture Decision Trees',
+        domains: ['Section 1 (25%)', 'Section 4 (15%)'], caseStudy: 'All Case Studies',
+        tasks: [
+          'Complete Official Google Cloud PCA Sample Questions and analyze Google’s official rationale for each choice.',
+          'Review all storage, database, compute, load balancing, and connectivity decision trees.'
+        ],
+        cli: 'Review: Google Cloud Architecture Center Decision Trees'
+      },
+      {
+        dayNum: 40, date: '2027-01-09', week: 6, phase: 'Phase 3', hours: 4.0,
+        theme: 'FULL TIMED MOCK EXAM #3 (90%+ Target Validation)',
+        domains: ['All 6 Domains'], caseStudy: 'All Case Studies',
+        tasks: [
+          'Take Full Timed Mock Exam #3 (120 minutes strict simulation).',
+          'Verify pacing: finish all 50–60 questions with at least 20 minutes remaining for flagged review.',
+          'Log score in Tab 5.'
+        ],
+        cli: 'Benchmark Milestone: Achieve >= 90% accuracy'
+      },
+      {
+        dayNum: 41, date: '2027-01-10', week: 6, phase: 'Phase 3', hours: 3.5,
+        theme: 'Mock #3 Post-Mortem & Remaining Google Skills Credit Burn-Down',
+        domains: ['All 6 Domains'], caseStudy: 'All Case Studies',
+        tasks: [
+          'Review every missed/flagged item from Mock #3.',
+          'Use any remaining Google Skills credits for short focused labs on lingering weak areas.'
+        ],
+        cli: 'Confirm all lab environments are cleanly closed after completion'
+      },
+      {
+        dayNum: 42, date: '2027-01-11', week: 6, phase: 'Phase 3', hours: 2.5,
+        theme: 'Case Study Rapid-Fire Question Drills',
+        domains: ['Section 1 (25%)', 'Section 3 (17.5%)'], caseStudy: 'All Case Studies',
+        tasks: [
+          'Drill 30 case-study-specific scenario questions across Altostrat Media, Cymbal Retail, EHR Healthcare, and KnightMotives.',
+          'Verify you can recall each company’s existing environment and business/technical requirements in under 30 seconds.'
+        ],
+        cli: 'Speed check: Identify pain points & constraints for all 4 case studies'
+      },
+
+      // FINAL SPRINT (WEEK 6.5): Jan 12 - Jan 17 (14.5 hrs) - Final Calibration & Exam Day
+      {
+        dayNum: 43, date: '2027-01-12', week: 7, phase: 'Final Sprint', hours: 3.0,
+        theme: 'FULL TIMED MOCK EXAM #4 (Final Endurance & Confidence Check)',
+        domains: ['All 6 Domains'], caseStudy: 'All Case Studies',
+        tasks: [
+          'Take Full Timed Mock Exam #4 to confirm consistent 90%+ performance.',
+          'Log final mock metrics and review any remaining edge cases.'
+        ],
+        cli: 'Benchmark Milestone: Consistent 90%+ readiness'
+      },
+      {
+        dayNum: 44, date: '2027-01-13', week: 7, phase: 'Final Sprint', hours: 2.5,
+        theme: 'CLI Commands, Emulators, Terraform & APIs Rapid Review',
+        domains: ['Section 5 (12.5%)', 'Section 6 (12.5%)'], caseStudy: 'General',
+        tasks: [
+          'Review key gcloud, bq, gsutil, kubectl, and terraform commands tested in implementation scenarios.',
+          'Review Apigee vs. API Gateway, Gemini Cloud Assist, and Cloud Observability alerting/sinks.'
+        ],
+        cli: 'gcloud, gsutil, bq, kubectl, terraform, gcloud emulators'
+      },
+      {
+        dayNum: 45, date: '2027-01-14', week: 7, phase: 'Final Sprint', hours: 2.5,
+        theme: 'Security, IAM, KMS, VPC-SC & Compliance Final Audit',
+        domains: ['Section 3 (17.5%)'], caseStudy: 'EHR Healthcare',
+        tasks: [
+          'Review IAM roles, Workload Identity Federation, Organization Policies, CMEK/EKM, VPC Service Controls, and Assured Workloads.',
+          'Review every security entry in your Closed-Loop Error Log.'
+        ],
+        cli: 'Zero-trust & least-privilege checklist verification'
+      },
+      {
+        dayNum: 46, date: '2027-01-15', week: 7, phase: 'Final Sprint', hours: 2.5,
+        theme: '4 Official Case Studies Final Walkthrough',
+        domains: ['Section 1 (25%)'], caseStudy: 'All Case Studies',
+        tasks: [
+          'Re-read the official text of Altostrat Media, Cymbal Retail, EHR Healthcare, and KnightMotives Automotive.',
+          'Review your 4 completed Case Study cheat sheets in Tab 3.'
+        ],
+        cli: 'Verify business requirements vs technical requirements alignment'
+      },
+      {
+        dayNum: 47, date: '2027-01-16', week: 7, phase: 'Final Sprint', hours: 2.0,
+        theme: 'Light Error-Log Review & Exam Day Logistics Check',
+        domains: ['All 6 Domains'], caseStudy: 'All Case Studies',
+        tasks: [
+          'Spend 90 minutes max reviewing your Closed-Loop Error Log and high-level decision trees (no heavy cramming).',
+          'Verify government ID, exam confirmation email, test center route or online proctoring system check, and rest early.'
+        ],
+        cli: 'Stop studying by evening; prioritize sleep and mental clarity'
+      },
+      {
+        dayNum: 48, date: '2027-01-17', week: 7, phase: 'Exam Day', hours: 2.0,
+        theme: 'EXAM DAY: Google Cloud Professional Cloud Architect (PCA)',
+        domains: ['All 6 Domains'], caseStudy: 'Exam Execution',
+        tasks: [
+          'Arrive 30 minutes early (or log in 30 minutes early for online proctoring).',
+          'Read case study questions first, check requirements in the case text, eliminate constraint violations, and manage 120-minute clock.',
+          'Complete exam and record final outcome!'
+        ],
+        cli: 'Target: Pass with 90%+ mastery!'
+      }
+    ];
+
+    // Official PCA Exam Guide Blueprint (6 Sections, 36 Sub-topics)
+    const BLUEPRINT_SECTIONS = [
+      {
+        id: 'sec1',
+        title: '1. Designing and planning a cloud solution architecture',
+        weight: '~25%',
+        topics: [
+          '1.1 Designing a solution infrastructure that meets business requirements (use cases, cost/TCO, regulatory compliance, SLA/SLO alignment)',
+          '1.2 Designing a solution infrastructure that meets technical requirements (high availability, failover, scalability, latency, data lifecycle)',
+          '1.3 Designing network, storage, and compute resources (integration with on-prem/multi-cloud, Google Cloud Well-Architected Framework)',
+          '1.4 Creating a migration plan (assessments, workload sequencing, rehost/replatform/refactor, data & network cutover)',
+          '1.5 Envisioning future solution improvements (AI/ML & Agent Platform integration, cloud-native modernization, sustainability)',
+          '1.6 Evaluating and selecting compute, database, and analytics services based on trade-offs'
+        ]
+      },
+      {
+        id: 'sec2',
+        title: '2. Managing and provisioning a cloud solution infrastructure',
+        weight: '~17.5%',
+        topics: [
+          '2.1 Configuring network topologies (VPCs, subnets, Shared VPC, VPC Peering, Cloud NAT, Private Service Connect, Cloud Load Balancing, Cloud DNS, Cloud VPN, Interconnect)',
+          '2.2 Configuring individual storage systems (Cloud Storage classes/lifecycle, Persistent Disk, Hyperdisk, Filestore, Cloud SQL, AlloyDB, Spanner, Bigtable, Firestore, BigQuery)',
+          '2.3 Configuring compute systems (Compute Engine, MIGs, GKE Standard/Autopilot, Cloud Run, Cloud Run functions, GPUs/TPUs, AI Hypercomputer)',
+          '2.4 Configuring AI/ML & API platforms (Vertex AI, Agent Platform, Google AI APIs, resource quotas & capacity reservations)',
+          '2.5 Implementing data ingestion, streaming, and batch processing (Pub/Sub, Dataflow, Dataproc, Datastream)',
+          '2.6 Managing resource hierarchy, folders, projects, and billing accounts'
+        ]
+      },
+      {
+        id: 'sec3',
+        title: '3. Designing for security and compliance',
+        weight: '~17.5%',
+        topics: [
+          '3.1 Designing for security (Cloud IAM, least privilege, separation of duties, Workload Identity Federation, Service Accounts, IAM Conditions/Deny)',
+          '3.2 Designing for data security & encryption (Cloud KMS, CMEK, CSEK, Cloud EKM, Cloud HSM, Secret Manager, Sensitive Data Protection / DLP)',
+          '3.3 Designing network security & perimeter controls (VPC Service Controls, Access Context Manager, Context-Aware Access, Cloud Armor, hierarchical firewalls)',
+          '3.4 Designing for compliance & governance (Organization Policies, Assured Workloads, data residency/sovereignty, HIPAA/GDPR/PCI-DSS, Cloud Audit Logs)',
+          '3.5 Threat detection and posture management (Security Command Center, Binary Authorization, Artifact Analysis)',
+          '3.6 Securing hybrid and multi-cloud connectivity (Private Google Access, encrypted tunnels, identity federation)'
+        ]
+      },
+      {
+        id: 'sec4',
+        title: '4. Analyzing and optimizing technical and business processes',
+        weight: '~15%',
+        topics: [
+          '4.1 Analyzing and defining technical processes (SDLC, CI/CD pipelines, testing/validation frameworks, Service Catalog, incident post-mortems)',
+          '4.2 Analyzing and defining business processes (stakeholder management, change management, FinOps governance, CapEx vs. OpEx evaluation)',
+          '4.3 Developing procedures to ensure reliability of solutions in production (chaos engineering, disaster recovery drills, RPO/RTO validation)',
+          '4.4 Optimizing cloud resource costs (Committed Use Discounts, Sustained Use Discounts, Spot VMs, Active Assist rightsizing, BigQuery slot/byte optimization)',
+          '4.5 Troubleshooting and Root Cause Analysis (RCA) across compute, networking, IAM, and data pipelines',
+          '4.6 Evaluating build vs. buy and managed service adoption trade-offs'
+        ]
+      },
+      {
+        id: 'sec5',
+        title: '5. Managing implementation',
+        weight: '~12.5%',
+        topics: [
+          '5.1 Advising development and operations teams on implementation (API management with Apigee, Gemini Cloud Assist, microservices patterns)',
+          '5.2 Interacting with Google Cloud programmatically (gcloud, gsutil/gcloud storage, bq, kubectl, Client Libraries, Cloud SDK Emulators)',
+          '5.3 Implementing Infrastructure as Code (Terraform state/modules, Infrastructure Manager, Cloud Foundation Toolkit)',
+          '5.4 Executing workload and data migrations (Migration Center, Migrate to Virtual Machines, Database Migration Service, Storage Transfer Service)',
+          '5.5 Implementing automated build, test, and deployment pipelines (Cloud Build, Artifact Registry, Cloud Deploy)',
+          '5.6 Managing API lifecycles, versioning, security policies, and developer portals'
+        ]
+      },
+      {
+        id: 'sec6',
+        title: '6. Ensuring solution and operations excellence',
+        weight: '~12.5%',
+        topics: [
+          '6.1 Monitoring, logging, profiling, and alerting (Cloud Monitoring, Cloud Logging, Log Router sinks, Cloud Trace, Cloud Profiler, Error Reporting, Ops Agent)',
+          '6.2 Deployment and release management (Blue/Green, Canary, Rolling updates, automated rollbacks, traffic splitting)',
+          '6.3 Ensuring solution reliability and SRE operations (SLIs, SLOs, Error Budgets, uptime checks, incident response workflows)',
+          '6.4 Ensuring quality control and performance validation (load testing, capacity planning, autoscaling tuning)',
+          '6.5 Managing Google Cloud Support cases, escalation paths, and operational runbooks',
+          '6.6 Multi-project observability architecture (Monitoring metrics scopes and centralized log aggregation)'
+        ]
+      }
+    ];
+
+    // 4 Official PCA Case Studies
+    const CASE_STUDIES = [
+      {
+        id: 'altostrat',
+        name: 'Altostrat Media',
+        industry: 'Global Media & Digital Content Distribution',
+        summary: 'A global media company modernizing legacy on-premises virtualization infrastructure to improve global content delivery, lower operational overhead, and support peak streaming/publishing traffic.',
+        businessReqs: [
+          'Reduce data center footprint and CapEx while improving global content delivery speed.',
+          'Handle unpredictable traffic spikes during breaking news and major media events.',
+          'Maintain strict licensing/regional content access restrictions and control cloud spend.'
+        ],
+        technicalReqs: [
+          'Migrate existing VMware/on-prem workloads quickly while refactoring stateless web/API tiers.',
+          'Implement global caching, CDN, and low-latency media storage with lifecycle archival.',
+          'Establish hybrid connectivity between remaining studio facilities and Google Cloud.'
+        ],
+        recommendedArch: [
+          'Migration: Migrate to Virtual Machines (rehost legacy apps) + Cloud Run / GKE (modernized services).',
+          'Storage & CDN: Cloud Storage (Multi-Region + Object Lifecycle to Coldline/Archive) + Cloud CDN + Global External Application Load Balancer + Cloud Armor.',
+          'Hybrid & Ops: HA VPN or Dedicated Interconnect + Cloud Monitoring/Logging + Committed Use Discounts (CUDs) for steady baseline workloads.'
+        ]
+      },
+      {
+        id: 'cymbal',
+        name: 'Cymbal Retail',
+        industry: 'Omnichannel Retail & E-Commerce',
+        summary: 'An expanding omnichannel retailer unifying online e-commerce, mobile apps, and physical point-of-sale (POS) inventory systems with real-time personalization and seasonal flash-sale scalability.',
+        businessReqs: [
+          'Eliminate checkout outages during Black Friday / seasonal flash sales.',
+          'Provide real-time inventory visibility across stores and online channels.',
+          'Enable partner ecosystem integrations and personalized AI product recommendations.'
+        ],
+        technicalReqs: [
+          'Globally consistent transactional database for inventory/orders + real-time analytics.',
+          'Zero-downtime CI/CD deployments (Canary/Blue-Green) with automated rollback.',
+          'Secure external API gateway with rate limiting and PCI-DSS compliance.'
+        ],
+        recommendedArch: [
+          'Compute & APIs: GKE Autopilot or Cloud Run for stateless microservices + Apigee for partner API management + Cloud Build / Cloud Deploy.',
+          'Databases & Analytics: Cloud Spanner (global ACID inventory/orders) + BigQuery + Pub/Sub + Dataflow + Vertex AI Search/Recommendations.',
+          'Security & Edge: Global External Application LB + Cloud Armor + Cloud KMS (CMEK) + PCI-DSS scoped projects.'
+        ]
+      },
+      {
+        id: 'ehr',
+        name: 'EHR Healthcare',
+        industry: 'Healthcare & Electronic Health Records',
+        summary: 'A healthcare technology provider hosting sensitive patient records (PHI) across multiple hospital networks, requiring strict HIPAA compliance, multi-region high availability, and zero-trust data perimeter security.',
+        businessReqs: [
+          'Maintain strict HIPAA compliance, patient privacy, and auditable access logs.',
+          'Achieve 99.99% availability with rapid disaster recovery across regions.',
+          'Onboard new hospital clinics rapidly via secure hybrid connectivity without IP conflicts.'
+        ],
+        technicalReqs: [
+          'Prevent data exfiltration of PHI and enforce customer-controlled encryption keys.',
+          'De-identify clinical data before running population health analytics or ML models.',
+          'Centralize network/security governance across dev, staging, and production environments.'
+        ],
+        recommendedArch: [
+          'Security & Perimeter: Shared VPC + VPC Service Controls (service perimeters) + Cloud KMS (CMEK/EKM) + Sensitive Data Protection (Cloud DLP) + Cloud Audit Logs (BigQuery/GCS sinks).',
+          'Compute & Data: GKE / Cloud Run + Cloud SQL (HA) or AlloyDB + BigQuery (de-identified analytics) + Apigee (FHIR APIs).',
+          'Hybrid & Governance: Partner/Dedicated Interconnect + HA VPN + Organization Policies (restrict resource locations & public IPs).'
+        ]
+      },
+      {
+        id: 'knightmotives',
+        name: 'KnightMotives Automotive',
+        industry: 'Connected Vehicles & Autonomous Mobility',
+        summary: 'An automotive manufacturer building a connected-vehicle telemetry and autonomous driving data platform ingesting high-frequency sensor streams from millions of vehicles worldwide.',
+        businessReqs: [
+          'Ingest and process massive real-time vehicle telemetry with sub-second alerting for safety/maintenance.',
+          'Support large-scale AI/ML model training on petabytes of driving video/LiDAR data.',
+          'Ensure regional data sovereignty across North America, Europe, and Asia.'
+        ],
+        technicalReqs: [
+          'High-throughput, low-latency streaming ingestion and time-series storage.',
+          'GPU/TPU compute clusters for autonomous model training and edge inference pipelines.',
+          'Multi-region active-active resilience and automated CI/CD for over-the-air (OTA) services.'
+        ],
+        recommendedArch: [
+          'Streaming & Storage: Pub/Sub + Dataflow + Cloud Bigtable (low-latency time-series telemetry) + Cloud Storage (raw video/LiDAR data lake) + BigQuery.',
+          'AI/ML & Compute: Vertex AI + AI Hypercomputer (GPUs/TPUs) + GKE Autopilot for vehicle backend microservices.',
+          'Global & Compliance: Regional deployments with Assured Workloads (data residency) + Cloud Spanner (global vehicle registry) + Cloud Monitoring SLOs.'
+        ]
+      }
+    ];
+
+    // Recommended 300-Credit Google Skills Labs & Skill Badges
+    const DEFAULT_LABS = [
+      { id: 'lab1', title: 'Set Up an App Dev Environment on Google Cloud (Skill Badge)', domain: 'Section 1 & 2: Compute & Storage', skills: 'Cloud Storage, IAM, Pub/Sub, Cloud Run functions', credits: 25, done: false },
+      { id: 'lab2', title: 'Implement Load Balancing on Compute Engine (Skill Badge)', domain: 'Section 2: Networking & Load Balancing', skills: 'MIGs, HTTP(S) & Network Load Balancers, Health Checks', credits: 25, done: false },
+      { id: 'lab3', title: 'Build a Secure Google Cloud Network (Skill Badge)', domain: 'Section 2: Networking & Load Balancing', skills: 'VPC, Firewall Policies, IAP, Cloud Armor, Cloud NAT', credits: 30, done: false },
+      { id: 'lab4', title: 'Deploy Kubernetes Applications on Google Cloud (Skill Badge)', domain: 'Section 1 & 2: Compute & Storage', skills: 'GKE, kubectl, Artifact Registry, Autoscaling', credits: 30, done: false },
+      { id: 'lab5', title: 'Prepare Data for ML APIs & BigQuery Data Warehouse', domain: 'Section 1 & 2: Compute & Storage', skills: 'BigQuery, Dataflow, Dataproc, bq CLI', credits: 25, done: false },
+      { id: 'lab6', title: 'Configure IAM, Cloud KMS (CMEK) & Secret Manager', domain: 'Section 3: IAM, KMS & VPC-SC', skills: 'Custom IAM Roles, Workload Identity, KMS Key Rings', credits: 20, done: false },
+      { id: 'lab7', title: 'Securing Cloud Applications with Identity-Aware Proxy & VPC-SC', domain: 'Section 3: IAM, KMS & VPC-SC', skills: 'VPC Service Controls Perimeters, Access Context Manager', credits: 25, done: false },
+      { id: 'lab8', title: 'Automating Infrastructure on Google Cloud with Terraform (Skill Badge)', domain: 'Section 4 & 5: Terraform & Migration', skills: 'Terraform HCL, GCS Remote State, VPC/IAM Modules', credits: 30, done: false },
+      { id: 'lab9', title: 'Secure Software Delivery with Cloud Build & Binary Authorization', domain: 'Section 4 & 5: Terraform & Migration', skills: 'Cloud Build, Artifact Registry, Attestations', credits: 20, done: false },
+      { id: 'lab10', title: 'Monitoring in Google Cloud & Centralized Log Routing (Skill Badge)', domain: 'Section 6: Logging, Monitoring & SRE', skills: 'Cloud Monitoring, SLOs, Ops Agent, BigQuery Log Sinks', credits: 25, done: false }
+    ];
+
+    // Curated Verified Study Resources
+    const STUDY_RESOURCES = [
+      {
+        category: 'Official Blueprint',
+        title: 'Official PCA Exam Guide (PDF)',
+        desc: 'The authoritative syllabus detailing all 6 exam domains, current case studies, and technical skills tested.',
+        url: 'https://services.google.com/fh/files/misc/professional_cloud_architect_exam_guide_english.pdf'
+      },
+      {
+        category: 'Official Sample & Details',
+        title: 'Google Cloud PCA Certification Page & Sample Questions',
+        desc: 'Official exam overview, registration info, and sample multiple-choice/multiple-select questions with official explanations.',
+        url: 'https://cloud.google.com/learn/certification/cloud-architect'
+      },
+      {
+        category: 'Hands-On Labs (300+ Credits)',
+        title: 'Google Cloud Skills Boost — Cloud Architect Path',
+        desc: 'Official interactive labs and skill badges where you will spend your 300+ credits on real GCP sandboxes.',
+        url: 'https://www.cloudskillsboost.google/paths/12'
+      },
+      {
+        category: 'Official Architecture Docs',
+        title: 'Google Cloud Architecture Center & Well-Architected Framework',
+        desc: 'Reference architectures, database/compute decision trees, and reliability/security/cost optimization pillars.',
+        url: 'https://cloud.google.com/architecture/framework'
+      },
+      {
+        category: 'Practice Exams & Cheat Sheets',
+        title: 'Tutorials Dojo — GCP PCA Study Guide & Practice Sampler',
+        desc: 'Scenario-based practice questions and service comparison tables to test trade-off reasoning.',
+        url: 'https://tutorialsdojo.com/google-cloud-certified-professional-cloud-architect-exam-study-guide/'
+      },
+      {
+        category: 'Community Study Guide',
+        title: 'Sailor.sh — Professional Cloud Architect Study Guide & Tests',
+        desc: 'Concise domain summaries, case study breakdowns, and timed practice test sets.',
+        url: 'https://www.sailor.sh/'
+      }
+    ];
+
+    /***************************************************************************
+     * 2. APPLICATION STATE & PERSISTENCE (localStorage + JSON Export/Import)
+     ***************************************************************************/
+    const STORAGE_KEY = 'gcp_pca_study_planner_v1';
+
+    function getDefaultState() {
+      const caseNotes = {};
+      CASE_STUDIES.forEach(cs => { caseNotes[cs.id] = ''; });
+      return {
+        selectedDayNum: 1,
+        selectedCaseStudyId: 'altostrat',
+        completedDayTasks: {},     // { "1-0": true, "1-1": true }
+        completedTopics: {},       // { "sec1-0": true }
+        caseStudyNotes: caseNotes, // { altostrat: "..." }
+        labs: JSON.parse(JSON.stringify(DEFAULT_LABS)),
+        mocks: [],                 // [{ id, name, date, score, duration, notes }]
+        errors: []                 // [{ id, domain, caseStudy, rootCause, action }]
+      };
+    }
+
+    let appState = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return getDefaultState();
+        const parsed = JSON.parse(raw);
+        return {
+          ...getDefaultState(),
+          ...parsed
+        };
+      } catch (e) {
+        console.error('Failed to load state:', e);
+        return getDefaultState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        console.error('Failed to save state:', e);
+      }
+      updateKPIs();
+    }
+
+    /***************************************************************************
+     * 3. TOAST NOTIFICATION HELPER (NO alert() OR confirm())
+     ***************************************************************************/
+    let toastTimeout = null;
+    function showToast(message, actionButtons = []) {
+      const banner = document.getElementById('toastBanner');
+      const textEl = document.getElementById('toastText');
+      const actionsEl = document.getElementById('toastActions');
+
+      textEl.textContent = message;
+      actionsEl.innerHTML = '';
+
+      actionButtons.forEach(btn => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = btn.label;
+        b.className = btn.primary
+          ? 'px-2.5 py-1 rounded bg-rose-600 text-white font-medium hover:bg-rose-500'
+          : 'px-2.5 py-1 rounded bg-slate-700 text-slate-200 hover:bg-slate-600';
+        b.onclick = () => {
+          banner.classList.add('hidden');
+          if (btn.onClick) btn.onClick();
+        };
+        actionsEl.appendChild(b);
+      });
+
+      banner.classList.remove('hidden');
+      if (toastTimeout) clearTimeout(toastTimeout);
+      if (actionButtons.length === 0) {
+        toastTimeout = setTimeout(() => banner.classList.add('hidden'), 2800);
+      }
+    }
+
+    /***************************************************************************
+     * 4. KPI SUMMARY CALCULATIONS
+     ***************************************************************************/
+    function updateKPIs() {
+      // 1. Days Remaining until Jan 17, 2027
+      const now = new Date();
+      const examDate = new Date('2027-01-17T09:00:00');
+      const diffMs = examDate - now;
+      const daysLeft = Math.max(0, Math.ceil(diffMs / (1000 * 60 * 60 * 24)));
+      document.getElementById('kpiDaysLeft').textContent = `${daysLeft}d`;
+
+      // 2. Syllabus Completion %
+      let totalTopics = 0;
+      let doneTopics = 0;
+      BLUEPRINT_SECTIONS.forEach(sec => {
+        sec.topics.forEach((_, idx) => {
+          totalTopics++;
+          if (appState.completedTopics[`${sec.id}-${idx}`]) doneTopics++;
+        });
+      });
+      const sylPct = totalTopics ? Math.round((doneTopics / totalTopics) * 100) : 0;
+      document.getElementById('kpiSyllabusPct').textContent = `${sylPct}%`;
+      document.getElementById('kpiSyllabusCount').textContent = `${doneTopics} / ${totalTopics} topics`;
+      document.getElementById('kpiSyllabusBar').style.width = `${sylPct}%`;
+
+      // 3. Daily Tasks & Hours Completed
+      let totalTasks = 0;
+      let doneTasks = 0;
+      let totalHours = 0;
+      let completedHours = 0;
+      STUDY_DAYS.forEach(day => {
+        totalHours += day.hours;
+        let dayDoneCount = 0;
+        day.tasks.forEach((_, idx) => {
+          totalTasks++;
+          if (appState.completedDayTasks[`${day.dayNum}-${idx}`]) {
+            doneTasks++;
+            dayDoneCount++;
+          }
+        });
+        if (day.tasks.length > 0) {
+          completedHours += day.hours * (dayDoneCount / day.tasks.length);
+        }
+      });
+      const taskPct = totalTasks ? Math.round((doneTasks / totalTasks) * 100) : 0;
+      document.getElementById('kpiTasksDone').textContent = `${doneTasks} / ${totalTasks}`;
+      document.getElementById('kpiHoursLogged').textContent = `${completedHours.toFixed(1)} / ${totalHours.toFixed(0)} hrs`;
+      document.getElementById('kpiTasksBar').style.width = `${taskPct}%`;
+
+      // 4. Google Skills Credits Remaining
+      const usedCredits = appState.labs
+        .filter(l => l.done)
+        .reduce((sum, l) => sum + Number(l.credits || 0), 0);
+      const remainingCredits = Math.max(0, INITIAL_CREDITS - usedCredits);
+      const creditPct = Math.min(100, Math.round((remainingCredits / INITIAL_CREDITS) * 100));
+      document.getElementById('kpiCreditsLeft').textContent = remainingCredits;
+      document.getElementById('kpiCreditsUsed').textContent = `${usedCredits} used of ${INITIAL_CREDITS}`;
+      document.getElementById('kpiCreditsBar').style.width = `${creditPct}%`;
+
+      const creditSummaryUsed = document.getElementById('creditSummaryUsed');
+      const creditSummaryRemaining = document.getElementById('creditSummaryRemaining');
+      if (creditSummaryUsed && creditSummaryRemaining) {
+        const plannedTotal = appState.labs.reduce((sum, l) => sum + Number(l.credits || 0), 0);
+        creditSummaryUsed.textContent = `${usedCredits} Spent (${plannedTotal} Planned)`;
+        creditSummaryRemaining.textContent = `${remainingCredits} Credits`;
+      }
+
+      // 5. Latest Mock Score vs 90% Target
+      const latestMockEl = document.getElementById('kpiLatestMock');
+      const mockDeltaEl = document.getElementById('kpiMockDelta');
+      const mockBarEl = document.getElementById('kpiMockBar');
+
+      if (appState.mocks.length === 0) {
+        latestMockEl.textContent = '--%';
+        mockDeltaEl.textContent = 'Target: 90%+';
+        mockDeltaEl.className = 'text-xs font-medium text-slate-500';
+        mockBarEl.style.width = '0%';
+      } else {
+        const latest = appState.mocks[appState.mocks.length - 1];
+        const score = Number(latest.score);
+        const delta = (score - 90).toFixed(1);
+        latestMockEl.textContent = `${score}%`;
+        mockBarEl.style.width = `${Math.min(100, score)}%`;
+        if (score >= 90) {
+          mockDeltaEl.textContent = `+${delta}% vs 90%`;
+          mockDeltaEl.className = 'text-xs font-semibold text-emerald-700';
+          mockBarEl.className = 'bg-emerald-600 h-full transition-all duration-300';
+        } else {
+          mockDeltaEl.textContent = `${delta}% to 90%`;
+          mockDeltaEl.className = 'text-xs font-medium text-amber-700';
+          mockBarEl.className = 'bg-amber-500 h-full transition-all duration-300';
+        }
+      }
+    }
+
+    /***************************************************************************
+     * 5. TAB 1: INTERACTIVE CALENDAR RENDERING & DAY INSPECTOR
+     ***************************************************************************/
+    function getPhaseAccent(week) {
+      if (week <= 2) return { dot: 'bg-blue-600', badge: 'bg-blue-50 text-blue-800 border-blue-200' };
+      if (week <= 4) return { dot: 'bg-indigo-600', badge: 'bg-indigo-50 text-indigo-800 border-indigo-200' };
+      return { dot: 'bg-emerald-600', badge: 'bg-emerald-50 text-emerald-800 border-emerald-200' };
+    }
+
+    function renderCalendars() {
+      const decGrid = document.getElementById('decGrid');
+      const janGrid = document.getElementById('janGrid');
+      decGrid.innerHTML = '';
+      janGrid.innerHTML = '';
+
+      // December 2026 starts on Tuesday (index 2: Sun=0, Mon=1, Tue=2)
+      for (let i = 0; i < 2; i++) {
+        const empty = document.createElement('div');
+        empty.className = 'bg-slate-50/60 min-h-[104px]';
+        decGrid.appendChild(empty);
+      }
+
+      STUDY_DAYS.filter(d => d.date.startsWith('2026-12')).forEach(day => {
+        decGrid.appendChild(createCalendarCell(day));
+      });
+
+      // Trailing cells for Dec 2026 (2 leading + 31 days = 33 -> need 2 trailing for 35)
+      for (let i = 0; i < 2; i++) {
+        const empty = document.createElement('div');
+        empty.className = 'bg-slate-50/60 min-h-[104px]';
+        decGrid.appendChild(empty);
+      }
+
+      // January 2027 starts on Friday (index 5: Sun=0..Fri=5)
+      for (let i = 0; i < 5; i++) {
+        const empty = document.createElement('div');
+        empty.className = 'bg-slate-50/60 min-h-[104px]';
+        janGrid.appendChild(empty);
+      }
+
+      STUDY_DAYS.filter(d => d.date.startsWith('2027-01')).forEach(day => {
+        janGrid.appendChild(createCalendarCell(day));
+      });
+
+      // Trailing cells after Jan 17 (5 leading + 17 days = 22 -> need 6 trailing for 28)
+      for (let i = 0; i < 6; i++) {
+        const empty = document.createElement('div');
+        empty.className = 'bg-slate-50/60 min-h-[104px]';
+        janGrid.appendChild(empty);
+      }
+
+      renderDayDetail(appState.selectedDayNum);
+    }
+
+    function createCalendarCell(day) {
+      const dateObj = new Date(day.date + 'T12:00:00');
+      const dayOfMonth = dateObj.getDate();
+      const isSelected = appState.selectedDayNum === day.dayNum;
+      const isExamDay = day.date === EXAM_DATE_STR;
+      const accent = getPhaseAccent(day.week);
+
+      const doneCount = day.tasks.filter((_, idx) => appState.completedDayTasks[`${day.dayNum}-${idx}`]).length;
+      const allDone = doneCount === day.tasks.length && day.tasks.length > 0;
+
+      const cell = document.createElement('button');
+      cell.type = 'button';
+      cell.className = [
+        'text-left p-2 min-h-[108px] flex flex-col justify-between transition relative focus:outline-none',
+        isSelected ? 'bg-blue-50/70 ring-2 ring-inset ring-gcpBlue' : 'bg-white hover:bg-slate-50',
+        isExamDay ? 'bg-slate-900 text-white hover:bg-slate-800' : ''
+      ].join(' ');
+
+      cell.onclick = () => {
+        appState.selectedDayNum = day.dayNum;
+        saveState();
+        renderCalendars();
+      };
+
+      const shortTitle = day.theme.split(':')[0];
+
+      cell.innerHTML = `
+        <div class="w-full flex items-center justify-between">
+          <span class="text-xs font-mono font-semibold ${isExamDay ? 'text-white' : 'text-slate-800'}">
+            ${dayOfMonth}
+          </span>
+          <span class="text-[10px] font-mono ${isExamDay ? 'text-blue-300' : 'text-slate-400'}">
+            D${day.dayNum} &bull; ${day.hours}h
+          </span>
+        </div>
+        <div class="my-1.5">
+          <div class="text-[11px] font-medium leading-snug line-clamp-2 ${isExamDay ? 'text-white' : 'text-slate-700'}">
+            ${isExamDay ? 'EXAM DAY: PCA Certification' : shortTitle}
+          </div>
+        </div>
+        <div class="w-full flex items-center justify-between pt-1">
+          <span class="inline-flex items-center gap-1 text-[10px] font-medium ${isExamDay ? 'text-blue-300' : 'text-slate-500'}">
+            <span class="w-1.5 h-1.5 rounded-full ${isExamDay ? 'bg-blue-400' : accent.dot}"></span>
+            Wk ${day.week}
+          </span>
+          <span class="text-[10px] font-mono px-1.5 py-0.5 rounded ${
+            allDone
+              ? 'bg-emerald-100 text-emerald-800 font-semibold'
+              : isExamDay
+                ? 'bg-slate-700 text-slate-200'
+                : 'bg-slate-100 text-slate-600'
+          }">
+            ${doneCount}/${day.tasks.length}
+          </span>
+        </div>
+      `;
+
+      return cell;
+    }
+
+    function renderDayDetail(dayNum) {
+      const day = STUDY_DAYS.find(d => d.dayNum === dayNum) || STUDY_DAYS[0];
+      const dateObj = new Date(day.date + 'T12:00:00');
+      const formattedDate = dateObj.toLocaleDateString('en-US', {
+        weekday: 'long', month: 'short', day: 'numeric', year: 'numeric'
+      });
+
+      document.getElementById('detailDayBadge').textContent = `DAY ${String(day.dayNum).padStart(2, '0')}`;
+      document.getElementById('detailWeekLabel').textContent = `Week ${day.week} • ${day.phase}`;
+      document.getElementById('detailDateTitle').textContent = formattedDate;
+      document.getElementById('detailHours').textContent = `${day.hours.toFixed(1)} hrs`;
+      document.getElementById('detailThemeTitle').textContent = day.theme;
+      document.getElementById('detailCliNote').textContent = day.cli;
+
+      const tagsEl = document.getElementById('detailTags');
+      tagsEl.innerHTML = '';
+      day.domains.forEach(dom => {
+        const span = document.createElement('span');
+        span.className = 'px-2 py-0.5 text-[11px] font-medium rounded bg-slate-100 text-slate-700 border border-slate-200';
+        span.textContent = dom;
+        tagsEl.appendChild(span);
+      });
+      const csBadge = document.createElement('span');
+      csBadge.className = 'px-2 py-0.5 text-[11px] font-medium rounded bg-blue-50 text-blue-700 border border-blue-200';
+      csBadge.textContent = `Case: ${day.caseStudy}`;
+      tagsEl.appendChild(csBadge);
+
+      const taskListEl = document.getElementById('detailTaskList');
+      taskListEl.innerHTML = '';
+      day.tasks.forEach((taskText, idx) => {
+        const key = `${day.dayNum}-${idx}`;
+        const checked = !!appState.completedDayTasks[key];
+
+        const label = document.createElement('label');
+        label.className = `flex items-start gap-2.5 p-2.5 rounded-lg border cursor-pointer transition ${
+          checked ? 'bg-slate-50 border-slate-200 text-slate-500' : 'bg-white border-slate-200 hover:border-slate-300 text-slate-800'
+        }`;
+
+        const checkbox = document.createElement('input');
+        checkbox.type = 'checkbox';
+        checkbox.checked = checked;
+        checkbox.className = 'mt-0.5 rounded border-slate-300';
+        checkbox.onchange = () => {
+          appState.completedDayTasks[key] = checkbox.checked;
+          saveState();
+          renderCalendars();
+        };
+
+        const span = document.createElement('span');
+        span.className = `text-xs leading-relaxed ${checked ? 'line-through' : ''}`;
+        span.textContent = taskText;
+
+        label.appendChild(checkbox);
+        label.appendChild(span);
+        taskListEl.appendChild(label);
+      });
+
+      document.getElementById('btnPrevDay').disabled = day.dayNum <= 1;
+      document.getElementById('btnNextDay').disabled = day.dayNum >= STUDY_DAYS.length;
+    }
+
+    /***************************************************************************
+     * 6. TAB 2: OFFICIAL EXAM BLUEPRINT CHECKLIST
+     ***************************************************************************/
+    function renderBlueprint() {
+      const container = document.getElementById('blueprintDomainsContainer');
+      container.innerHTML = '';
+
+      let totalAll = 0;
+      let doneAll = 0;
+
+      BLUEPRINT_SECTIONS.forEach(sec => {
+        let secDone = 0;
+        sec.topics.forEach((_, idx) => {
+          totalAll++;
+          if (appState.completedTopics[`${sec.id}-${idx}`]) {
+            secDone++;
+            doneAll++;
+          }
+        });
+        const pct = Math.round((secDone / sec.topics.length) * 100);
+
+        const card = document.createElement('div');
+        card.className = 'bg-white border border-slate-200 rounded-xl p-5 flex flex-col justify-between space-y-4';
+
+        const headerHtml = `
+          <div>
+            <div class="flex items-start justify-between gap-2">
+              <h3 class="text-sm font-semibold text-slate-900 leading-snug">${sec.title}</h3>
+              <span class="px-2 py-0.5 text-xs font-mono font-semibold rounded bg-slate-100 text-slate-800 border border-slate-200 whitespace-nowrap">
+                ${sec.weight}
+              </span>
+            </div>
+            <div class="mt-2.5 flex items-center justify-between text-xs text-slate-500">
+              <span>${secDone} of ${sec.topics.length} mastered</span>
+              <span class="font-mono font-medium text-slate-700">${pct}%</span>
+            </div>
+            <div class="mt-1.5 w-full bg-slate-100 h-1.5 rounded-full overflow-hidden">
+              <div class="bg-gcpBlue h-full transition-all duration-300" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        `;
+
+        const listDiv = document.createElement('div');
+        listDiv.className = 'space-y-2 pt-1';
+
+        sec.topics.forEach((topic, idx) => {
+          const key = `${sec.id}-${idx}`;
+          const isChecked = !!appState.completedTopics[key];
+
+          const row = document.createElement('label');
+          row.className = `flex items-start gap-2.5 p-2 rounded-lg border text-xs cursor-pointer transition ${
+            isChecked ? 'bg-slate-50 border-slate-200 text-slate-500' : 'bg-white border-slate-200 hover:bg-slate-50 text-slate-800'
+          }`;
+
+          const cb = document.createElement('input');
+          cb.type = 'checkbox';
+          cb.checked = isChecked;
+          cb.className = 'mt-0.5 rounded border-slate-300';
+          cb.onchange = () => {
+            appState.completedTopics[key] = cb.checked;
+            saveState();
+            renderBlueprint();
+          };
+
+          const text = document.createElement('span');
+          text.className = `leading-relaxed ${isChecked ? 'line-through' : ''}`;
+          text.textContent = topic;
+
+          row.appendChild(cb);
+          row.appendChild(text);
+          listDiv.appendChild(row);
+        });
+
+        card.innerHTML = headerHtml;
+        card.appendChild(listDiv);
+        container.appendChild(card);
+      });
+
+      document.getElementById('blueprintSummaryText').textContent = `${doneAll} of ${totalAll} sub-topics mastered`;
+    }
+
+    /***************************************************************************
+     * 7. TAB 3: 4 OFFICIAL CASE STUDIES WORKSPACE
+     ***************************************************************************/
+    function renderCaseStudies() {
+      const selectorContainer = document.getElementById('caseStudySelectorButtons');
+      const detailContainer = document.getElementById('caseStudyDetailWorkspace');
+      selectorContainer.innerHTML = '';
+
+      CASE_STUDIES.forEach(cs => {
+        const active = appState.selectedCaseStudyId === cs.id;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = cs.name;
+        btn.className = active
+          ? 'px-3.5 py-1.5 text-xs font-semibold rounded-md bg-slate-900 text-white transition'
+          : 'px-3.5 py-1.5 text-xs font-medium rounded-md bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
+        btn.onclick = () => {
+          appState.selectedCaseStudyId = cs.id;
+          saveState();
+          renderCaseStudies();
+        };
+        selectorContainer.appendChild(btn);
+      });
+
+      const current = CASE_STUDIES.find(c => c.id === appState.selectedCaseStudyId) || CASE_STUDIES[0];
+      const userNote = appState.caseStudyNotes[current.id] || '';
+
+      detailContainer.innerHTML = `
+        <div class="space-y-6">
+          <div class="border-b border-slate-200 pb-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div>
+              <span class="text-xs font-mono uppercase tracking-wider text-gcpBlue font-semibold">${current.industry}</span>
+              <h3 class="text-lg font-semibold text-slate-900 mt-0.5">${current.name}</h3>
+            </div>
+            <span class="px-2.5 py-1 text-xs font-medium rounded bg-slate-100 text-slate-700 border border-slate-200 self-start">
+              Official PCA Case Study
+            </span>
+          </div>
+
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed bg-slate-50 border border-slate-200 rounded-lg p-4">
+            ${current.summary}
+          </p>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="border border-slate-200 rounded-lg p-4 space-y-2.5">
+              <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Business Requirements</div>
+              <ul class="space-y-2 text-xs text-slate-700 list-disc pl-4 leading-relaxed">
+                ${current.businessReqs.map(r => `<li>${r}</li>`).join('')}
+              </ul>
+            </div>
+
+            <div class="border border-slate-200 rounded-lg p-4 space-y-2.5">
+              <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Technical & Compliance Constraints</div>
+              <ul class="space-y-2 text-xs text-slate-700 list-disc pl-4 leading-relaxed">
+                ${current.technicalReqs.map(r => `<li>${r}</li>`).join('')}
+              </ul>
+            </div>
+
+            <div class="border border-blue-200 bg-blue-50/40 rounded-lg p-4 space-y-2.5">
+              <div class="text-xs font-semibold uppercase tracking-wider text-blue-800">Target GCP Architecture Mapping</div>
+              <ul class="space-y-2 text-xs text-slate-800 list-disc pl-4 leading-relaxed">
+                ${current.recommendedArch.map(r => `<li>${r}</li>`).join('')}
+              </ul>
+            </div>
+          </div>
+
+          <div class="space-y-2 pt-2">
+            <div class="flex items-center justify-between">
+              <label for="caseNoteTextarea" class="text-xs font-semibold uppercase tracking-wider text-slate-700">
+                Your 1-Page Exam Cheat Sheet Notes (${current.name})
+              </label>
+              <span class="text-[11px] text-slate-400">Auto-saved locally</span>
+            </div>
+            <textarea id="caseNoteTextarea" rows="6" placeholder="Write your custom service trade-offs, security perimeter rules, migration phases, and tricky exam distractors for ${current.name}..." class="w-full p-3 text-xs font-mono text-slate-800 bg-white border border-slate-200 rounded-lg focus:outline-none focus:border-gcpBlue leading-relaxed">${userNote}</textarea>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('caseNoteTextarea').addEventListener('input', (e) => {
+        appState.caseStudyNotes[current.id] = e.target.value;
+        saveState();
+      });
+    }
+
+    /***************************************************************************
+     * 8. TAB 4: 300-CREDIT GOOGLE SKILLS LAB BUDGET PLANNER
+     ***************************************************************************/
+    function renderLabs() {
+      const tbody = document.getElementById('labsTableBody');
+      tbody.innerHTML = '';
+
+      appState.labs.forEach(lab => {
+        const tr = document.createElement('tr');
+        tr.className = lab.done ? 'bg-slate-50/80 text-slate-500' : 'bg-white hover:bg-slate-50/60 text-slate-800';
+
+        tr.innerHTML = `
+          <td class="py-3 px-4">
+            <input type="checkbox" ${lab.done ? 'checked' : ''} data-lab-id="${lab.id}" class="lab-cb rounded border-slate-300" />
+          </td>
+          <td class="py-3 px-4 font-medium ${lab.done ? 'line-through' : 'text-slate-900'}">${lab.title}</td>
+          <td class="py-3 px-4 text-slate-600">${lab.domain}</td>
+          <td class="py-3 px-4 font-mono text-[11px] text-slate-600">${lab.skills}</td>
+          <td class="py-3 px-4 text-right font-mono font-semibold ${lab.done ? 'text-emerald-700' : 'text-slate-900'}">${lab.credits}</td>
+          <td class="py-3 px-4 text-right">
+            <button type="button" data-del-lab="${lab.id}" class="text-slate-400 hover:text-rose-600 font-medium">Remove</button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      document.querySelectorAll('.lab-cb').forEach(cb => {
+        cb.onchange = () => {
+          const id = cb.getAttribute('data-lab-id');
+          const target = appState.labs.find(l => l.id === id);
+          if (target) {
+            target.done = cb.checked;
+            saveState();
+            renderLabs();
+          }
+        };
+      });
+
+      document.querySelectorAll('[data-del-lab]').forEach(btn => {
+        btn.onclick = () => {
+          const id = btn.getAttribute('data-del-lab');
+          appState.labs = appState.labs.filter(l => l.id !== id);
+          saveState();
+          renderLabs();
+          showToast('Lab removed from budget.');
+        };
+      });
+
+      updateKPIs();
+    }
+
+    /***************************************************************************
+     * 9. TAB 5: RESOURCES, MOCK EXAM TRACKER & ERROR LOG
+     ***************************************************************************/
+    function renderResourcesAndMocks() {
+      // Render Curated Resources
+      const resGrid = document.getElementById('resourcesGrid');
+      resGrid.innerHTML = '';
+      STUDY_RESOURCES.forEach(res => {
+        const card = document.createElement('a');
+        card.href = res.url;
+        card.target = '_blank';
+        card.rel = 'noopener noreferrer';
+        card.className = 'block p-4 rounded-lg border border-slate-200 hover:border-gcpBlue hover:bg-blue-50/20 transition group';
+        card.innerHTML = `
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-gcpBlue">${res.category}</span>
+            <svg class="w-3.5 h-3.5 text-slate-400 group-hover:text-gcpBlue" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+          </div>
+          <div class="mt-1.5 text-sm font-semibold text-slate-900 group-hover:text-gcpBlue">${res.title}</div>
+          <p class="mt-1 text-xs text-slate-500 leading-relaxed">${res.desc}</p>
+        `;
+        resGrid.appendChild(card);
+      });
+
+      // Render Mock Exam Score Table
+      const mockBody = document.getElementById('mockTableBody');
+      mockBody.innerHTML = '';
+      if (appState.mocks.length === 0) {
+        mockBody.innerHTML = `
+          <tr>
+            <td colspan="7" class="py-6 px-4 text-center text-slate-400">
+              No practice exams logged yet. Log your diagnostic quizzes and timed 2-hour mocks above to track progress toward 90%+.
+            </td>
+          </tr>
+        `;
+      } else {
+        appState.mocks.forEach(m => {
+          const score = Number(m.score);
+          const passed90 = score >= 90;
+          const tr = document.createElement('tr');
+          tr.className = 'bg-white hover:bg-slate-50/70';
+          tr.innerHTML = `
+            <td class="py-2.5 px-4 font-medium text-slate-900">${m.name}</td>
+            <td class="py-2.5 px-4 font-mono text-slate-600">${m.date}</td>
+            <td class="py-2.5 px-4 font-mono font-semibold ${passed90 ? 'text-emerald-700' : 'text-slate-900'}">${score.toFixed(1)}%</td>
+            <td class="py-2.5 px-4">
+              <span class="px-2 py-0.5 rounded text-[11px] font-medium ${
+                passed90
+                  ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                  : 'bg-amber-50 text-amber-800 border border-amber-200'
+              }">
+                ${passed90 ? '90%+ Ready' : `${(90 - score).toFixed(1)}% Below Target`}
+              </span>
+            </td>
+            <td class="py-2.5 px-4 font-mono text-slate-600">${m.duration}m</td>
+            <td class="py-2.5 px-4 text-slate-600">${m.notes || '—'}</td>
+            <td class="py-2.5 px-4 text-right">
+              <button type="button" data-del-mock="${m.id}" class="text-slate-400 hover:text-rose-600">Remove</button>
+            </td>
+          `;
+          mockBody.appendChild(tr);
+        });
+
+        document.querySelectorAll('[data-del-mock]').forEach(btn => {
+          btn.onclick = () => {
+            const id = btn.getAttribute('data-del-mock');
+            appState.mocks = appState.mocks.filter(m => m.id !== id);
+            saveState();
+            renderResourcesAndMocks();
+          };
+        });
+      }
+
+      // Render Error Log Table
+      const errBody = document.getElementById('errorTableBody');
+      errBody.innerHTML = '';
+      if (appState.errors.length === 0) {
+        errBody.innerHTML = `
+          <tr>
+            <td colspan="5" class="py-6 px-4 text-center text-slate-400">
+              Your Closed-Loop Error Log is currently empty. Add missed practice questions above to eliminate repeat errors.
+            </td>
+          </tr>
+        `;
+      } else {
+        appState.errors.forEach(err => {
+          const tr = document.createElement('tr');
+          tr.className = 'bg-white hover:bg-slate-50/70';
+          tr.innerHTML = `
+            <td class="py-2.5 px-4 font-medium text-slate-800">${err.domain}</td>
+            <td class="py-2.5 px-4 text-slate-600">${err.caseStudy}</td>
+            <td class="py-2.5 px-4 text-slate-700">${err.rootCause}</td>
+            <td class="py-2.5 px-4 text-slate-900 font-medium">${err.action}</td>
+            <td class="py-2.5 px-4 text-right">
+              <button type="button" data-del-err="${err.id}" class="text-slate-400 hover:text-rose-600">Remove</button>
+            </td>
+          `;
+          errBody.appendChild(tr);
+        });
+
+        document.querySelectorAll('[data-del-err]').forEach(btn => {
+          btn.onclick = () => {
+            const id = btn.getAttribute('data-del-err');
+            appState.errors = appState.errors.filter(e => e.id !== id);
+            saveState();
+            renderResourcesAndMocks();
+          };
+        });
+      }
+    }
+
+    /***************************************************************************
+     * 10. EVENT LISTENERS & INITIALIZATION
+     ***************************************************************************/
+    function initEventListeners() {
+      // Tab switching
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const targetTab = btn.getAttribute('data-tab');
+          document.querySelectorAll('.tab-btn').forEach(b => {
+            b.classList.remove('border-gcpBlue', 'text-gcpBlue');
+            b.classList.add('border-transparent', 'text-slate-600');
+          });
+          btn.classList.remove('border-transparent', 'text-slate-600');
+          btn.classList.add('border-gcpBlue', 'text-gcpBlue');
+
+          document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.add('hidden'));
+          document.getElementById(`tab-${targetTab}`).classList.remove('hidden');
+        });
+      });
+
+      // Calendar month filters
+      const decEl = document.getElementById('decemberContainer');
+      const janEl = document.getElementById('januaryContainer');
+      const btnAll = document.getElementById('btnShowAllMonths');
+      const btnDec = document.getElementById('btnShowDec');
+      const btnJan = document.getElementById('btnShowJan');
+
+      function setMonthFilter(mode) {
+        [btnAll, btnDec, btnJan].forEach(b => {
+          b.className = 'px-3 py-1.5 text-xs font-medium rounded-md bg-slate-100 text-slate-700 hover:bg-slate-200';
+        });
+        if (mode === 'all') {
+          btnAll.className = 'px-3 py-1.5 text-xs font-medium rounded-md bg-slate-900 text-white';
+          decEl.classList.remove('hidden');
+          janEl.classList.remove('hidden');
+        } else if (mode === 'dec') {
+          btnDec.className = 'px-3 py-1.5 text-xs font-medium rounded-md bg-slate-900 text-white';
+          decEl.classList.remove('hidden');
+          janEl.classList.add('hidden');
+        } else {
+          btnJan.className = 'px-3 py-1.5 text-xs font-medium rounded-md bg-slate-900 text-white';
+          decEl.classList.add('hidden');
+          janEl.classList.remove('hidden');
+        }
+      }
+
+      btnAll.onclick = () => setMonthFilter('all');
+      btnDec.onclick = () => setMonthFilter('dec');
+      btnJan.onclick = () => setMonthFilter('jan');
+
+      // Day detail navigation & Mark All Done
+      document.getElementById('btnPrevDay').onclick = () => {
+        if (appState.selectedDayNum > 1) {
+          appState.selectedDayNum--;
+          saveState();
+          renderCalendars();
+        }
+      };
+      document.getElementById('btnNextDay').onclick = () => {
+        if (appState.selectedDayNum < STUDY_DAYS.length) {
+          appState.selectedDayNum++;
+          saveState();
+          renderCalendars();
+        }
+      };
+      document.getElementById('btnMarkDayComplete').onclick = () => {
+        const day = STUDY_DAYS.find(d => d.dayNum === appState.selectedDayNum);
+        if (!day) return;
+        const allCurrentlyDone = day.tasks.every((_, idx) => appState.completedDayTasks[`${day.dayNum}-${idx}`]);
+        day.tasks.forEach((_, idx) => {
+          appState.completedDayTasks[`${day.dayNum}-${idx}`] = !allCurrentlyDone;
+        });
+        saveState();
+        renderCalendars();
+      };
+
+      // Add Custom Lab Form
+      document.getElementById('formAddLab').onsubmit = (e) => {
+        e.preventDefault();
+        const title = document.getElementById('inputLabTitle').value.trim();
+        const domain = document.getElementById('inputLabDomain').value;
+        const credits = Number(document.getElementById('inputLabCost').value) || 0;
+        if (!title) return;
+
+        appState.labs.push({
+          id: 'lab_' + Date.now(),
+          title,
+          domain,
+          skills: 'Custom hands-on practice module',
+          credits,
+          done: false
+        });
+        document.getElementById('inputLabTitle').value = '';
+        saveState();
+        renderLabs();
+        showToast('Added lab to your 300-credit budget.');
+      };
+
+      // Add Mock Score Form
+      document.getElementById('mockDate').value = '2026-12-07';
+      document.getElementById('formAddMock').onsubmit = (e) => {
+        e.preventDefault();
+        const name = document.getElementById('mockName').value.trim();
+        const date = document.getElementById('mockDate').value;
+        const score = parseFloat(document.getElementById('mockScore').value);
+        const duration = parseInt(document.getElementById('mockDuration').value, 10) || 120;
+        const notes = document.getElementById('mockNotes').value.trim();
+        if (!name || isNaN(score)) return;
+
+        appState.mocks.push({
+          id: 'mock_' + Date.now(),
+          name,
+          date,
+          score,
+          duration,
+          notes
+        });
+        document.getElementById('mockName').value = '';
+        document.getElementById('mockScore').value = '';
+        document.getElementById('mockNotes').value = '';
+        saveState();
+        renderResourcesAndMocks();
+        showToast(`Logged ${name}: ${score}%`);
+      };
+
+      // Add Error Log Form
+      document.getElementById('formAddError').onsubmit = (e) => {
+        e.preventDefault();
+        const domain = document.getElementById('errDomain').value;
+        const caseStudy = document.getElementById('errCaseStudy').value;
+        const rootCause = document.getElementById('errRootCause').value.trim();
+        const action = document.getElementById('errAction').value.trim();
+        if (!rootCause || !action) return;
+
+        appState.errors.unshift({
+          id: 'err_' + Date.now(),
+          domain,
+          caseStudy,
+          rootCause,
+          action
+        });
+        document.getElementById('errRootCause').value = '';
+        document.getElementById('errAction').value = '';
+        saveState();
+        renderResourcesAndMocks();
+        showToast('Error entry added to Closed-Loop Log.');
+      };
+
+      // Export JSON Backup
+      document.getElementById('btnExport').onclick = () => {
+        const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `gcp-pca-study-backup-${new Date().toISOString().slice(0, 10)}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('Backup exported as JSON.');
+      };
+
+      // Import JSON Backup
+      document.getElementById('inputImport').onchange = (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (evt) => {
+          try {
+            const imported = JSON.parse(evt.target.result);
+            appState = { ...getDefaultState(), ...imported };
+            saveState();
+            renderAll();
+            showToast('Progress imported successfully.');
+          } catch (err) {
+            showToast('Invalid JSON backup file.');
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      };
+
+      // Reset Progress (uses custom confirmation toast banner, never confirm())
+      document.getElementById('btnReset').onclick = () => {
+        showToast('Reset all study tasks, notes, credits, and mock logs?', [
+          {
+            label: 'Cancel',
+            primary: false
+          },
+          {
+            label: 'Confirm Reset',
+            primary: true,
+            onClick: () => {
+              localStorage.removeItem(STORAGE_KEY);
+              appState = getDefaultState();
+              saveState();
+              renderAll();
+              showToast('All study tracker data has been reset.');
+            }
+          }
+        ]);
+      };
+    }
+
+    function renderAll() {
+      updateKPIs();
+      renderCalendars();
+      renderBlueprint();
+      renderCaseStudies();
+      renderLabs();
+      renderResourcesAndMocks();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initEventListeners();
+      renderAll();
+    });
+  </script>
+</body>
+</html>
