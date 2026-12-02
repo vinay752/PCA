@@ -1879,6 +1879,7 @@
     const cloudConfig = {
       token: '',
       gistId: '',
+      filename: GIST_FILENAME,
       connected: false,
       isSyncing: false
     };
@@ -1932,6 +1933,9 @@
       updateSyncStatusUI('syncing', 'Saving online...');
 
       try {
+        const serialized = JSON.stringify(appState, null, 2) || '{}';
+        const targetFile = cloudConfig.filename || GIST_FILENAME;
+
         const res = await fetch(`https://api.github.com/gists/${cloudConfig.gistId}`, {
           method: 'PATCH',
           headers: {
@@ -1942,21 +1946,26 @@
           body: JSON.stringify({
             description: 'GCP PCA 48-Day Course & Study Tracker Progress',
             files: {
-              [GIST_FILENAME]: {
-                content: JSON.stringify(appState, null, 2)
+              [targetFile]: {
+                filename: GIST_FILENAME,
+                content: serialized
               }
             }
           })
         });
 
-        if (!res.ok) throw new Error(`GitHub API ${res.status}`);
+        if (!res.ok) {
+          const errData = await res.json().catch(() => ({}));
+          throw new Error(errData.message || `GitHub API ${res.status}`);
+        }
+        cloudConfig.filename = GIST_FILENAME;
         cloudConfig.connected = true;
         updateSyncStatusUI('connected', 'Cloud Sync: Saved');
         if (!silent) showToast('Progress saved online to GitHub Gist.');
       } catch (err) {
         console.error(err);
         updateSyncStatusUI('error', 'Sync Failed');
-        showToast('Failed to save to GitHub Gist. Check token permissions.');
+        showToast(`Gist save error: ${err.message}`);
       } finally {
         cloudConfig.isSyncing = false;
       }
@@ -1969,6 +1978,7 @@
       }
       updateSyncStatusUI('syncing', 'Creating Gist...');
       try {
+        const serialized = JSON.stringify(appState, null, 2) || '{}';
         const res = await fetch('https://api.github.com/gists', {
           method: 'POST',
           headers: {
@@ -1981,15 +1991,19 @@
             public: false,
             files: {
               [GIST_FILENAME]: {
-                content: JSON.stringify(appState, null, 2)
+                content: serialized
               }
             }
           })
         });
 
-        if (!res.ok) throw new Error(`GitHub API ${res.status}`);
+        if (!res.ok) {
+          const errData = await res.json().catch(() => ({}));
+          throw new Error(errData.message || `GitHub API ${res.status}`);
+        }
         const data = await res.json();
         cloudConfig.gistId = data.id;
+        cloudConfig.filename = GIST_FILENAME;
         cloudConfig.connected = true;
         document.getElementById('inputGistId').value = data.id;
         window.location.hash = `gist=${data.id}`;
@@ -1999,13 +2013,13 @@
       } catch (err) {
         console.error(err);
         updateSyncStatusUI('error', 'Create Failed');
-        showToast('Could not create GitHub Gist. Verify your token has "gist" scope.');
+        showToast(`Could not create Gist: ${err.message}`);
       }
     }
 
-    async function loadStateFromGist() {
+    async function loadStateFromGist(silent = false) {
       if (!cloudConfig.gistId) {
-        showToast('Paste an existing Gist ID first.');
+        if (!silent) showToast('Paste an existing Gist ID first.');
         return;
       }
       updateSyncStatusUI('syncing', 'Loading Gist...');
@@ -2015,26 +2029,64 @@
           headers['Authorization'] = `Bearer ${cloudConfig.token}`;
         }
 
-        const res = await fetch(`https://api.github.com/gists/${cloudConfig.gistId}`, { headers });
-        if (!res.ok) throw new Error(`GitHub API ${res.status}`);
+        const res = await fetch(`https://api.github.com/gists/${cloudConfig.gistId}?t=${Date.now()}`, {
+          headers,
+          cache: 'no-store'
+        });
+        if (!res.ok) {
+          const errData = await res.json().catch(() => ({}));
+          throw new Error(errData.message || `GitHub API ${res.status}`);
+        }
         const data = await res.json();
-        const fileObj = data.files && data.files[GIST_FILENAME];
-        if (!fileObj || !fileObj.content) {
-          throw new Error('Progress file not found in Gist');
+
+        const files = data.files || {};
+        const fileKey = files[GIST_FILENAME] ? GIST_FILENAME : Object.keys(files)[0];
+        const fileObj = fileKey ? files[fileKey] : null;
+
+        if (!fileObj) {
+          throw new Error('Gist has no files');
         }
 
-        const imported = JSON.parse(fileObj.content);
-        appState = { ...getDefaultState(), ...imported };
+        cloudConfig.filename = fileKey;
+
+        let rawContent = fileObj.content || '';
+        if (fileObj.truncated && fileObj.raw_url) {
+          const rawRes = await fetch(fileObj.raw_url, { cache: 'no-store' });
+          rawContent = await rawRes.text();
+        }
+        rawContent = rawContent.trim();
+
+        const imported = rawContent && rawContent !== '{}' ? JSON.parse(rawContent) : {};
+
+        const defaults = getDefaultState();
+        appState = {
+          ...defaults,
+          ...imported,
+          completedDayTasks: { ...defaults.completedDayTasks, ...(imported.completedDayTasks || {}) },
+          completedTopics: { ...defaults.completedTopics, ...(imported.completedTopics || {}) },
+          caseStudyNotes: { ...defaults.caseStudyNotes, ...(imported.caseStudyNotes || {}) },
+          drillAnswers: { ...defaults.drillAnswers, ...(imported.drillAnswers || {}) },
+          mocks: Array.isArray(imported.mocks) ? imported.mocks : [],
+          errors: Array.isArray(imported.errors) ? imported.errors : []
+        };
+
         cloudConfig.connected = !!cloudConfig.token;
         window.location.hash = `gist=${cloudConfig.gistId}`;
-        updateSyncStatusUI(cloudConfig.connected ? 'connected' : 'offline', cloudConfig.connected ? 'Cloud Sync: Loaded' : 'Read-Only (Add Token to Save)');
+        updateSyncStatusUI(
+          cloudConfig.connected ? 'connected' : 'offline',
+          cloudConfig.connected ? 'Cloud Sync: Loaded' : 'Read-Only (Add Token to Save)'
+        );
         document.getElementById('syncModal').classList.add('hidden');
         renderAll();
-        showToast('Progress loaded from GitHub Gist.');
+
+        if ((!rawContent || rawContent === '{}') && cloudConfig.connected) {
+          await pushStateToGist(true);
+        }
+        if (!silent) showToast('Progress loaded from GitHub Gist.');
       } catch (err) {
         console.error(err);
         updateSyncStatusUI('error', 'Load Failed');
-        showToast('Could not load Gist. Check Gist ID and token.');
+        showToast(`Load error: ${err.message}`);
       }
     }
 
@@ -2922,8 +2974,7 @@
         cloudConfig.token = document.getElementById('inputGithubToken').value.trim();
         cloudConfig.gistId = document.getElementById('inputGistId').value.trim();
         if (cloudConfig.gistId) {
-          await pushStateToGist(false);
-          document.getElementById('syncModal').classList.add('hidden');
+          await loadStateFromGist(false);
         } else {
           await createNewGist();
         }
@@ -2931,7 +2982,7 @@
       document.getElementById('btnLoadFromGist').onclick = async () => {
         cloudConfig.token = document.getElementById('inputGithubToken').value.trim();
         cloudConfig.gistId = document.getElementById('inputGistId').value.trim();
-        await loadStateFromGist();
+        await loadStateFromGist(false);
       };
       document.getElementById('btnManualPush').onclick = () => pushStateToGist(false);
 
@@ -3094,9 +3145,12 @@
       renderMocksAndErrors();
     }
 
-    window.addEventListener('DOMContentLoaded', () => {
+    window.addEventListener('DOMContentLoaded', async () => {
       initEventListeners();
       renderAll();
+      if (cloudConfig.gistId) {
+        await loadStateFromGist(true);
+      }
     });
   </script>
 </body>
